@@ -151,7 +151,7 @@
                                 @if ($portfolioEmail)<a class="w-fit font-medium text-[#8b536c] hover:text-ink" href="mailto:{{ $portfolioEmail }}">{{ $portfolioEmail }}</a>@endif
                                 @if ($portfolioPhone)<a class="w-fit font-medium text-[#8b536c] hover:text-ink" href="tel:{{ preg_replace('/[^0-9+]/', '', $portfolioPhone) }}">{{ $portfolioPhone }}</a>@endif
                                 <a class="w-fit font-medium text-[#8b536c] hover:text-ink" href="https://github.com/carilloaltrina" target="_blank" rel="noreferrer">GitHub profile &nearr;</a>
-                                @unless ($portfolioEmail || $portfolioPhone)<p class="text-ink/50">Add your email and phone as <code>PORTFOLIO_EMAIL</code> and <code>PORTFOLIO_PHONE</code> environment values to show them here.</p>@endunless
+                                @unless ($portfolioEmail || $portfolioPhone)<p class="text-ink/50">Email and phone details are being added. For now, you can connect with me through GitHub.</p>@endunless
                             </div>
                         </div>
                     </article>
