@@ -37,7 +37,7 @@ return [
 
     'supabase' => [
         'url' => env('SUPABASE_URL'),
-        'storage_bucket' => env('SUPABASE_STORAGE_BUCKET', 'portfolio-media'),
+        'storage_bucket' => env('SUPABASE_STORAGE_BUCKET', 'portfolio_images'),
     ],
 
     'portfolio' => [
