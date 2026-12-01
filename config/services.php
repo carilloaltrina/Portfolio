@@ -35,4 +35,14 @@ return [
         ],
     ],
 
+    'supabase' => [
+        'url' => env('SUPABASE_URL'),
+        'storage_bucket' => env('SUPABASE_STORAGE_BUCKET', 'portfolio-media'),
+    ],
+
+    'portfolio' => [
+        'email' => env('PORTFOLIO_EMAIL'),
+        'phone' => env('PORTFOLIO_PHONE'),
+    ],
+
 ];
