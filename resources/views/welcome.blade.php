@@ -34,7 +34,7 @@
         <div class="absolute left-[46%] top-[105rem] size-72 rounded-full bg-[#edacc3]/20 blur-3xl"></div>
     </div>
 
-    <div class="mx-auto w-full px-4 sm:px-6 lg:px-8 2xl:px-10">
+    <div class="mx-auto w-full px-4 sm:px-6 lg:px-[30px]">
         <header class="sticky top-3 z-20 mt-3 rounded-[1.4rem] border border-white/90 bg-white/75 px-4 shadow-[0_16px_50px_rgba(111,66,86,.12)] backdrop-blur-2xl sm:px-6">
             <div class="flex min-h-16 items-center justify-between gap-4">
                 <a href="#home" class="flex shrink-0 items-center gap-3" aria-label="Altrina Carillo home">
