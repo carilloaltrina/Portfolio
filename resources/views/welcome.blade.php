@@ -100,18 +100,24 @@
             </section>
 
             <section id="projects" class="scroll-mt-28 border-t border-white/80 py-16 sm:py-24">
-                <div class="mb-9 flex flex-col gap-4 sm:mb-12 sm:flex-row sm:items-end sm:justify-between">
+                <div class="mb-9 flex flex-col gap-5 sm:mb-12">
                     <div><p class="mb-3 text-xs font-semibold uppercase tracking-[.2em] text-ink/45">02 · Multimedia &amp; projects</p><h2 class="text-4xl font-medium tracking-[-.06em] sm:text-6xl">A flexible canvas.</h2></div>
-                    <p class="max-w-sm text-sm leading-relaxed text-ink/55">Photos, video edits, automation diagrams, and more. Upload media to Supabase Storage, then add its file path to a project asset.</p>
+                    <nav class="sticky top-20 z-10 -mx-2 overflow-x-auto border-b border-ink/10 bg-paper/85 px-2 backdrop-blur-xl" aria-label="Project categories">
+                        <div class="flex min-w-max gap-6 sm:gap-8" role="tablist">
+                            <button class="border-b-2 border-[#a45f7b] px-1 py-4 text-xs font-semibold text-ink transition sm:text-sm" type="button" role="tab" aria-selected="true" aria-controls="project-gallery" data-project-tab="all">All work</button>
+                            <button class="border-b-2 border-transparent px-1 py-4 text-xs font-semibold text-ink/55 transition hover:border-[#a45f7b]/40 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a45f7b] sm:text-sm" type="button" role="tab" aria-selected="false" aria-controls="project-gallery" data-project-tab="publication-materials">Publication Materials</button>
+                            <button class="border-b-2 border-transparent px-1 py-4 text-xs font-semibold text-ink/55 transition hover:border-[#a45f7b]/40 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a45f7b] sm:text-sm" type="button" role="tab" aria-selected="false" aria-controls="project-gallery" data-project-tab="video-editing">Video Edits</button>
+                            <button class="border-b-2 border-transparent px-1 py-4 text-xs font-semibold text-ink/55 transition hover:border-[#a45f7b]/40 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a45f7b] sm:text-sm" type="button" role="tab" aria-selected="false" aria-controls="project-gallery" data-project-tab="automation-software">Automation / Software</button>
+                        </div>
+                    </nav>
+                    <p class="max-w-2xl text-sm leading-relaxed text-ink/55">Photos, video edits, automation diagrams, and more. Upload media to Supabase Storage, then add its file path to a project asset.</p>
                 </div>
                 @if (! $supabaseDatabaseIsConfigured)
                     <div class="rounded-3xl border border-white/85 bg-white/45 p-6 text-sm leading-relaxed text-ink/60 shadow-sm backdrop-blur-xl sm:p-8">Connect Supabase to show your projects here. Media cards keep their original proportions, so portrait photos display in full instead of being cropped.</div>
-                @elseif ($projects->isEmpty())
-                    <div class="rounded-3xl border border-white/85 bg-white/45 p-6 text-sm leading-relaxed text-ink/60 shadow-sm backdrop-blur-xl sm:p-8">No published projects yet. Add a project and its media in Supabase, then mark it as published to show it here.</div>
                 @else
-                    <div class="columns-1 gap-5 sm:columns-2 xl:columns-3">
+                    <div id="project-gallery" class="columns-1 gap-5 sm:columns-2 xl:columns-3" role="tabpanel" aria-label="All work">
                         @foreach ($projects as $project)
-                            <article class="mb-5 inline-block w-full break-inside-avoid overflow-hidden rounded-[1.7rem] border border-white/90 bg-white/50 p-3 shadow-[0_14px_42px_rgba(111,66,86,.09)] backdrop-blur-xl">
+                            <article class="mb-5 inline-block w-full break-inside-avoid overflow-hidden rounded-[1.7rem] border border-white/90 bg-white/50 p-3 shadow-[0_14px_42px_rgba(111,66,86,.09)] backdrop-blur-xl transition duration-200" data-project-card data-project-category="{{ $project->category }}">
                                 @foreach ($project->assets as $asset)
                                     @if ($asset->public_url)
                                         <figure class="mb-3 overflow-hidden rounded-[1.2rem] bg-[#f6e9ef]/70">
@@ -135,6 +141,7 @@
                             </article>
                         @endforeach
                     </div>
+                    <p class="hidden rounded-3xl border border-white/85 bg-white/45 p-6 text-sm leading-relaxed text-ink/60 shadow-sm backdrop-blur-xl sm:p-8" data-project-empty>No projects are listed in this category yet.</p>
                 @endif
             </section>
 
@@ -175,5 +182,95 @@
 
         <footer class="flex flex-col gap-2 border-t border-white/80 py-6 text-xs text-ink/45 sm:flex-row sm:items-center sm:justify-between"><span>&copy; {{ date('Y') }} Altrina Carillo</span><span>Work · Projects · About</span><a href="#home" class="transition hover:text-ink">Back to top &uarr;</a></footer>
     </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const tabs = [...document.querySelectorAll('[data-project-tab]')];
+            const projectCards = [...document.querySelectorAll('[data-project-card]')];
+            const gallery = document.querySelector('#project-gallery');
+            const emptyState = document.querySelector('[data-project-empty]');
+
+            if (!tabs.length || !gallery) {
+                return;
+            }
+
+            const categoryFor = (category) => {
+                const normalized = category.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+
+                if (normalized.includes('video') || normalized.includes('editing') || normalized.includes('film')) {
+                    return 'video-editing';
+                }
+
+                if (normalized.includes('pubmat') || normalized.includes('publication') || normalized.includes('design') || normalized.includes('graphic')) {
+                    return 'publication-materials';
+                }
+
+                if (normalized.includes('automation') || normalized.includes('web') || normalized.includes('software') || normalized.includes('development') || normalized.includes('programming') || normalized.includes('website')) {
+                    return 'automation-software';
+                }
+
+                return normalized.replaceAll(' ', '-');
+            };
+
+            const selectCategory = (category, selectedTab) => {
+                let visibleCount = 0;
+
+                tabs.forEach((tab) => {
+                    const isSelected = tab === selectedTab;
+                    tab.setAttribute('aria-selected', String(isSelected));
+                    tab.classList.toggle('border-[#a45f7b]', isSelected);
+                    tab.classList.toggle('border-transparent', !isSelected);
+                    tab.classList.toggle('text-ink', isSelected);
+                    tab.classList.toggle('text-ink/60', !isSelected);
+                });
+
+                projectCards.forEach((card) => {
+                    const shouldShow = category === 'all' || categoryFor(card.dataset.projectCategory || '') === category;
+
+                    if (shouldShow) {
+                        visibleCount += 1;
+                        card.hidden = false;
+                        card.setAttribute('aria-hidden', 'false');
+                        card.style.opacity = '0';
+                        card.style.transform = 'translateY(6px)';
+                        requestAnimationFrame(() => {
+                            card.style.opacity = '1';
+                            card.style.transform = 'translateY(0)';
+                        });
+                    } else if (!card.hidden) {
+                        card.style.opacity = '0';
+                        card.style.transform = 'translateY(6px)';
+                        card.setAttribute('aria-hidden', 'true');
+                        window.setTimeout(() => {
+                            if (card.getAttribute('aria-hidden') === 'true') {
+                                card.hidden = true;
+                            }
+                        }, 200);
+                    }
+                });
+
+                gallery.setAttribute('aria-label', `${selectedTab.textContent.trim()} projects`);
+
+                if (emptyState) {
+                    emptyState.classList.toggle('hidden', visibleCount > 0);
+                }
+            };
+
+            tabs.forEach((tab, index) => {
+                tab.addEventListener('click', () => selectCategory(tab.dataset.projectTab, tab));
+                tab.addEventListener('keydown', (event) => {
+                    if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) {
+                        return;
+                    }
+
+                    event.preventDefault();
+                    const nextIndex = event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1 : (index + (event.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+                    tabs[nextIndex].focus();
+                    tabs[nextIndex].click();
+                });
+            });
+
+            selectCategory('all', tabs[0]);
+        });
+    </script>
 </body>
 </html>
