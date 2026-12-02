@@ -28,13 +28,14 @@
 </head>
 <body class="relative min-w-[320px] overflow-x-hidden bg-paper font-sans text-ink antialiased selection:bg-blush selection:text-ink">
     <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden="true">
-        <div class="absolute -left-40 -top-32 size-[34rem] rounded-full bg-[#f6d5e2]/65 blur-3xl"></div>
-        <div class="absolute -right-48 top-[38rem] size-[38rem] rounded-full bg-[#e9def3]/65 blur-3xl"></div>
-        <div class="absolute -bottom-48 left-1/3 size-[32rem] rounded-full bg-[#f9e5eb]/70 blur-3xl"></div>
+        <div class="absolute -left-40 -top-32 size-[34rem] rounded-full bg-[#f6d5e2]/75 blur-3xl"></div>
+        <div class="absolute -right-48 top-[38rem] size-[38rem] rounded-full bg-[#e9def3]/75 blur-3xl"></div>
+        <div class="absolute -bottom-48 left-1/3 size-[32rem] rounded-full bg-[#f9e5eb]/80 blur-3xl"></div>
+        <div class="absolute left-[46%] top-[105rem] size-72 rounded-full bg-[#edacc3]/20 blur-3xl"></div>
     </div>
 
     <div class="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
-        <header class="sticky top-3 z-20 mt-3 rounded-2xl border border-white/80 bg-white/65 px-4 shadow-[0_12px_40px_rgba(111,66,86,.08)] backdrop-blur-2xl sm:px-6">
+        <header class="sticky top-3 z-20 mt-3 rounded-[1.4rem] border border-white/90 bg-white/75 px-4 shadow-[0_16px_50px_rgba(111,66,86,.12)] backdrop-blur-2xl sm:px-6">
             <div class="flex min-h-16 items-center justify-between gap-4">
                 <a href="#home" class="flex shrink-0 items-center gap-3" aria-label="Altrina Carillo home">
                     <span class="grid size-10 place-items-center rounded-full border border-white/80 bg-[#f1cedb]/75 text-sm font-bold tracking-tight text-ink shadow-sm">AC</span>
@@ -50,21 +51,33 @@
         </header>
 
         <main id="home">
-            <section class="grid gap-12 py-16 sm:py-24 lg:grid-cols-[1.2fr_.8fr] lg:items-center lg:gap-16 lg:py-28">
+            <section class="relative grid gap-12 py-14 sm:py-20 lg:grid-cols-[1.08fr_.92fr] lg:items-center lg:gap-10 lg:py-24">
                 <div>
                     <p class="mb-7 inline-flex items-center gap-2.5 rounded-full border border-white/80 bg-white/55 px-4 py-2 text-xs font-semibold uppercase tracking-[.16em] text-ink/60 shadow-sm backdrop-blur-xl"><span class="size-2 rounded-full bg-[#be7892]"></span> Work · Creative projects · About</p>
-                    <h1 class="max-w-4xl text-[clamp(3.5rem,9vw,8.5rem)] font-medium leading-[.88] tracking-[-.075em]">A collection<br>of things I&rsquo;ve<br><span class="font-serif italic font-normal tracking-[-.07em] text-[#a45f7b]">made &amp; learned.</span></h1>
+                    <h1 class="max-w-4xl text-[clamp(4rem,10vw,9.5rem)] font-medium leading-[.78] tracking-[-.09em]">Ideas<br>made <span class="relative inline-block font-serif italic font-normal tracking-[-.08em] text-[#a45f7b]">visible<span class="absolute -bottom-2 left-1 right-0 h-2 rotate-[-3deg] rounded-full bg-[#edacc3]/60"></span></span><span class="text-[#c4819a]">.</span></h1>
                     <div class="mt-10 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-                        <p class="max-w-xl text-base leading-relaxed text-ink/65 sm:text-lg">I&rsquo;m Altrina. This is my space for sharing my work experience, multimedia projects, creative experiments, and the tools I use along the way.</p>
-                        <a href="#projects" class="group flex size-12 shrink-0 items-center justify-center rounded-full border border-white/80 bg-white/65 text-xl shadow-md backdrop-blur-xl transition hover:-rotate-45 hover:bg-white" aria-label="Scroll to projects">&darr;</a>
+                        <p class="max-w-lg text-base leading-relaxed text-ink/70 sm:text-lg">I&rsquo;m Altrina. I bring stories, images, video, and useful little systems together. This is a living scrapbook of the things I&rsquo;ve made and the work that taught me something.</p>
+                        <a href="#projects" class="group flex size-14 shrink-0 items-center justify-center rounded-full border border-white/90 bg-[#f1cedb]/75 text-2xl shadow-[0_12px_32px_rgba(111,66,86,.13)] backdrop-blur-xl transition hover:-rotate-45 hover:bg-white" aria-label="Scroll to projects">&darr;</a>
                     </div>
-                    <div class="mt-8 flex flex-wrap gap-2 text-xs font-medium text-ink/60 sm:text-sm">
-                        <span class="rounded-full border border-white/80 bg-white/45 px-3 py-2 backdrop-blur-lg">Video editing</span>
-                        <span class="rounded-full border border-white/80 bg-white/45 px-3 py-2 backdrop-blur-lg">Photography</span>
-                        <span class="rounded-full border border-white/80 bg-white/45 px-3 py-2 backdrop-blur-lg">Automation workflows</span>
+                    <div class="mt-8 flex flex-wrap gap-2 text-xs font-semibold text-ink/65 sm:text-sm">
+                        <span class="-rotate-2 rounded-full border border-white/90 bg-white/60 px-4 py-2.5 shadow-sm backdrop-blur-lg">Video edits</span>
+                        <span class="rotate-1 rounded-full border border-white/90 bg-[#f1cedb]/55 px-4 py-2.5 shadow-sm backdrop-blur-lg">Publication design</span>
+                        <span class="-rotate-1 rounded-full border border-white/90 bg-white/60 px-4 py-2.5 shadow-sm backdrop-blur-lg">Creative automation</span>
                     </div>
                 </div>
-                <aside class="relative min-h-[370px] overflow-hidden rounded-[2rem] border border-white/85 bg-white/35 p-6 shadow-[0_24px_70px_rgba(111,66,86,.12)] backdrop-blur-2xl sm:min-h-[440px] sm:p-8" aria-label="Portfolio highlights">
+                <aside class="relative mx-auto min-h-[440px] w-full max-w-[570px] overflow-hidden rounded-[2.3rem] border-[5px] border-white/90 bg-white/40 p-6 shadow-[0_30px_90px_rgba(111,66,86,.2)] backdrop-blur-2xl sm:min-h-[580px] sm:p-8 lg:mr-0" aria-label="Portrait of Altrina">
+                    @if ($portfolioPortraitUrl)
+                        <img class="absolute inset-0 size-full object-cover" src="{{ $portfolioPortraitUrl }}" alt="Portrait of Altrina" fetchpriority="high">
+                    @else
+                        <div class="absolute inset-0 grid place-items-center overflow-hidden bg-gradient-to-br from-[#edacc3]/55 via-[#f8eaf0] to-[#e9def3]/80">
+                            <div class="absolute -right-8 top-10 size-56 rounded-full border border-white/70 sm:size-72"></div>
+                            <div class="absolute -right-2 top-16 size-44 rounded-full border border-white/70 sm:size-60"></div>
+                            <div class="absolute -left-14 bottom-10 size-56 rounded-full bg-white/35 blur-2xl"></div>
+                            <div class="relative grid size-44 place-items-center rounded-full border border-white/80 bg-white/35 text-6xl text-[#a45f7b]/70 shadow-[0_20px_60px_rgba(111,66,86,.12)] backdrop-blur-xl sm:size-56 sm:text-7xl">AC</div>
+                            <span class="absolute bottom-7 rounded-full border border-white/80 bg-white/70 px-4 py-2 text-[10px] font-bold uppercase tracking-[.18em] text-ink/55 shadow-sm backdrop-blur-xl sm:bottom-9 sm:text-xs">Your portrait goes here</span>
+                        </div>
+                    @endif
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#402d36]/30 via-transparent to-white/15"></div>
                     <div class="absolute -right-10 -top-14 size-64 rounded-full border border-white/80 sm:size-80"></div>
                     <div class="absolute -right-1 top-5 size-52 rounded-full border border-white/70 sm:size-64"></div>
                     <div class="absolute left-7 top-7 grid size-14 rotate-[-9deg] place-items-center rounded-2xl border border-white/80 bg-[#f0cddb]/80 text-2xl shadow-lg backdrop-blur-xl sm:left-9 sm:top-9 sm:size-16">&#10022;</div>
@@ -89,7 +102,8 @@
                 @else
                     <div class="grid gap-4 lg:grid-cols-2">
                         @foreach ($experiences as $experience)
-                            <article class="rounded-3xl border border-white/85 bg-white/55 p-6 shadow-[0_12px_36px_rgba(111,66,86,.07)] backdrop-blur-xl sm:p-8">
+                            <article class="group relative overflow-hidden rounded-[1.8rem] border border-white/90 bg-white/60 p-6 shadow-[0_16px_45px_rgba(111,66,86,.09)] backdrop-blur-2xl transition duration-300 hover:-translate-y-1 sm:p-8">
+                                <span class="pointer-events-none absolute -right-2 -top-8 font-serif text-8xl italic text-[#f1cedb]/60 transition group-hover:rotate-6" aria-hidden="true">0{{ $loop->iteration }}</span>
                                 <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between"><div><p class="text-xs font-semibold uppercase tracking-[.14em] text-[#a45f7b]">{{ $experience->organization }}</p><h3 class="mt-2 text-xl font-semibold tracking-tight sm:text-2xl">{{ $experience->role }}</h3></div><span class="w-fit rounded-full border border-white/90 bg-white/65 px-3 py-1.5 text-xs font-medium text-ink/55">{{ $experience->start_date->format('M Y') }} — {{ $experience->is_current ? 'Present' : ($experience->end_date?->format('M Y') ?? '') }}</span></div>
                                 @if ($experience->location)<p class="mt-2 text-sm text-ink/45">{{ $experience->location }}</p>@endif
                                 <p class="mt-5 whitespace-pre-line text-sm leading-relaxed text-ink/65">{{ $experience->description }}</p>
@@ -97,6 +111,30 @@
                         @endforeach
                     </div>
                 @endif
+                <div class="mt-14 sm:mt-20">
+                    <div class="mb-6 flex items-end justify-between gap-4">
+                        <div><p class="mb-2 text-[10px] font-bold uppercase tracking-[.22em] text-[#a45f7b] sm:text-xs">The moments in between</p><h3 class="font-serif text-3xl italic tracking-tight sm:text-4xl">A little life behind the work.</h3></div>
+                        <span class="hidden rotate-6 rounded-2xl border border-white/90 bg-[#f1cedb]/55 px-4 py-3 text-[9px] font-bold uppercase tracking-[.14em] text-ink/55 shadow-sm backdrop-blur-xl sm:block">Snapshots<br>of the journey</span>
+                    </div>
+                    <div class="grid gap-4 sm:grid-cols-3 sm:items-start">
+                        @foreach ($experiencePhotos as $photo)
+                            <figure class="group overflow-hidden rounded-[1.8rem] border border-white/90 bg-white/50 p-2.5 shadow-[0_18px_50px_rgba(111,66,86,.1)] backdrop-blur-2xl transition duration-300 hover:-translate-y-1 {{ $loop->iteration === 2 ? 'sm:mt-10' : '' }}">
+                                <div class="{{ $loop->first ? 'aspect-[4/3]' : ($loop->iteration === 2 ? 'aspect-[4/5]' : 'aspect-square') }} relative overflow-hidden rounded-[1.3rem] bg-gradient-to-br from-[#f1cedb]/75 via-[#f8eaf0] to-[#e9def3]/80">
+                                    @if ($photo['url'])
+                                        <img class="size-full object-cover transition duration-500 group-hover:scale-105" src="{{ $photo['url'] }}" alt="{{ $photo['label'] }}" loading="lazy">
+                                    @else
+                                        <div class="absolute inset-0 grid place-items-center">
+                                            <div class="absolute -right-5 -top-5 size-36 rounded-full border border-white/80"></div>
+                                            <span class="font-serif text-6xl italic text-[#a45f7b]/55">0{{ $loop->iteration }}</span>
+                                            <span class="absolute bottom-4 rounded-full border border-white/90 bg-white/65 px-3 py-2 text-[9px] font-bold uppercase tracking-[.16em] text-ink/55 shadow-sm backdrop-blur-xl">Add a photo</span>
+                                        </div>
+                                    @endif
+                                </div>
+                                <figcaption class="px-3 pb-1 pt-3 text-xs font-semibold text-ink/65">{{ $photo['label'] }}</figcaption>
+                            </figure>
+                        @endforeach
+                    </div>
+                </div>
             </section>
 
             <section id="projects" class="scroll-mt-28 border-t border-white/80 py-16 sm:py-24">

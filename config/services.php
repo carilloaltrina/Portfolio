@@ -43,6 +43,12 @@ return [
     'portfolio' => [
         'email' => env('PORTFOLIO_EMAIL'),
         'phone' => env('PORTFOLIO_PHONE'),
+        'portrait_url' => env('PORTFOLIO_PORTRAIT_URL'),
+        'experience_photos' => [
+            ['url' => env('PORTFOLIO_EXPERIENCE_PHOTO_1'), 'label' => 'Behind the scenes'],
+            ['url' => env('PORTFOLIO_EXPERIENCE_PHOTO_2'), 'label' => 'Creative process'],
+            ['url' => env('PORTFOLIO_EXPERIENCE_PHOTO_3'), 'label' => 'Favorite moments'],
+        ],
     ],
 
 ];

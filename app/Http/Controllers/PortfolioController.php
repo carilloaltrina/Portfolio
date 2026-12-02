@@ -29,6 +29,8 @@ class PortfolioController extends Controller
                 : collect(),
             'portfolioEmail' => config('services.portfolio.email'),
             'portfolioPhone' => config('services.portfolio.phone'),
+            'portfolioPortraitUrl' => config('services.portfolio.portrait_url'),
+            'experiencePhotos' => config('services.portfolio.experience_photos'),
             'supabaseDatabaseIsConfigured' => $supabaseDatabaseIsConfigured,
         ]);
     }
