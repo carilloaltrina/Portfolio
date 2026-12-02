@@ -1,128 +1,315 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="scroll-smooth">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#fff7fa">
-    <meta name="description" content="The portfolio of Alex Morgan, an independent designer and developer creating thoughtful digital experiences.">
-    <title>Alex Morgan — Independent Designer & Developer</title>
+    <meta name="description" content="Altrina Carillo's web, multimedia, and creative work.">
+    <title>Altrina Carillo — Portfolio</title>
     @if (file_exists(public_path('build/manifest.json')) || file_exists(public_path('hot')))
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     @else
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
         <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
         <style type="text/tailwindcss">
             @theme {
                 --font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
-                --font-serif: 'Playfair Display', Georgia, serif;
+                --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+                --font-display: 'Bricolage Grotesque', 'DM Sans', sans-serif;
                 --color-paper: #fff7fa;
-                --color-ink: #402d36;
+                --color-ink: #2a1722;
                 --color-blush: #edacc3;
             }
-            html { scroll-padding-top: 2rem; }
-            body { min-width: 320px; }
         </style>
     @endif
 </head>
-<body class="bg-paper font-sans text-ink antialiased selection:bg-blush selection:text-ink">
-    <div class="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
-        <header class="flex items-center justify-between border-b border-ink/10 py-5">
-            <a href="#home" class="flex items-center gap-3" aria-label="Alex Morgan home">
-                <span class="grid size-10 place-items-center rounded-full bg-ink text-sm font-bold tracking-tight text-white">AM</span>
-                <span class="text-sm font-semibold tracking-tight">Alex Morgan<span class="text-ink/40">®</span></span>
-            </a>
-            <nav aria-label="Main navigation" class="hidden items-center gap-9 text-sm text-ink/65 md:flex">
-                <a class="transition hover:text-ink" href="#work">Work</a>
-                <a class="transition hover:text-ink" href="#about">About</a>
-                <a class="transition hover:text-ink" href="#contact">Contact</a>
-            </nav>
-            <a href="mailto:hello@example.com" class="rounded-full border border-ink/15 px-4 py-2.5 text-xs font-semibold transition hover:border-ink hover:bg-ink hover:text-white sm:px-5 sm:text-sm">Let’s talk <span aria-hidden="true">↗</span></a>
-        </header>
+<body>
+    <div class="page-canvas">
+        <div class="site-shell">
+            <header class="site-header">
+                <nav class="nav-bar" aria-label="Main navigation">
+                    <a class="nav-brand" href="#home" aria-label="Altrina Carillo home">
+                        <span class="brand-mark">&lt;AC /&gt;</span>
+                        <span class="brand-name">Altrina Carillo</span>
+                    </a>
+                    <div class="nav-links">
+                        <a href="#experience">./experience</a>
+                        <a href="#projects">./projects</a>
+                        <a href="#skills">./skills</a>
+                        <a href="#about">./about</a>
+                    </div>
+                    <div class="nav-actions">
+                        <a class="button button-dark" href="#about">Say hello <span aria-hidden="true">&nearr;</span></a>
+                    </div>
+                </nav>
+            </header>
 
-        <main id="home">
-            <section class="grid gap-12 py-16 sm:py-24 lg:grid-cols-[1.3fr_.7fr] lg:items-end lg:gap-16 lg:py-28">
-                <div>
-                    <p class="mb-7 flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[.2em] text-ink/55"><span class="size-2 rounded-full bg-blush"></span> Independent designer & developer</p>
-                    <h1 class="max-w-4xl text-[clamp(3.5rem,9vw,8.5rem)] font-medium leading-[.88] tracking-[-.075em]">Making the<br><span class="font-serif italic font-normal tracking-[-.07em]">digital</span> feel<br>more human<span class="text-blush">.</span></h1>
-                    <div class="mt-10 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-                        <p class="max-w-md text-base leading-relaxed text-ink/65 sm:text-lg">I’m Alex, a designer and developer partnering with good people to make useful, distinctive things for the web.</p>
-                        <a href="#work" class="group flex size-12 shrink-0 items-center justify-center rounded-full bg-blush text-xl transition hover:-rotate-45" aria-label="Scroll to selected work">↓</a>
+            <main id="home">
+                <section class="hero-section" aria-labelledby="hero-title">
+                    <div class="hero-copy" data-reveal>
+                        <p class="hero-badge"><span class="availability-dot" aria-hidden="true"></span> Open to projects</p>
+                        <h1 class="hero-title" id="hero-title">Hi, I&rsquo;m Altrina.<br>I build <span class="hero-highlight">for the web.</span></h1>
+                        <p class="hero-intro">I create for the web and work across video editing, photography, and automation workflows. I&rsquo;m curious about the details that make useful things feel personal.</p>
+                        <div class="hero-actions">
+                            <a class="button button-primary" href="#projects">View projects <span aria-hidden="true">&darr;</span></a>
+                            <a class="button button-secondary" href="https://github.com/carilloaltrina" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">&nearr;</span></a>
+                        </div>
+                        <div class="tag-list" aria-label="Creative disciplines">
+                            <x-tag>&lt;Web /&gt;</x-tag>
+                            <x-tag>&lt;Video /&gt;</x-tag>
+                            <x-tag>&lt;Photo /&gt;</x-tag>
+                            <x-tag>&lt;Automation /&gt;</x-tag>
+                        </div>
+                    </div>
+
+                    <div class="workspace-stage" data-reveal>
+                        <x-glass-card class="editor-window">
+                            <x-window-bar filename="altrina.ts" />
+                            <div class="editor-tabs" aria-hidden="true"><span class="editor-tab-active">altrina.ts</span><span>portfolio</span><span>main</span></div>
+                            <div class="code-scroll" tabindex="0" aria-label="Altrina's profile code sample">
+                                <pre><code><span class="code-line-number">1</span><span class="syntax-keyword">const</span> altrina = {
+<span class="code-line-number">2</span>  name: <span class="syntax-string">"Altrina Carillo"</span>,
+<span class="code-line-number">3</span>  role: <span class="syntax-string">"Web developer &amp; multimedia creator"</span>,
+<span class="code-line-number">4</span>  also: [<span class="syntax-string">"video editing"</span>, <span class="syntax-string">"photography"</span>,
+<span class="code-line-number">5</span>         <span class="syntax-string">"automation workflows"</span>],
+<span class="code-line-number">6</span>  stack: [
+@foreach ($skills->flatten() as $skill)
+<span class="code-line-number">{{ $loop->iteration + 6 }}</span>    <span class="syntax-string">{{ json_encode($skill->name) }}</span>@unless ($loop->last),@endunless
+@endforeach
+<span class="code-line-number">{{ $skills->flatten()->count() + 7 }}</span>  ],
+<span class="code-line-number">{{ $skills->flatten()->count() + 8 }}</span>  based: <span class="syntax-comment">null // add when ready</span>,
+<span class="code-line-number">{{ $skills->flatten()->count() + 9 }}</span>  status: <span class="syntax-string">"open to projects"</span>,
+<span class="code-line-number">{{ $skills->flatten()->count() + 10 }}</span>};</code></pre>
+                            </div>
+                        </x-glass-card>
+
+                        <x-terminal-block class="hero-terminal" filename="terminal — zsh">
+                            <div><span class="terminal-prompt">altrina@portfolio:~$</span> cd projects &amp;&amp; ls</div>
+                            <div class="terminal-output">
+                                @if (! $supabaseDatabaseIsConfigured)
+                                    <span class="syntax-comment"># connect Supabase to list published projects</span>
+                                @elseif ($projects->isEmpty())
+                                    <span class="syntax-comment"># no published project folders yet</span>
+                                @else
+                                    @foreach ($projects as $project)
+                                        <span>{{ $project->slug }}</span>@unless ($loop->last)<br>@endunless
+                                    @endforeach
+                                @endif
+                            </div>
+                            <div><span class="terminal-prompt">altrina@portfolio:~/projects$</span><span class="terminal-cursor" aria-hidden="true"></span></div>
+                        </x-terminal-block>
+
+                        <figure class="portrait-sticker" data-reveal>
+                            <x-window-bar filename="portrait.jpg" />
+                            <div class="portrait-image">
+                                @if ($portfolioPortraitUrl)
+                                    <img src="{{ $portfolioPortraitUrl }}" alt="Portrait of Altrina" fetchpriority="high">
+                                @else
+                                    <span aria-hidden="true">AC</span>
+                                @endif
+                            </div>
+                        </figure>
+                    </div>
+                </section>
+
+                <div class="marquee-clip" aria-hidden="true">
+                    <div class="marquee-strip">
+                        <div class="marquee-track">
+                            <span>WEB <b>&lt;/&gt;</b> VIDEO <b>&lt;/&gt;</b> PHOTO <b>&lt;/&gt;</b> AUTOMATION <b>&lt;/&gt;</b> PUBMATS <b>&lt;/&gt;</b> &nbsp;</span>
+                            <span>WEB <b>&lt;/&gt;</b> VIDEO <b>&lt;/&gt;</b> PHOTO <b>&lt;/&gt;</b> AUTOMATION <b>&lt;/&gt;</b> PUBMATS <b>&lt;/&gt;</b> &nbsp;</span>
+                        </div>
                     </div>
                 </div>
-                <aside class="relative min-h-[340px] overflow-hidden rounded-[2rem] bg-[#f3dce5] p-6 sm:min-h-[420px] sm:p-8" aria-label="Introduction">
-                    <div class="absolute -right-10 -top-14 size-64 rounded-full border border-ink/10 sm:size-80"></div>
-                    <div class="absolute -right-1 top-5 size-52 rounded-full border border-ink/10 sm:size-64"></div>
-                    <div class="absolute bottom-8 left-7 right-7 rounded-2xl bg-paper/90 p-5 backdrop-blur sm:bottom-9 sm:left-9 sm:right-9 sm:p-6">
-                        <div class="mb-5 flex items-center justify-between">
-                            <span class="text-xs font-semibold uppercase tracking-[.16em] text-ink/50">Currently available</span>
-                            <span class="size-2.5 rounded-full bg-blush ring-4 ring-blush/20"></span>
+
+                <section class="section-block experience-section" id="experience" aria-labelledby="experience-title">
+                    <div class="section-head" data-reveal>
+                        <div>
+                            <p class="section-kicker">01 / git log --career</p>
+                            <h2 class="section-title" id="experience-title">Work &amp; experience.</h2>
                         </div>
-                        <p class="text-2xl font-medium leading-tight tracking-tight sm:text-3xl">Thoughtful ideas,<br>made to work.</p>
-                        <div class="mt-6 flex items-center justify-between border-t border-ink/10 pt-4 text-xs text-ink/50"><span>Based in Manila, PH</span><span>Working worldwide ↗</span></div>
+                        <p class="section-note">A running log of the places, people, and responsibilities that shaped how I work.</p>
                     </div>
-                    <div class="absolute left-7 top-7 grid size-14 rotate-[-9deg] place-items-center rounded-2xl bg-blush text-xl shadow-lg sm:left-9 sm:top-9 sm:size-16">✳</div>
-                    <p class="absolute right-7 top-9 text-right text-xs leading-relaxed text-ink/45 sm:right-9 sm:top-10">DESIGN<br>✳ DEVELOPMENT<br>STRATEGY</p>
-                </aside>
-            </section>
 
-            <section id="work" class="border-t border-ink/10 py-16 sm:py-24">
-                <div class="mb-9 flex items-end justify-between sm:mb-12">
-                    <div><p class="mb-3 text-xs font-semibold uppercase tracking-[.2em] text-ink/45">Selected work · 2023—{{ date('Y') }}</p><h2 class="text-4xl font-medium tracking-[-.06em] sm:text-6xl">A few good things.</h2></div>
-                    <span class="hidden pb-2 text-sm text-ink/45 sm:block">01 — 03</span>
-                </div>
-                <div class="grid gap-5 md:grid-cols-2">
-                    <a href="#contact" class="group md:row-span-2">
-                        <div class="relative flex min-h-[380px] items-center justify-center overflow-hidden rounded-[1.5rem] bg-[#f1dce5] p-8 sm:min-h-[520px]">
-                            <div class="absolute left-7 top-7 rounded-full bg-white/60 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[.14em]">Brand · Digital</div>
-                            <div class="relative w-full max-w-sm rotate-[-5deg] rounded-2xl bg-[#8e5d72] p-7 text-white shadow-2xl transition duration-500 group-hover:rotate-[-2deg] group-hover:scale-[1.03] sm:p-10">
-                                <div class="mb-16 flex items-center justify-between text-xs text-white/60"><span>FIELDNOTES</span><span>01 / 03</span></div>
-                                <p class="font-serif text-5xl italic leading-[.95] tracking-tight sm:text-6xl">Make room<br>for wonder.</p>
-                                <div class="mt-14 flex items-center justify-between border-t border-white/20 pt-4 text-xs text-white/60"><span>A slower kind of travel</span><span>↗</span></div>
-                                <div class="absolute -right-5 -top-5 grid size-16 place-items-center rounded-full bg-blush text-xl text-ink">✳</div>
+                    <x-terminal-block filename="git log --career" data-reveal>
+                        @if (! $supabaseDatabaseIsConfigured)
+                            <p class="experience-empty"><span class="terminal-prompt">$</span> Connect Supabase to show your work history here. Your role, organization, dates, and description will appear as timeline cards.</p>
+                        @elseif ($experiences->isEmpty())
+                            <p class="experience-empty"><span class="terminal-prompt">$</span> No experience entries yet. Add your first role in Supabase to fill out this section.</p>
+                        @else
+                            <div class="git-log">
+                                @foreach ($experiences as $experience)
+                                    <article class="git-entry">
+                                        <h3 class="git-title"><span class="git-dot" aria-hidden="true">&#9679;</span>{{ $experience->start_date->format('M Y') }}@if ($experience->is_current) &rarr; Present @elseif ($experience->end_date) &rarr; {{ $experience->end_date->format('M Y') }} @endif &middot; {{ $experience->role }}</h3>
+                                        <p class="git-org">{{ $experience->organization }}@if ($experience->location) · {{ $experience->location }}@endif</p>
+                                        <div class="git-lines">
+                                            @foreach (preg_split('/\r\n|\r|\n/', trim($experience->description)) as $responsibility)
+                                                @if (filled($responsibility))
+                                                    <p class="git-line"><span class="git-line-mark" aria-hidden="true">│</span><span>{{ $responsibility }}</span></p>
+                                                @endif
+                                            @endforeach
+                                        </div>
+                                    </article>
+                                @endforeach
                             </div>
-                        </div>
-                        <div class="flex items-center justify-between gap-4 px-1 pt-4"><div><h3 class="font-semibold">Fieldnotes — A new way out</h3><p class="mt-1 text-sm text-ink/50">Identity, art direction, website</p></div><span class="grid size-10 shrink-0 place-items-center rounded-full border border-ink/15 transition group-hover:bg-ink group-hover:text-white">↗</span></div>
-                    </a>
-                    <a href="#contact" class="group">
-                        <div class="relative flex min-h-[260px] items-center justify-center overflow-hidden rounded-[1.5rem] bg-[#f4dce5] p-7 sm:min-h-[340px]">
-                            <div class="absolute left-6 top-6 rounded-full bg-white/60 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[.14em]">Product · UI/UX</div>
-                            <div class="flex w-full max-w-[290px] rotate-[4deg] items-center gap-4 rounded-[1.4rem] bg-[#fff8fa] p-5 shadow-xl transition duration-500 group-hover:rotate-0 group-hover:scale-[1.03]">
-                                <div class="grid size-12 shrink-0 place-items-center rounded-2xl bg-[#d998b2] text-xl">☼</div><div class="min-w-0 flex-1"><p class="text-[10px] uppercase tracking-[.15em] text-ink/45">little rituals</p><p class="mt-1 truncate text-lg font-medium">A softer morning</p></div><span class="text-xl">→</span>
-                            </div>
-                            <div class="absolute bottom-7 right-8 rotate-[-8deg] rounded-xl bg-[#ead3df] px-4 py-3 text-xs shadow-md">take it slow ☁</div>
-                        </div>
-                        <div class="flex items-center justify-between gap-4 px-1 pt-4"><div><h3 class="font-semibold">Daylight — Little rituals</h3><p class="mt-1 text-sm text-ink/50">Product strategy, mobile experience</p></div><span class="grid size-10 shrink-0 place-items-center rounded-full border border-ink/15 transition group-hover:bg-ink group-hover:text-white">↗</span></div>
-                    </a>
-                    <a href="#contact" class="group">
-                        <div class="relative flex min-h-[260px] items-center justify-center overflow-hidden rounded-[1.5rem] bg-[#e9e0ed] p-7 sm:min-h-[340px]">
-                            <div class="absolute left-6 top-6 rounded-full bg-white/60 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[.14em]">Web · Development</div>
-                            <div class="relative w-full max-w-[310px] rounded-xl bg-[#fff8fa] p-5 shadow-xl transition duration-500 group-hover:-translate-y-2 sm:p-6">
-                                <div class="mb-8 flex gap-1.5"><span class="size-2 rounded-full bg-[#e7a698]"></span><span class="size-2 rounded-full bg-[#e3c478]"></span><span class="size-2 rounded-full bg-[#9fb991]"></span></div>
-                                <p class="text-xs text-ink/45">GOOD THINGS, GROWN WELL</p><p class="mt-2 font-serif text-4xl italic tracking-tight">Rooted in<br>the everyday.</p>
-                                <div class="mt-7 flex items-center justify-between border-t border-ink/10 pt-3 text-[10px] text-ink/45"><span>SHOP THE COLLECTION</span><span>↗</span></div>
-                            </div>
-                        </div>
-                        <div class="flex items-center justify-between gap-4 px-1 pt-4"><div><h3 class="font-semibold">Common Ground — Grown well</h3><p class="mt-1 text-sm text-ink/50">E-commerce, creative development</p></div><span class="grid size-10 shrink-0 place-items-center rounded-full border border-ink/15 transition group-hover:bg-ink group-hover:text-white">↗</span></div>
-                    </a>
-                </div>
-            </section>
+                        @endif
+                    </x-terminal-block>
 
-            <section id="about" class="grid gap-10 border-t border-ink/10 py-16 sm:py-24 lg:grid-cols-[.8fr_1.2fr] lg:gap-20">
-                <div><p class="mb-3 text-xs font-semibold uppercase tracking-[.2em] text-ink/45">A little about me</p><h2 class="text-4xl font-medium leading-[1.02] tracking-[-.06em] sm:text-6xl">Curious by nature.<br><span class="font-serif italic font-normal">Careful by design.</span></h2></div>
-                <div class="grid gap-8 sm:grid-cols-2 sm:gap-10">
-                    <p class="text-lg leading-relaxed text-ink/65">I bring a hands-on approach to design and development, helping teams turn big ideas into clear, considered digital experiences. Good work starts with listening, asking better questions, and sweating the small stuff.</p>
-                    <div><p class="mb-4 text-xs font-semibold uppercase tracking-[.16em] text-ink/45">A few things I do</p><ul class="space-y-3 text-sm"><li class="flex justify-between border-b border-ink/10 pb-3"><span>Digital product design</span><span class="text-ink/40">01</span></li><li class="flex justify-between border-b border-ink/10 pb-3"><span>Creative development</span><span class="text-ink/40">02</span></li><li class="flex justify-between border-b border-ink/10 pb-3"><span>Brand & art direction</span><span class="text-ink/40">03</span></li><li class="flex justify-between border-b border-ink/10 pb-3"><span>Webflow & Laravel</span><span class="text-ink/40">04</span></li></ul></div>
-                </div>
-            </section>
+                    <div class="experience-photos" role="group" aria-label="Photos from Altrina's experience">
+                        @foreach ($experiencePhotos as $photo)
+                            <figure data-reveal>
+                                <div class="experience-photo">
+                                    @if ($photo['url'])
+                                        <img src="{{ $photo['url'] }}" alt="{{ $photo['label'] }}" loading="lazy">
+                                    @else
+                                        <span class="experience-photo-placeholder">// add photo</span>
+                                    @endif
+                                </div>
+                                <figcaption>{{ $photo['label'] }}</figcaption>
+                            </figure>
+                        @endforeach
+                    </div>
+                </section>
 
-            <section id="contact" class="mb-8 overflow-hidden rounded-[2rem] bg-[#f4dce5] px-6 py-12 text-ink sm:px-12 sm:py-16 lg:px-16 lg:py-20">
-                <div class="grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end"><div><p class="mb-5 text-xs font-semibold uppercase tracking-[.2em] text-ink/55">Have a good one in mind?</p><h2 class="max-w-3xl text-5xl font-medium leading-[.95] tracking-[-.065em] sm:text-7xl">Let’s make<br><span class="font-serif italic font-normal text-[#a45f7b]">something matter.</span></h2></div><a href="mailto:hello@example.com" class="flex w-fit items-center gap-4 rounded-full bg-ink px-6 py-4 text-sm font-semibold text-white transition hover:scale-[1.03]">Start a conversation <span class="text-lg">↗</span></a></div>
-                <div class="mt-14 flex flex-col gap-4 border-t border-ink/15 pt-5 text-xs text-ink/55 sm:flex-row sm:items-center sm:justify-between"><span>Available for select projects · {{ date('Y') }}</span><div class="flex gap-6"><a class="transition hover:text-ink" href="https://www.linkedin.com/" target="_blank" rel="noreferrer">LinkedIn ↗</a><a class="transition hover:text-ink" href="https://www.instagram.com/" target="_blank" rel="noreferrer">Instagram ↗</a><a class="transition hover:text-ink" href="mailto:hello@example.com">Email ↗</a></div></div>
-            </section>
-        </main>
-        <footer class="flex flex-col gap-2 pb-7 text-xs text-ink/40 sm:flex-row sm:items-center sm:justify-between"><span>© {{ date('Y') }} Alex Morgan. Made with care.</span><a href="#home" class="transition hover:text-ink">Back to top ↑</a></footer>
+                <section class="section-block projects-section" id="projects" aria-labelledby="projects-title">
+                    <div class="section-head" data-reveal>
+                        <div>
+                            <p class="section-kicker">02 / selected files</p>
+                            <h2 class="section-title" id="projects-title">A flexible canvas.</h2>
+                        </div>
+                        <p class="section-note">Projects across code, image, motion, and the systems that help ideas get made.</p>
+                    </div>
+
+                    <div class="filter-bar" role="group" aria-label="Filter projects by category">
+                        <button class="filter-button" type="button" aria-pressed="true" data-project-filter="all">All</button>
+                        <button class="filter-button" type="button" aria-pressed="false" data-project-filter="web">Web</button>
+                        <button class="filter-button" type="button" aria-pressed="false" data-project-filter="pubmats-design">Pubmats &amp; Design</button>
+                        <button class="filter-button" type="button" aria-pressed="false" data-project-filter="video-editing">Video edit</button>
+                        <button class="filter-button" type="button" aria-pressed="false" data-project-filter="photography">Photography</button>
+                        <button class="filter-button" type="button" aria-pressed="false" data-project-filter="automation">Automation</button>
+                    </div>
+
+                    @if (! $supabaseDatabaseIsConfigured)
+                        <div class="empty-state">Connect Supabase to show your projects here. Media cards keep their original proportions, so portrait photos display in full instead of being cropped.</div>
+                    @elseif ($projects->isEmpty())
+                        <div class="empty-state">No projects are listed in this category yet.</div>
+                    @else
+                        <div class="projects-grid" id="project-gallery" aria-label="Portfolio projects">
+                            @foreach ($projects as $project)
+                                @php
+                                    $firstAsset = $project->assets->first();
+                                    $filename = $firstAsset ? basename($firstAsset->storage_path) : $project->slug.'.project';
+                                @endphp
+                                <x-glass-card class="project-window" data-project-card data-project-category="{{ $project->category }}">
+                                    <x-window-bar :filename="$filename" />
+                                    @if ($project->assets->isNotEmpty())
+                                        <div class="project-visuals">
+                                            @foreach ($project->assets as $asset)
+                                                @if ($asset->public_url)
+                                                    <figure class="project-visual">
+                                                        @if ($asset->asset_type === 'video')
+                                                            <video controls preload="metadata" aria-label="{{ $asset->alt_text ?: $project->title }}"><source src="{{ $asset->public_url }}"></video>
+                                                        @else
+                                                            <img src="{{ $asset->public_url }}" alt="{{ $asset->alt_text ?: $project->title }}" loading="lazy">
+                                                        @endif
+                                                        @if ($asset->caption)<figcaption>{{ $asset->caption }}</figcaption>@endif
+                                                    </figure>
+                                                @endif
+                                            @endforeach
+                                        </div>
+                                    @endif
+                                    <div class="project-copy">
+                                        <div class="project-meta">
+                                            <x-tag>{{ $project->category }}</x-tag>
+                                            @if ($project->completed_at)<span>{{ $project->completed_at->format('Y') }}</span>@endif
+                                        </div>
+                                        <h3 class="project-title">{{ $project->title }}</h3>
+                                        @if ($project->client_name)<p class="project-org">{{ $project->client_name }}</p>@endif
+                                        <p class="project-description">{{ $project->summary }}</p>
+                                        @if ($project->description)<p class="project-description">{{ $project->description }}</p>@endif
+                                        <p class="project-tools">// tools: not specified in project entry</p>
+                                        @if ($project->project_url)<a class="project-link" href="{{ $project->project_url }}" target="_blank" rel="noreferrer">View project <span aria-hidden="true">&nearr;</span></a>@endif
+                                    </div>
+                                </x-glass-card>
+                            @endforeach
+                        </div>
+                        <p class="empty-state" data-project-empty hidden>No projects are listed in this category yet.</p>
+                    @endif
+                </section>
+
+                <section class="section-block skills-section" id="skills" aria-labelledby="skills-title">
+                    <div class="skills-layout">
+                        <div class="skills-copy" data-reveal>
+                            <p class="section-kicker">03 / package.json</p>
+                            <h2 class="section-title" id="skills-title">Tools &amp; skills.</h2>
+                            <p>The tools and techniques I reach for while building, editing, designing, and finding a better workflow.</p>
+                        </div>
+                        <div class="skills-window" data-reveal>
+                            <x-window-bar filename="package.json" />
+                            @if (! $supabaseDatabaseIsConfigured)
+                                <div class="skills-empty">Connect Supabase to list your tools here. Add a skill row whenever you learn a new tool.</div>
+                            @elseif ($skills->isEmpty())
+                                <div class="skills-empty">No skills added yet. Add names and categories in the Supabase <code>skills</code> table.</div>
+                            @else
+                                <pre class="json-code"><code>{
+  <span class="json-key">"skills"</span>: {
+@foreach ($skills as $category => $categorySkills)
+    <span class="json-key">{{ json_encode($category) }}</span>: [
+@foreach ($categorySkills as $skill)
+      { <span class="json-key">"name"</span>: <span class="json-string">{{ json_encode($skill->name) }}</span>, <span class="json-key">"proficiency"</span>: <span class="json-string">{{ json_encode($skill->proficiency) }}</span> }@unless ($loop->last),@endunless
+@endforeach
+    ]@unless ($loop->last),@endunless
+@endforeach
+  }
+}</code></pre>
+                            @endif
+                        </div>
+                    </div>
+                </section>
+
+                <section class="section-block about-section" id="about" aria-labelledby="about-title">
+                    <div class="section-head" data-reveal>
+                        <div>
+                            <p class="section-kicker">04 / about &amp; contact</p>
+                            <h2 class="section-title" id="about-title">A little more about me.</h2>
+                        </div>
+                    </div>
+                    <div class="about-layout">
+                        <x-glass-card class="about-card" data-reveal>
+                            <p class="section-kicker">Hello, I&rsquo;m Altrina</p>
+                            <p class="about-lede">Creative, curious, and always finding a new tool to learn.</p>
+                            <p>I bring together work experience, creative projects, and the tools I use to make them. I&rsquo;m interested in multimedia storytelling, video editing, photography, and practical automation workflows.</p>
+                        </x-glass-card>
+                        <x-terminal-block class="contact-window" filename="contact.sh" data-reveal>
+                            <div class="contact-content">
+                                <p class="contact-line"><span class="prompt">$</span> contact --github carilloaltrina</p>
+                                <p class="contact-line">github: <a href="https://github.com/carilloaltrina" target="_blank" rel="noreferrer">github.com/carilloaltrina</a></p>
+                                @if ($portfolioEmail)<p class="contact-line">email: {{ $portfolioEmail }}</p>@endif
+                                @if ($portfolioPhone)<p class="contact-line">phone: {{ $portfolioPhone }}</p>@endif
+                                @unless ($portfolioEmail || $portfolioPhone)
+                                    <p class="contact-line">Email and phone details are being added. For now, you can connect with me through GitHub.</p>
+                                @endunless
+                                <div class="contact-actions">
+                                    <a class="button button-secondary" href="https://github.com/carilloaltrina" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">&nearr;</span></a>
+                                    @if ($portfolioEmail)<a class="button button-secondary" href="mailto:{{ $portfolioEmail }}">Email</a>@endif
+                                    @if ($portfolioPhone)<a class="button button-secondary" href="tel:{{ preg_replace('/[^0-9+]/', '', $portfolioPhone) }}">Call</a>@endif
+                                </div>
+                            </div>
+                        </x-terminal-block>
+                    </div>
+                </section>
+            </main>
+
+            <footer class="site-footer">
+                <p class="footer-outline" aria-hidden="true">ALTRINA CARILLO</p>
+                <div class="footer-bottom">
+                    <small>&copy; {{ date('Y') }} Altrina Carillo</small>
+                    <small>Work / Projects / About</small>
+                    <a href="#home">Back to top &uarr;</a>
+                </div>
+            </footer>
+        </div>
     </div>
 </body>
 </html>
