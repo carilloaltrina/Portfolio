@@ -75,7 +75,7 @@ video {
 }
 
 .site-shell {
-    width: min(calc(100% - clamp(32px, 4.2vw, 60px)), 1680px);
+    width: min(calc(100% - 300px), 1680px);
     margin-inline: auto;
 }
 
@@ -1117,6 +1117,12 @@ video {
 @media (min-width: 1100px) {
     .project-window:nth-child(even) {
         margin-top: 34px;
+    }
+}
+
+@media (max-width: 1279px) {
+    .site-shell {
+        width: calc(100% - 32px);
     }
 }
 
