@@ -34,7 +34,7 @@
         <div class="absolute left-[46%] top-[105rem] size-72 rounded-full bg-[#edacc3]/20 blur-3xl"></div>
     </div>
 
-    <div class="mx-auto w-full px-4 sm:px-6 lg:px-[30px]">
+    <div class="mx-auto w-full px-4 sm:px-6 lg:px-[150px]">
         <header class="sticky top-3 z-20 mt-3 rounded-[1.4rem] border border-white/90 bg-white/75 px-4 shadow-[0_16px_50px_rgba(111,66,86,.12)] backdrop-blur-2xl sm:px-6">
             <div class="flex min-h-16 items-center justify-between gap-4">
                 <a href="#home" class="flex shrink-0 items-center gap-3" aria-label="Altrina Carillo home">
@@ -52,7 +52,7 @@
 
         <main id="home">
             <section class="relative grid gap-8 py-14 sm:gap-10 sm:py-20 lg:grid-cols-[1.08fr_.92fr] lg:items-center lg:gap-8 lg:py-24 2xl:gap-14">
-                <div>
+                <div data-reveal>
                     <p class="mb-7 inline-flex items-center gap-2.5 rounded-full border border-white/80 bg-white/55 px-4 py-2 text-xs font-semibold uppercase tracking-[.16em] text-ink/60 shadow-sm backdrop-blur-xl"><span class="size-2 rounded-full bg-[#be7892]"></span> Work · Creative projects · About</p>
                     <h1 class="max-w-4xl text-[clamp(4rem,10vw,9.5rem)] font-medium leading-[.78] tracking-[-.09em]">Ideas<br>made <span class="relative inline-block font-serif italic font-normal tracking-[-.08em] text-[#a45f7b]">visible<span class="absolute -bottom-2 left-1 right-0 h-2 rotate-[-3deg] rounded-full bg-[#edacc3]/60"></span></span><span class="text-[#c4819a]">.</span></h1>
                     <div class="mt-10 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
@@ -65,7 +65,7 @@
                         <span class="-rotate-1 rounded-full border border-white/90 bg-white/60 px-4 py-2.5 shadow-sm backdrop-blur-lg">Creative automation</span>
                     </div>
                 </div>
-                <aside class="relative min-h-[440px] w-full overflow-hidden rounded-[2.3rem] border-[5px] border-white/90 bg-white/40 p-6 shadow-[0_30px_90px_rgba(111,66,86,.2)] backdrop-blur-2xl sm:min-h-[580px] sm:p-8" aria-label="Portrait of Altrina">
+                <aside data-reveal class="relative min-h-[440px] w-full overflow-hidden rounded-[2.3rem] border-[5px] border-white/90 bg-white/40 p-6 shadow-[0_30px_90px_rgba(111,66,86,.2)] backdrop-blur-2xl sm:min-h-[580px] sm:p-8" aria-label="Portrait of Altrina">
                     @if ($portfolioPortraitUrl)
                         <img class="absolute inset-0 size-full object-cover" src="{{ $portfolioPortraitUrl }}" alt="Portrait of Altrina" fetchpriority="high">
                     @else
@@ -91,7 +91,7 @@
             </section>
 
             <section id="work" class="scroll-mt-28 border-t border-white/80 py-16 sm:py-24">
-                <div class="mb-9 flex flex-col gap-4 sm:mb-12 sm:flex-row sm:items-end sm:justify-between">
+                <div data-reveal class="mb-9 flex flex-col gap-4 sm:mb-12 sm:flex-row sm:items-end sm:justify-between">
                     <div><p class="mb-3 text-xs font-semibold uppercase tracking-[.2em] text-ink/45">01 · Work &amp; experience</p><h2 class="text-4xl font-medium tracking-[-.06em] sm:text-6xl">Where I&rsquo;ve worked.</h2></div>
                     <p class="max-w-sm text-sm leading-relaxed text-ink/55">Roles, responsibilities, and experience. Add or update entries in the Supabase <code class="rounded bg-white/70 px-1.5 py-0.5">work_experiences</code> table.</p>
                 </div>
@@ -102,7 +102,7 @@
                 @else
                     <div class="grid gap-4 lg:grid-cols-2">
                         @foreach ($experiences as $experience)
-                            <article class="group relative overflow-hidden rounded-[1.8rem] border border-white/90 bg-white/60 p-6 shadow-[0_16px_45px_rgba(111,66,86,.09)] backdrop-blur-2xl transition duration-300 hover:-translate-y-1 sm:p-8">
+                            <article data-reveal class="group relative overflow-hidden rounded-[1.8rem] border border-white/90 bg-white/60 p-6 shadow-[0_16px_45px_rgba(111,66,86,.09)] backdrop-blur-2xl transition duration-300 hover:-translate-y-1 sm:p-8">
                                 <span class="pointer-events-none absolute -right-2 -top-8 font-serif text-8xl italic text-[#f1cedb]/60 transition group-hover:rotate-6" aria-hidden="true">0{{ $loop->iteration }}</span>
                                 <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between"><div><p class="text-xs font-semibold uppercase tracking-[.14em] text-[#a45f7b]">{{ $experience->organization }}</p><h3 class="mt-2 text-xl font-semibold tracking-tight sm:text-2xl">{{ $experience->role }}</h3></div><span class="w-fit rounded-full border border-white/90 bg-white/65 px-3 py-1.5 text-xs font-medium text-ink/55">{{ $experience->start_date->format('M Y') }} — {{ $experience->is_current ? 'Present' : ($experience->end_date?->format('M Y') ?? '') }}</span></div>
                                 @if ($experience->location)<p class="mt-2 text-sm text-ink/45">{{ $experience->location }}</p>@endif
@@ -118,7 +118,7 @@
                     </div>
                     <div class="grid gap-4 sm:grid-cols-3 sm:items-start">
                         @foreach ($experiencePhotos as $photo)
-                            <figure class="group overflow-hidden rounded-[1.8rem] border border-white/90 bg-white/50 p-2.5 shadow-[0_18px_50px_rgba(111,66,86,.1)] backdrop-blur-2xl transition duration-300 hover:-translate-y-1 {{ $loop->iteration === 2 ? 'sm:mt-10' : '' }}">
+                            <figure data-reveal class="group overflow-hidden rounded-[1.8rem] border border-white/90 bg-white/50 p-2.5 shadow-[0_18px_50px_rgba(111,66,86,.1)] backdrop-blur-2xl transition duration-300 hover:-translate-y-1 {{ $loop->iteration === 2 ? 'sm:mt-10' : '' }}">
                                 <div class="{{ $loop->first ? 'aspect-[4/3]' : ($loop->iteration === 2 ? 'aspect-[4/5]' : 'aspect-square') }} relative overflow-hidden rounded-[1.3rem] bg-gradient-to-br from-[#f1cedb]/75 via-[#f8eaf0] to-[#e9def3]/80">
                                     @if ($photo['url'])
                                         <img class="size-full object-cover transition duration-500 group-hover:scale-105" src="{{ $photo['url'] }}" alt="{{ $photo['label'] }}" loading="lazy">
@@ -140,7 +140,7 @@
             <section id="projects" class="scroll-mt-28 border-t border-white/80 py-16 sm:py-24">
                 <div class="mb-9 flex flex-col gap-5 sm:mb-12">
                     <div><p class="mb-3 text-xs font-semibold uppercase tracking-[.2em] text-ink/45">02 · Multimedia &amp; projects</p><h2 class="text-4xl font-medium tracking-[-.06em] sm:text-6xl">A flexible canvas.</h2></div>
-                    <nav class="sticky top-20 z-10 -mx-2 overflow-x-auto border-b border-ink/10 bg-paper/85 px-2 backdrop-blur-xl" aria-label="Project categories">
+                    <nav data-reveal class="sticky top-20 z-10 -mx-2 overflow-x-auto border-b border-ink/10 bg-paper/85 px-2 backdrop-blur-xl" aria-label="Project categories">
                         <div class="flex min-w-max gap-6 sm:gap-8" role="tablist">
                             <button class="border-b-2 border-[#a45f7b] px-1 py-4 text-xs font-semibold text-ink transition sm:text-sm" type="button" role="tab" aria-selected="true" aria-controls="project-gallery" data-project-tab="all">All work</button>
                             <button class="border-b-2 border-transparent px-1 py-4 text-xs font-semibold text-ink/55 transition hover:border-[#a45f7b]/40 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a45f7b] sm:text-sm" type="button" role="tab" aria-selected="false" aria-controls="project-gallery" data-project-tab="publication-materials">Publication Materials</button>
@@ -153,7 +153,7 @@
                 @if (! $supabaseDatabaseIsConfigured)
                     <div class="rounded-3xl border border-white/85 bg-white/45 p-6 text-sm leading-relaxed text-ink/60 shadow-sm backdrop-blur-xl sm:p-8">Connect Supabase to show your projects here. Media cards keep their original proportions, so portrait photos display in full instead of being cropped.</div>
                 @else
-                    <div id="project-gallery" class="columns-1 gap-5 sm:columns-2 xl:columns-3 2xl:columns-4" role="tabpanel" aria-label="All work">
+                    <div data-reveal id="project-gallery" class="columns-1 gap-5 sm:columns-2 xl:columns-3 2xl:columns-4" role="tabpanel" aria-label="All work">
                         @foreach ($projects as $project)
                             <article class="mb-5 inline-block w-full break-inside-avoid overflow-hidden rounded-[1.7rem] border border-white/90 bg-white/50 p-3 shadow-[0_14px_42px_rgba(111,66,86,.09)] backdrop-blur-xl transition duration-200" data-project-card data-project-category="{{ $project->category }}">
                                 @foreach ($project->assets as $asset)
@@ -186,7 +186,7 @@
             <section id="about" class="scroll-mt-28 border-t border-white/80 py-16 sm:py-24">
                 <div class="mb-9 sm:mb-12"><p class="mb-3 text-xs font-semibold uppercase tracking-[.2em] text-ink/45">03 · About &amp; contact</p><h2 class="text-4xl font-medium tracking-[-.06em] sm:text-6xl">A little more about me.</h2></div>
                 <div class="grid gap-5 lg:grid-cols-[1.05fr_.95fr]">
-                    <article class="rounded-[1.8rem] border border-white/90 bg-white/55 p-6 shadow-[0_14px_42px_rgba(111,66,86,.08)] backdrop-blur-2xl sm:p-9">
+                    <article data-reveal class="rounded-[1.8rem] border border-white/90 bg-white/55 p-6 shadow-[0_14px_42px_rgba(111,66,86,.08)] backdrop-blur-2xl sm:p-9">
                         <p class="text-xs font-semibold uppercase tracking-[.16em] text-[#a45f7b]">Hello, I&rsquo;m Altrina</p>
                         <h3 class="mt-4 max-w-xl text-3xl font-medium leading-tight tracking-[-.045em] sm:text-4xl">Creative, curious, and always finding a new tool to learn.</h3>
                         <p class="mt-5 max-w-2xl text-sm leading-relaxed text-ink/65 sm:text-base">I bring together work experience, creative projects, and the tools I use to make them. I&rsquo;m interested in multimedia storytelling, video editing, photography, and practical automation workflows.</p>
@@ -200,7 +200,7 @@
                             </div>
                         </div>
                     </article>
-                    <article class="rounded-[1.8rem] border border-white/90 bg-white/55 p-6 shadow-[0_14px_42px_rgba(111,66,86,.08)] backdrop-blur-2xl sm:p-9">
+                    <article data-reveal class="rounded-[1.8rem] border border-white/90 bg-white/55 p-6 shadow-[0_14px_42px_rgba(111,66,86,.08)] backdrop-blur-2xl sm:p-9">
                         <div class="flex flex-wrap items-end justify-between gap-3"><div><p class="text-xs font-semibold uppercase tracking-[.16em] text-[#a45f7b]">Tools &amp; skills</p><h3 class="mt-2 text-2xl font-semibold tracking-tight">What I work with.</h3></div><span class="rounded-full bg-[#f1d8e3]/75 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[.1em] text-ink/55">Managed in Supabase</span></div>
                         @if (! $supabaseDatabaseIsConfigured)
                             <p class="mt-6 rounded-2xl border border-white/90 bg-white/55 p-4 text-sm leading-relaxed text-ink/60">Connect Supabase to list your tools here. Add a skill row whenever you learn a new tool.</p>
