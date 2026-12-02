@@ -34,7 +34,7 @@
         <div class="absolute left-[46%] top-[105rem] size-72 rounded-full bg-[#edacc3]/20 blur-3xl"></div>
     </div>
 
-    <div class="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
+    <div class="mx-auto w-full px-4 sm:px-6 lg:px-8 2xl:px-10">
         <header class="sticky top-3 z-20 mt-3 rounded-[1.4rem] border border-white/90 bg-white/75 px-4 shadow-[0_16px_50px_rgba(111,66,86,.12)] backdrop-blur-2xl sm:px-6">
             <div class="flex min-h-16 items-center justify-between gap-4">
                 <a href="#home" class="flex shrink-0 items-center gap-3" aria-label="Altrina Carillo home">
@@ -51,7 +51,7 @@
         </header>
 
         <main id="home">
-            <section class="relative grid gap-12 py-14 sm:py-20 lg:grid-cols-[1.08fr_.92fr] lg:items-center lg:gap-10 lg:py-24">
+            <section class="relative grid gap-8 py-14 sm:gap-10 sm:py-20 lg:grid-cols-[1.08fr_.92fr] lg:items-center lg:gap-8 lg:py-24 2xl:gap-14">
                 <div>
                     <p class="mb-7 inline-flex items-center gap-2.5 rounded-full border border-white/80 bg-white/55 px-4 py-2 text-xs font-semibold uppercase tracking-[.16em] text-ink/60 shadow-sm backdrop-blur-xl"><span class="size-2 rounded-full bg-[#be7892]"></span> Work · Creative projects · About</p>
                     <h1 class="max-w-4xl text-[clamp(4rem,10vw,9.5rem)] font-medium leading-[.78] tracking-[-.09em]">Ideas<br>made <span class="relative inline-block font-serif italic font-normal tracking-[-.08em] text-[#a45f7b]">visible<span class="absolute -bottom-2 left-1 right-0 h-2 rotate-[-3deg] rounded-full bg-[#edacc3]/60"></span></span><span class="text-[#c4819a]">.</span></h1>
@@ -65,7 +65,7 @@
                         <span class="-rotate-1 rounded-full border border-white/90 bg-white/60 px-4 py-2.5 shadow-sm backdrop-blur-lg">Creative automation</span>
                     </div>
                 </div>
-                <aside class="relative mx-auto min-h-[440px] w-full max-w-[570px] overflow-hidden rounded-[2.3rem] border-[5px] border-white/90 bg-white/40 p-6 shadow-[0_30px_90px_rgba(111,66,86,.2)] backdrop-blur-2xl sm:min-h-[580px] sm:p-8 lg:mr-0" aria-label="Portrait of Altrina">
+                <aside class="relative min-h-[440px] w-full overflow-hidden rounded-[2.3rem] border-[5px] border-white/90 bg-white/40 p-6 shadow-[0_30px_90px_rgba(111,66,86,.2)] backdrop-blur-2xl sm:min-h-[580px] sm:p-8" aria-label="Portrait of Altrina">
                     @if ($portfolioPortraitUrl)
                         <img class="absolute inset-0 size-full object-cover" src="{{ $portfolioPortraitUrl }}" alt="Portrait of Altrina" fetchpriority="high">
                     @else
@@ -153,7 +153,7 @@
                 @if (! $supabaseDatabaseIsConfigured)
                     <div class="rounded-3xl border border-white/85 bg-white/45 p-6 text-sm leading-relaxed text-ink/60 shadow-sm backdrop-blur-xl sm:p-8">Connect Supabase to show your projects here. Media cards keep their original proportions, so portrait photos display in full instead of being cropped.</div>
                 @else
-                    <div id="project-gallery" class="columns-1 gap-5 sm:columns-2 xl:columns-3" role="tabpanel" aria-label="All work">
+                    <div id="project-gallery" class="columns-1 gap-5 sm:columns-2 xl:columns-3 2xl:columns-4" role="tabpanel" aria-label="All work">
                         @foreach ($projects as $project)
                             <article class="mb-5 inline-block w-full break-inside-avoid overflow-hidden rounded-[1.7rem] border border-white/90 bg-white/50 p-3 shadow-[0_14px_42px_rgba(111,66,86,.09)] backdrop-blur-xl transition duration-200" data-project-card data-project-category="{{ $project->category }}">
                                 @foreach ($project->assets as $asset)
