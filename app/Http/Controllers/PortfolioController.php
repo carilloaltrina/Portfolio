@@ -19,7 +19,7 @@ class PortfolioController extends Controller
 
         return view('welcome', [
             'projects' => $supabaseDatabaseIsConfigured
-                ? Project::query()->where('is_published', true)->with('assets')->orderByDesc('is_featured')->orderBy('sort_order')->get()
+                ? Project::query()->where('is_published', true)->with('assets')->orderByDesc('created_at')->orderByDesc('is_featured')->orderBy('sort_order')->get()
                 : collect(),
             'experiences' => $supabaseDatabaseIsConfigured
                 ? WorkExperience::query()->where('is_visible', true)->orderByDesc('is_current')->orderByDesc('start_date')->orderBy('sort_order')->get()
