@@ -216,39 +216,43 @@
                         @endphp
                         <div class="project-masonry" id="project-gallery" aria-label="Portfolio projects">
                             @foreach ($projects as $project)
-                                <x-glass-card class="project-caption" data-project-card data-project-category="{{ $project->category }}">
-                                    <div class="project-meta">
-                                        <x-tag>{{ $project->category }}</x-tag>
-                                        @if ($project->completed_at)<span>{{ $project->completed_at->format('Y') }}</span>@endif
-                                    </div>
-                                    <h3 class="project-title">{{ $project->title }}</h3>
-                                    @if ($project->client_name)<p class="project-org">{{ $project->client_name }}</p>@endif
-                                    <p class="project-description">{{ $project->summary }}</p>
-                                    @if ($project->description)<p class="project-description">{{ $project->description }}</p>@endif
-                                    <p class="project-tools">// tools: not specified in project entry</p>
-                                    @if ($project->project_url)<a class="project-link" href="{{ $project->project_url }}" target="_blank" rel="noreferrer">View project <span aria-hidden="true">&nearr;</span></a>@endif
-                                </x-glass-card>
-                                @foreach ($project->assets as $asset)
-                                    @if ($asset->public_url)
-                                        @php
-                                            [$imageWidth, $imageHeight] = $projectImageDimensions[basename($asset->storage_path)] ?? [null, null];
-                                        @endphp
-                                        <figure class="project-image-tile" data-project-card data-project-category="{{ $project->category }}">
-                                            @if ($asset->asset_type === 'video')
-                                                <video controls preload="metadata" aria-label="{{ $asset->alt_text ?: $project->title }}"><source src="{{ $asset->public_url }}"></video>
-                                            @else
-                                                <img
-                                                    @if ($imageWidth && $imageHeight) width="{{ $imageWidth }}" height="{{ $imageHeight }}" @endif
-                                                    src="{{ $asset->public_url }}"
-                                                    alt="{{ $asset->alt_text ?: $project->title }}"
-                                                    loading="lazy"
-                                                    decoding="async"
-                                                >
+                                <article class="project-entry">
+                                    <x-glass-card class="project-caption" data-project-card data-project-category="{{ $project->category }}">
+                                        <div class="project-meta">
+                                            <x-tag>{{ $project->category }}</x-tag>
+                                            @if ($project->completed_at)<span>{{ $project->completed_at->format('Y') }}</span>@endif
+                                        </div>
+                                        <h3 class="project-title">{{ $project->title }}</h3>
+                                        @if ($project->client_name)<p class="project-org">{{ $project->client_name }}</p>@endif
+                                        <p class="project-description">{{ $project->summary }}</p>
+                                        @if ($project->description)<p class="project-description">{{ $project->description }}</p>@endif
+                                        <p class="project-tools">// tools: not specified in project entry</p>
+                                        @if ($project->project_url)<a class="project-link" href="{{ $project->project_url }}" target="_blank" rel="noreferrer">View project <span aria-hidden="true">&nearr;</span></a>@endif
+                                    </x-glass-card>
+                                    <div class="project-media-grid">
+                                        @foreach ($project->assets as $asset)
+                                            @if ($asset->public_url)
+                                                @php
+                                                    [$imageWidth, $imageHeight] = $projectImageDimensions[basename($asset->storage_path)] ?? [null, null];
+                                                @endphp
+                                                <figure class="project-image-tile" data-project-card data-project-category="{{ $project->category }}">
+                                                    @if ($asset->asset_type === 'video')
+                                                        <video controls preload="metadata" aria-label="{{ $asset->alt_text ?: $project->title }}"><source src="{{ $asset->public_url }}"></video>
+                                                    @else
+                                                        <img
+                                                            @if ($imageWidth && $imageHeight) width="{{ $imageWidth }}" height="{{ $imageHeight }}" @endif
+                                                            src="{{ $asset->public_url }}"
+                                                            alt="{{ $asset->alt_text ?: $project->title }}"
+                                                            loading="lazy"
+                                                            decoding="async"
+                                                        >
+                                                    @endif
+                                                    @if ($asset->caption)<figcaption>{{ $asset->caption }}</figcaption>@endif
+                                                </figure>
                                             @endif
-                                            @if ($asset->caption)<figcaption>{{ $asset->caption }}</figcaption>@endif
-                                        </figure>
-                                    @endif
-                                @endforeach
+                                        @endforeach
+                                    </div>
+                                </article>
                             @endforeach
                         </div>
                         <p class="empty-state" data-project-empty hidden>No projects are listed in this category yet.</p>

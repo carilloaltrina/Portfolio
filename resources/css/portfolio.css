@@ -833,19 +833,18 @@ video {
 }
 
 .project-masonry {
-    columns: 3;
-    column-gap: 20px;
+    display: grid;
+    gap: 28px;
 }
 
-.project-caption,
-.project-image-tile {
+.project-entry {
     width: 100%;
-    break-inside: avoid;
 }
 
 .project-caption {
-    display: inline-block;
-    margin: 0 0 20px;
+    display: block;
+    width: 100%;
+    margin: 0 0 12px;
     padding: 15px 16px;
     border-radius: 16px;
 }
@@ -856,8 +855,14 @@ video {
 }
 
 .project-image-tile {
-    display: inline-block;
-    margin: 0 0 20px;
+    min-width: 0;
+    margin: 0;
+}
+
+.project-media-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
 }
 
 .project-image-tile img,
@@ -1108,8 +1113,8 @@ video {
 }
 
 @media (max-width: 900px) {
-    .project-masonry {
-        columns: 2;
+    .project-media-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .hero-section {
@@ -1249,8 +1254,8 @@ video {
         padding-inline: 6px;
     }
 
-    .project-masonry {
-        columns: 1;
+    .project-media-grid {
+        grid-template-columns: minmax(0, 1fr);
     }
 
     .footer-bottom {
