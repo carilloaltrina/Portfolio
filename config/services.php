@@ -41,8 +41,8 @@ return [
     ],
 
     'portfolio' => [
-        'email' => env('PORTFOLIO_EMAIL'),
-        'phone' => env('PORTFOLIO_PHONE'),
+        'email' => env('PORTFOLIO_EMAIL') ?: 'carilloaltrina@gmail.com',
+        'phone' => env('PORTFOLIO_PHONE') ?: '+63 994 387 4338',
         'portrait_url' => env('PORTFOLIO_PORTRAIT_URL'),
         'experience_photos' => [
             ['url' => env('PORTFOLIO_EXPERIENCE_PHOTO_1'), 'label' => 'Behind the scenes'],
