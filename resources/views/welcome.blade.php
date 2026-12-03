@@ -31,17 +31,16 @@
             <header class="site-header">
                 <nav class="nav-bar" aria-label="Main navigation">
                     <a class="nav-brand" href="#home" aria-label="Altrina Carillo home">
-                        <span class="brand-mark">&lt;AC /&gt;</span>
                         <span class="brand-name">Altrina Carillo</span>
                     </a>
                     <div class="nav-links">
-                        <a href="#experience">./experience</a>
-                        <a href="#projects">./projects</a>
-                        <a href="#skills">./skills</a>
-                        <a href="#about">./about</a>
+                        <a href="#experience">EXPERIENCES</a>
+                        <a href="#projects">PROJECTS</a>
+                        <a href="#skills">SKILLS</a>
+                        <a href="#about">ABOUT</a>
                     </div>
                     <div class="nav-actions">
-                        <a class="button button-dark" href="#about">Say hello <span aria-hidden="true">&nearr;</span></a>
+                        <a class="button button-dark" href="#about">Get in Touch <span aria-hidden="true">&nearr;</span></a>
                     </div>
                 </nav>
             </header>
@@ -50,17 +49,16 @@
                 <section class="hero-section" aria-labelledby="hero-title">
                     <div class="hero-copy" data-reveal>
                         <p class="hero-badge"><span class="availability-dot" aria-hidden="true"></span> Open to projects</p>
-                        <h1 class="hero-title" id="hero-title">Hi, I&rsquo;m Altrina.<br>I build <span class="hero-highlight">for the web.</span></h1>
-                        <p class="hero-intro">I create for the web and work across video editing, photography, and automation workflows. I&rsquo;m curious about the details that make useful things feel personal.</p>
+                        <h1 class="hero-title" id="hero-title">Hi, I&rsquo;m Altrina.<br>I explore <span class="hero-highlight">dream and discover </span></h1>
                         <div class="hero-actions">
                             <a class="button button-primary" href="#projects">View projects <span aria-hidden="true">&darr;</span></a>
                             <a class="button button-secondary" href="https://github.com/carilloaltrina" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">&nearr;</span></a>
                         </div>
                         <div class="tag-list" aria-label="Creative disciplines">
-                            <x-tag>&lt;Web /&gt;</x-tag>
-                            <x-tag>&lt;Video /&gt;</x-tag>
-                            <x-tag>&lt;Photo /&gt;</x-tag>
-                            <x-tag>&lt;Automation /&gt;</x-tag>
+                            <x-tag>Web</x-tag>
+                            <x-tag>Video</x-tag>
+                            <x-tag>Graphics</x-tag>
+                            <x-tag>Automation</x-tag>
                         </div>
                     </div>
 
@@ -114,19 +112,10 @@
                     </div>
                 </section>
 
-                <div class="marquee-clip" aria-hidden="true">
-                    <div class="marquee-strip">
-                        <div class="marquee-track">
-                            <span>WEB <b>&lt;/&gt;</b> VIDEO <b>&lt;/&gt;</b> PHOTO <b>&lt;/&gt;</b> AUTOMATION <b>&lt;/&gt;</b> PUBMATS <b>&lt;/&gt;</b> &nbsp;</span>
-                            <span>WEB <b>&lt;/&gt;</b> VIDEO <b>&lt;/&gt;</b> PHOTO <b>&lt;/&gt;</b> AUTOMATION <b>&lt;/&gt;</b> PUBMATS <b>&lt;/&gt;</b> &nbsp;</span>
-                        </div>
-                    </div>
-                </div>
-
                 <section class="section-block experience-section" id="experience" aria-labelledby="experience-title">
                     <div class="section-head" data-reveal>
                         <div>
-                            <p class="section-kicker">01 / git log --career</p>
+                            <p class="section-kicker">01 / career</p>
                             <h2 class="section-title" id="experience-title">Work &amp; experience.</h2>
                         </div>
                         <p class="section-note">A running log of the places, people, and responsibilities that shaped how I work.</p>
@@ -175,10 +164,10 @@
                 <section class="section-block projects-section" id="projects" aria-labelledby="projects-title">
                     <div class="section-head" data-reveal>
                         <div>
-                            <p class="section-kicker">02 / selected files</p>
-                            <h2 class="section-title" id="projects-title">A flexible canvas.</h2>
+                            <p class="section-kicker">02 / Some of my work</p>
+                            <h2 class="section-title" id="projects-title">PROJECTS.</h2>
                         </div>
-                        <p class="section-note">Projects across code, image, motion, and the systems that help ideas get made.</p>
+                        <p class="section-note">You can see here some of the project i've done in various domains.</p>
                     </div>
 
                     <div class="filter-bar" role="group" aria-label="Filter projects by category">
@@ -298,13 +287,13 @@
                     </div>
                     <div class="about-layout">
                         <x-glass-card class="about-card" data-reveal>
-                            <p class="section-kicker">Hello, I&rsquo;m Altrina</p>
+                            <p class="section-kicker">Hello,</p>
                             <p class="about-lede">Creative, curious, and always finding a new tool to learn.</p>
                             <p>I bring together work experience, creative projects, and the tools I use to make them. I&rsquo;m interested in multimedia storytelling, video editing, photography, and practical automation workflows.</p>
                         </x-glass-card>
                         <x-terminal-block class="contact-window" filename="contact.sh" data-reveal>
-                            <div class="contact-content">
-                                <p class="contact-line"><span class="prompt">$</span> contact --github carilloaltrina</p>
+                            <div class="contact-content"> 
+                                <p class="contact-line"><span class="prompt">$</span> Here's my contact information:</p>
                                 <p class="contact-line">github: <a href="https://github.com/carilloaltrina" target="_blank" rel="noreferrer">github.com/carilloaltrina</a></p>
                                 @if ($portfolioEmail)<p class="contact-line">email: {{ $portfolioEmail }}</p>@endif
                                 @if ($portfolioPhone)<p class="contact-line">phone: {{ $portfolioPhone }}</p>@endif
