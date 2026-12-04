@@ -209,6 +209,7 @@
                     <div class="filter-bar" role="group" aria-label="Filter projects by category">
                         <button class="filter-button" type="button" aria-pressed="true" data-project-filter="all">All</button>
                         <button class="filter-button" type="button" aria-pressed="false" data-project-filter="web">Web</button>
+                        <button class="filter-button" type="button" aria-pressed="false" data-project-filter="internship">Internship</button>
                         <button class="filter-button" type="button" aria-pressed="false" data-project-filter="pubmats-design">Pubmats &amp; Design</button>
                         <button class="filter-button" type="button" aria-pressed="false" data-project-filter="video-editing">Video edit</button>
                         <button class="filter-button" type="button" aria-pressed="false" data-project-filter="photography">Photography</button>
@@ -295,14 +296,20 @@
                         <div class="project-masonry" id="project-gallery" aria-label="Portfolio projects">
                             @foreach ($resumeProjects as $project)
                                 <article class="project-entry">
-                                    <x-glass-card class="project-caption" data-project-card data-project-category="{{ $project['category'] }}">
-                                        <div class="project-meta"><x-tag>{{ $project['category'] }}</x-tag></div>
+                                    <x-glass-card class="project-caption" data-project-card data-project-category="{{ $project['title'] === 'Web Systems Internship Projects' ? 'Web, Internship' : $project['category'] }}">
+                                        <div class="project-meta">
+                                            @if ($project['title'] === 'Web Systems Internship Projects')
+                                                <x-tag>Internship</x-tag><x-tag>Web</x-tag>
+                                            @else
+                                                <x-tag>{{ $project['category'] }}</x-tag>
+                                            @endif
+                                        </div>
                                         <h3 class="project-title">{{ $project['title'] }}</h3>
                                         <p class="project-description">{{ $project['summary'] }}</p>
                                         <p class="project-tools">// tools: {{ $project['tools'] }}</p>
                                     </x-glass-card>
                                     @if ($project['title'] === 'Web Systems Internship Projects')
-                                        <x-project-screenshot-gallery :screenshots="$webInternshipScreenshots" category="Web" />
+                                        <x-project-screenshot-gallery :screenshots="$webInternshipScreenshots" category="Web, Internship" />
                                     @endif
                                 </article>
                             @endforeach
@@ -328,11 +335,27 @@
                             ];
                         @endphp
                         <div class="project-masonry" id="project-gallery" aria-label="Portfolio projects">
+                            @php
+                                $hasWebInternshipProject = false;
+                            @endphp
                             @foreach ($projects as $project)
+                                @php
+                                    $internshipProjectText = strtolower($project->title.' '.$project->summary.' '.$project->description.' '.($project->client_name ?? ''));
+                                    $isInternshipProject = str_contains($internshipProjectText, 'monitor')
+                                        || str_contains($internshipProjectText, 'fund')
+                                        || str_contains($internshipProjectText, 'intern')
+                                        || str_contains($internshipProjectText, 'office of innovation');
+                                    $hasWebInternshipProject = $hasWebInternshipProject || $isInternshipProject;
+                                    $projectFilterCategories = $isInternshipProject ? 'Web, Internship' : $project->category;
+                                @endphp
                                 <article class="project-entry">
-                                    <x-glass-card class="project-caption" data-project-card data-project-category="{{ $project->category }}">
+                                    <x-glass-card class="project-caption" data-project-card data-project-category="{{ $projectFilterCategories }}">
                                         <div class="project-meta">
-                                            <x-tag>{{ $project->category }}</x-tag>
+                                            @if ($isInternshipProject)
+                                                <x-tag>Internship</x-tag><x-tag>Web</x-tag>
+                                            @else
+                                                <x-tag>{{ $project->category }}</x-tag>
+                                            @endif
                                             @if ($project->completed_at)<span>{{ $project->completed_at->format('Y') }}</span>@endif
                                         </div>
                                         <h3 class="project-title">{{ $project->title }}</h3>
@@ -348,7 +371,7 @@
                                                 @php
                                                     [$imageWidth, $imageHeight] = $projectImageDimensions[basename($asset->storage_path)] ?? [null, null];
                                                 @endphp
-                                                <figure class="project-image-tile" data-project-card data-project-category="{{ $project->category }}">
+                                                <figure class="project-image-tile" data-project-card data-project-category="{{ $projectFilterCategories }}">
                                                     @if ($asset->asset_type === 'video')
                                                         <video controls preload="metadata" aria-label="{{ $asset->alt_text ?: $project->title }}"><source src="{{ $asset->public_url }}"></video>
                                                     @else
@@ -365,17 +388,22 @@
                                             @endif
                                         @endforeach
                                     </div>
-                                    @php
-                                        $internshipProjectText = strtolower($project->title.' '.$project->summary.' '.$project->description.' '.($project->client_name ?? ''));
-                                        $isInternshipProject = str_contains($internshipProjectText, 'monitor')
-                                            || str_contains($internshipProjectText, 'fund')
-                                            || str_contains($internshipProjectText, 'office of innovation');
-                                    @endphp
                                     @if ($isInternshipProject)
-                                        <x-project-screenshot-gallery :screenshots="$webInternshipScreenshots" :category="$project->category" />
+                                        <x-project-screenshot-gallery :screenshots="$webInternshipScreenshots" category="Web, Internship" />
                                     @endif
                                 </article>
                             @endforeach
+                            @unless ($hasWebInternshipProject)
+                                <article class="project-entry">
+                                    <x-glass-card class="project-caption" data-project-card data-project-category="Web, Internship">
+                                        <div class="project-meta"><x-tag>Internship</x-tag><x-tag>Web</x-tag></div>
+                                        <h3 class="project-title">Web Systems Internship Projects</h3>
+                                        <p class="project-description">Web application components developed during my internship with the PSAU Office of Innovation, including an intellectual property monitoring system and a funding portal.</p>
+                                        <p class="project-tools">// tools: Laravel, PHP</p>
+                                    </x-glass-card>
+                                    <x-project-screenshot-gallery :screenshots="$webInternshipScreenshots" category="Web, Internship" />
+                                </article>
+                            @endunless
                         </div>
                         <p class="empty-state" data-project-empty hidden>No projects are listed in this category yet.</p>
                     @endif

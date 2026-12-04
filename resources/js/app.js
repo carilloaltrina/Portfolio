@@ -88,13 +88,27 @@ const initialiseProjectFilters = () => {
         return normalized.replaceAll(' ', '-');
     };
 
+    const matchesCategory = (projectCategory, selectedCategory) => {
+        if (selectedCategory === 'all') {
+            return true;
+        }
+
+        const normalizedCategory = projectCategory.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+
+        if (selectedCategory === 'internship') {
+            return normalizedCategory.includes('internship') || normalizedCategory.includes('intern');
+        }
+
+        return categoryFor(projectCategory) === selectedCategory;
+    };
+
     const selectCategory = (category, selectedButton) => {
         filterButtons.forEach((button) => {
             button.setAttribute('aria-pressed', String(button === selectedButton));
         });
 
         projectCards.forEach((card) => {
-            const shouldShow = category === 'all' || categoryFor(card.dataset.projectCategory || '') === category;
+            const shouldShow = matchesCategory(card.dataset.projectCategory || '', category);
 
             if (shouldShow) {
                 card.hidden = false;
@@ -126,7 +140,7 @@ const initialiseProjectFilters = () => {
         });
 
         const visibleCount = projectSummaries.filter((summary) => {
-            return category === 'all' || categoryFor(summary.dataset.projectCategory || '') === category;
+            return matchesCategory(summary.dataset.projectCategory || '', category);
         }).length;
 
         if (resultLabel) {
