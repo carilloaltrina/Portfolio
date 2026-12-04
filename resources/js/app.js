@@ -231,3 +231,45 @@ if (document.readyState === 'loading') {
 } else {
     initialiseProjectCarousels();
 }
+
+const initialiseParallax = () => {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const parallaxSections = [...document.querySelectorAll('.hero-section, .section-block')];
+
+    if (prefersReducedMotion || !parallaxSections.length) {
+        return;
+    }
+
+    let animationFrame = null;
+
+    const updateParallax = () => {
+        parallaxSections.forEach((section) => {
+            const bounds = section.getBoundingClientRect();
+            const sectionCenter = bounds.top + bounds.height / 2;
+            const distanceFromCenter = window.innerHeight / 2 - sectionCenter;
+            const parallaxOffset = Math.max(-44, Math.min(44, distanceFromCenter * 0.055));
+
+            section.style.setProperty('--parallax-offset', `${parallaxOffset.toFixed(1)}px`);
+        });
+
+        animationFrame = null;
+    };
+
+    const scheduleParallaxUpdate = () => {
+        if (animationFrame !== null) {
+            return;
+        }
+
+        animationFrame = window.requestAnimationFrame(updateParallax);
+    };
+
+    window.addEventListener('scroll', scheduleParallaxUpdate, { passive: true });
+    window.addEventListener('resize', scheduleParallaxUpdate, { passive: true });
+    scheduleParallaxUpdate();
+};
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initialiseParallax, { once: true });
+} else {
+    initialiseParallax();
+}
