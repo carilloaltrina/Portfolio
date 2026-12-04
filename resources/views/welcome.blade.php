@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#fff7fa">
-    <meta name="description" content="Altrina Carillo's web, multimedia, and creative work.">
+    <meta name="description" content="Altrina Carillo is an IT graduate working across web development, IoT, automation, multimedia, and visual design.">
     <title>Altrina Carillo — Portfolio</title>
     @if (file_exists(public_path('build/manifest.json')) || file_exists(public_path('hot')))
         @vite(['resources/css/app.css', 'resources/js/app.js'])
@@ -31,17 +31,17 @@
             <header class="site-header">
                 <nav class="nav-bar" aria-label="Main navigation">
                     <a class="nav-brand" href="#home" aria-label="Altrina Carillo home">
-                        <span class="brand-mark">&lt;AC /&gt;</span>
                         <span class="brand-name">Altrina Carillo</span>
                     </a>
                     <div class="nav-links">
-                        <a href="#experience">./experience</a>
-                        <a href="#projects">./projects</a>
-                        <a href="#skills">./skills</a>
-                        <a href="#about">./about</a>
+                        <a href="#experience">EXPERIENCES</a>
+                        <a href="#projects">PROJECTS</a>
+                        <a href="#skills">SKILLS</a>
+                        <a href="#credentials">HIGHLIGHTS</a>
+                        <a href="#about">ABOUT</a>
                     </div>
                     <div class="nav-actions">
-                        <a class="button button-dark" href="#about">Say hello <span aria-hidden="true">&nearr;</span></a>
+                        <a class="button button-dark" href="#about">Get in Touch <span aria-hidden="true">&nearr;</span></a>
                     </div>
                 </nav>
             </header>
@@ -49,18 +49,18 @@
             <main id="home">
                 <section class="hero-section" aria-labelledby="hero-title">
                     <div class="hero-copy" data-reveal>
-                        <p class="hero-badge"><span class="availability-dot" aria-hidden="true"></span> Open to projects</p>
-                        <h1 class="hero-title" id="hero-title">Hi, I&rsquo;m Altrina.<br>I build <span class="hero-highlight">for the web.</span></h1>
-                        <p class="hero-intro">I create for the web and work across video editing, photography, and automation workflows. I&rsquo;m curious about the details that make useful things feel personal.</p>
+                        <p class="hero-badge"><span class="availability-dot" aria-hidden="true"></span> Available for work and freelance projects</p>
+                        <h1 class="hero-title" id="hero-title">Hi, I&rsquo;m Altrina.<br>I turn ideas into <span class="hero-highlight">useful digital experiences.</span></h1>
+                        <p class="hero-intro">I&rsquo;m an IT graduate combining web development, practical automation, and visual storytelling. I help teams make their ideas work, look polished, and feel easy to use.</p>
                         <div class="hero-actions">
-                            <a class="button button-primary" href="#projects">View projects <span aria-hidden="true">&darr;</span></a>
+                            <a class="button button-primary" href="#projects">Explore selected work <span aria-hidden="true">&darr;</span></a>
                             <a class="button button-secondary" href="https://github.com/carilloaltrina" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">&nearr;</span></a>
                         </div>
                         <div class="tag-list" aria-label="Creative disciplines">
-                            <x-tag>&lt;Web /&gt;</x-tag>
-                            <x-tag>&lt;Video /&gt;</x-tag>
-                            <x-tag>&lt;Photo /&gt;</x-tag>
-                            <x-tag>&lt;Automation /&gt;</x-tag>
+                            <x-tag>Web development</x-tag>
+                            <x-tag>IoT</x-tag>
+                            <x-tag>Multimedia</x-tag>
+                            <x-tag>Automation</x-tag>
                         </div>
                     </div>
 
@@ -71,15 +71,15 @@
                             <div class="code-scroll" tabindex="0" aria-label="Altrina's profile code sample">
                                 <pre><code><span class="code-line-number">1</span><span class="syntax-keyword">const</span> altrina = {
 <span class="code-line-number">2</span>  name: <span class="syntax-string">"Altrina Carillo"</span>,
-<span class="code-line-number">3</span>  role: <span class="syntax-string">"Web developer &amp; multimedia creator"</span>,
-<span class="code-line-number">4</span>  also: [<span class="syntax-string">"video editing"</span>, <span class="syntax-string">"photography"</span>,
-<span class="code-line-number">5</span>         <span class="syntax-string">"automation workflows"</span>],
+<span class="code-line-number">3</span>  role: <span class="syntax-string">"IT graduate &amp; multidisciplinary creator"</span>,
+<span class="code-line-number">4</span>  also: [<span class="syntax-string">"IoT prototyping"</span>, <span class="syntax-string">"multimedia"</span>,
+<span class="code-line-number">5</span>         <span class="syntax-string">"workflow automation"</span>],
 <span class="code-line-number">6</span>  stack: [
 @foreach ($skills->flatten() as $skill)
 <span class="code-line-number">{{ $loop->iteration + 6 }}</span>    <span class="syntax-string">{{ json_encode($skill->name) }}</span>@unless ($loop->last),@endunless
 @endforeach
 <span class="code-line-number">{{ $skills->flatten()->count() + 7 }}</span>  ],
-<span class="code-line-number">{{ $skills->flatten()->count() + 8 }}</span>  based: <span class="syntax-comment">null // add when ready</span>,
+<span class="code-line-number">{{ $skills->flatten()->count() + 8 }}</span>  based: <span class="syntax-string">"Mexico, Pampanga, Philippines"</span>,
 <span class="code-line-number">{{ $skills->flatten()->count() + 9 }}</span>  status: <span class="syntax-string">"open to projects"</span>,
 <span class="code-line-number">{{ $skills->flatten()->count() + 10 }}</span>};</code></pre>
                             </div>
@@ -114,29 +114,58 @@
                     </div>
                 </section>
 
-                <div class="marquee-clip" aria-hidden="true">
-                    <div class="marquee-strip">
-                        <div class="marquee-track">
-                            <span>WEB <b>&lt;/&gt;</b> VIDEO <b>&lt;/&gt;</b> PHOTO <b>&lt;/&gt;</b> AUTOMATION <b>&lt;/&gt;</b> PUBMATS <b>&lt;/&gt;</b> &nbsp;</span>
-                            <span>WEB <b>&lt;/&gt;</b> VIDEO <b>&lt;/&gt;</b> PHOTO <b>&lt;/&gt;</b> AUTOMATION <b>&lt;/&gt;</b> PUBMATS <b>&lt;/&gt;</b> &nbsp;</span>
-                        </div>
-                    </div>
-                </div>
-
                 <section class="section-block experience-section" id="experience" aria-labelledby="experience-title">
                     <div class="section-head" data-reveal>
                         <div>
-                            <p class="section-kicker">01 / git log --career</p>
+                            <p class="section-kicker">01 / career</p>
                             <h2 class="section-title" id="experience-title">Work &amp; experience.</h2>
                         </div>
                         <p class="section-note">A running log of the places, people, and responsibilities that shaped how I work.</p>
                     </div>
 
                     <x-terminal-block filename="git log --career" data-reveal>
-                        @if (! $supabaseDatabaseIsConfigured)
-                            <p class="experience-empty"><span class="terminal-prompt">$</span> Connect Supabase to show your work history here. Your role, organization, dates, and description will appear as timeline cards.</p>
-                        @elseif ($experiences->isEmpty())
-                            <p class="experience-empty"><span class="terminal-prompt">$</span> No experience entries yet. Add your first role in Supabase to fill out this section.</p>
+                        @if ($experiences->isEmpty())
+                            <div class="git-log">
+                                @foreach ([
+                                    [
+                                        'period' => 'Jul 2026 → Present',
+                                        'role' => 'Multimedia Specialist',
+                                        'organization' => 'SogoGoods Global Supply Chain, OPC · Full-time',
+                                        'responsibilities' => [
+                                            'Edit and retouch jewelry product photography for commercial campaigns.',
+                                            'Create AI-assisted advertising videos and digital marketing assets.',
+                                        ],
+                                    ],
+                                    [
+                                        'period' => 'Aug 2026 → Dec 2026',
+                                        'role' => 'IT Instructor · Part-time',
+                                        'organization' => 'STI College Angeles',
+                                        'responsibilities' => [
+                                            'Teach introductory Java programming and Database Management Systems.',
+                                            'Lead hands-on lessons and guide students through practical programming exercises.',
+                                        ],
+                                    ],
+                                    [
+                                        'period' => 'Jan 2026',
+                                        'role' => 'Web & Graphics Designer Intern',
+                                        'organization' => 'PSAU Office of Innovation',
+                                        'responsibilities' => [
+                                            'Develop Laravel and PHP components for monitoring and fund-matching systems.',
+                                            'Design brochures and leaflets, and assist with service inquiries and appointments.',
+                                        ],
+                                    ],
+                                ] as $experience)
+                                    <article class="git-entry">
+                                        <h3 class="git-title"><span class="git-dot" aria-hidden="true">&#9679;</span>{{ $experience['period'] }} &middot; {{ $experience['role'] }}</h3>
+                                        <p class="git-org">{{ $experience['organization'] }}</p>
+                                        <div class="git-lines">
+                                            @foreach ($experience['responsibilities'] as $responsibility)
+                                                <p class="git-line"><span class="git-line-mark" aria-hidden="true">&#9474;</span><span>{{ $responsibility }}</span></p>
+                                            @endforeach
+                                        </div>
+                                    </article>
+                                @endforeach
+                            </div>
                         @else
                             <div class="git-log">
                                 @foreach ($experiences as $experience)
@@ -175,10 +204,10 @@
                 <section class="section-block projects-section" id="projects" aria-labelledby="projects-title">
                     <div class="section-head" data-reveal>
                         <div>
-                            <p class="section-kicker">02 / selected files</p>
-                            <h2 class="section-title" id="projects-title">A flexible canvas.</h2>
+                            <p class="section-kicker">02 / Some of my work</p>
+                            <h2 class="section-title" id="projects-title">PROJECTS.</h2>
                         </div>
-                        <p class="section-note">Projects across code, image, motion, and the systems that help ideas get made.</p>
+                        <p class="section-note">A selection of web, IoT, and automation work. Choose a focus to explore the projects most relevant to you.</p>
                     </div>
 
                     <div class="filter-bar" role="group" aria-label="Filter projects by category">
@@ -188,12 +217,50 @@
                         <button class="filter-button" type="button" aria-pressed="false" data-project-filter="video-editing">Video edit</button>
                         <button class="filter-button" type="button" aria-pressed="false" data-project-filter="photography">Photography</button>
                         <button class="filter-button" type="button" aria-pressed="false" data-project-filter="automation">Automation</button>
+                        <span class="filter-result" data-project-result aria-live="polite"></span>
                     </div>
 
-                    @if (! $supabaseDatabaseIsConfigured)
-                        <div class="empty-state">Connect Supabase to show your projects here. Media cards keep their original proportions, so portrait photos display in full instead of being cropped.</div>
-                    @elseif ($projects->isEmpty())
-                        <div class="empty-state">No projects are listed in this category yet.</div>
+                    @if (! $supabaseDatabaseIsConfigured || $projects->isEmpty())
+                        @php
+                            $resumeProjects = [
+                                [
+                                    'title' => 'IoT-Based Tilapia Fingerling Sorting System',
+                                    'category' => 'IoT / Automation',
+                                    'summary' => 'An academic capstone exploring controlled water flow to sort tilapia fingerlings, with sensing, weighing, and remote monitoring components.',
+                                    'tools' => 'ESP32, load cell, infrared sensors, Android Studio, Firebase',
+                                ],
+                                [
+                                    'title' => 'Monitoring & Fund-Matching Systems',
+                                    'category' => 'Web',
+                                    'summary' => 'Web application components built to support monitoring and fund-matching processes, with database-backed information management.',
+                                    'tools' => 'Laravel, PHP',
+                                ],
+                                [
+                                    'title' => 'Coffee Shop Website',
+                                    'category' => 'Web',
+                                    'summary' => 'A coffee shop website built as a web development project, applying front-end design and server-side scripting.',
+                                    'tools' => 'HTML, CSS, PHP, XAMPP',
+                                ],
+                                [
+                                    'title' => 'Email Notification Workflow',
+                                    'category' => 'Automation',
+                                    'summary' => 'An automated email notification workflow designed to reduce manual follow-up.',
+                                    'tools' => 'Zapier',
+                                ],
+                            ];
+                        @endphp
+                        <div class="project-masonry" id="project-gallery" aria-label="Portfolio projects">
+                            @foreach ($resumeProjects as $project)
+                                <article class="project-entry">
+                                    <x-glass-card class="project-caption" data-project-card data-project-category="{{ $project['category'] }}">
+                                        <div class="project-meta"><x-tag>{{ $project['category'] }}</x-tag></div>
+                                        <h3 class="project-title">{{ $project['title'] }}</h3>
+                                        <p class="project-description">{{ $project['summary'] }}</p>
+                                        <p class="project-tools">// tools: {{ $project['tools'] }}</p>
+                                    </x-glass-card>
+                                </article>
+                            @endforeach
+                        </div>
                     @else
                         @php
                             $projectImageDimensions = [
@@ -262,16 +329,20 @@
                 <section class="section-block skills-section" id="skills" aria-labelledby="skills-title">
                     <div class="skills-layout">
                         <div class="skills-copy" data-reveal>
-                            <p class="section-kicker">03 / package.json</p>
+                            <p class="section-kicker">03 / capabilities</p>
                             <h2 class="section-title" id="skills-title">Tools &amp; skills.</h2>
-                            <p>The tools and techniques I reach for while building, editing, designing, and finding a better workflow.</p>
+                            <p>I can support a project from its first working prototype through to the details that make it clear and useful.</p>
                         </div>
                         <div class="skills-window" data-reveal>
                             <x-window-bar filename="package.json" />
-                            @if (! $supabaseDatabaseIsConfigured)
-                                <div class="skills-empty">Connect Supabase to list your tools here. Add a skill row whenever you learn a new tool.</div>
-                            @elseif ($skills->isEmpty())
-                                <div class="skills-empty">No skills added yet. Add names and categories in the Supabase <code>skills</code> table.</div>
+                            @if ($skills->isEmpty())
+                                <pre class="json-code"><code>{
+  <span class="json-key">"web"</span>: [<span class="json-string">"HTML"</span>, <span class="json-string">"CSS"</span>, <span class="json-string">"JavaScript"</span>, <span class="json-string">"PHP"</span>, <span class="json-string">"Laravel"</span>],
+  <span class="json-key">"programming"</span>: [<span class="json-string">"Java"</span>, <span class="json-string">"C++"</span>, <span class="json-string">"Python (basic)"</span>],
+  <span class="json-key">"data &amp; IoT"</span>: [<span class="json-string">"MySQL"</span>, <span class="json-string">"Firebase"</span>, <span class="json-string">"Android Studio"</span>, <span class="json-string">"ESP32"</span>, <span class="json-string">"Arduino"</span>],
+  <span class="json-key">"creative"</span>: [<span class="json-string">"Photoshop"</span>, <span class="json-string">"Canva"</span>, <span class="json-string">"CapCut"</span>],
+  <span class="json-key">"automation &amp; AI"</span>: [<span class="json-string">"Zapier"</span>, <span class="json-string">"OpenAI"</span>, <span class="json-string">"Claude"</span>, <span class="json-string">"Gemini"</span>]
+}</code></pre>
                             @else
                                 <pre class="json-code"><code>{
   <span class="json-key">"skills"</span>: {
@@ -289,27 +360,49 @@
                     </div>
                 </section>
 
+                <section class="section-block credentials-section" id="credentials" aria-labelledby="credentials-title">
+                    <div class="section-head" data-reveal>
+                        <div>
+                            <p class="section-kicker">04 / technical development</p>
+                            <h2 class="section-title" id="credentials-title">Relevant training.</h2>
+                        </div>
+                        <p class="section-note">Additional training in cybersecurity, databases, and applied AI.</p>
+                    </div>
+                    <div class="credentials-layout credentials-layout--focused">
+                        <x-glass-card class="credentials-card" data-reveal>
+                            <h3>IT training &amp; certificates</h3>
+                            <ul>
+                                <li><strong>Introduction to Modern AI</strong><span>Cisco Networking Academy Program · DICT-ITU DTC · 2026</span></li>
+                                <li><strong>Cyber Threat Monitoring Level 1</strong><span>Blue Phenix Skills Training Center Corp. · 2026</span></li>
+                                <li><strong>Introduction to SQL &amp; MongoDB</strong><span>Simplilearn · 2024</span></li>
+                            </ul>
+                        </x-glass-card>
+                    </div>
+                </section>
+
                 <section class="section-block about-section" id="about" aria-labelledby="about-title">
                     <div class="section-head" data-reveal>
                         <div>
-                            <p class="section-kicker">04 / about &amp; contact</p>
-                            <h2 class="section-title" id="about-title">A little more about me.</h2>
+                            <p class="section-kicker">05 / let&rsquo;s work together</p>
+                            <h2 class="section-title" id="about-title">Have a project in mind?</h2>
                         </div>
                     </div>
                     <div class="about-layout">
                         <x-glass-card class="about-card" data-reveal>
-                            <p class="section-kicker">Hello, I&rsquo;m Altrina</p>
-                            <p class="about-lede">Creative, curious, and always finding a new tool to learn.</p>
-                            <p>I bring together work experience, creative projects, and the tools I use to make them. I&rsquo;m interested in multimedia storytelling, video editing, photography, and practical automation workflows.</p>
+                            <p class="section-kicker">Information Technology graduate · 2026</p>
+                            <p class="about-lede">I connect technical problem-solving with creative production.</p>
+                            <p>My work spans Laravel and PHP applications, database-backed systems, IoT prototypes, and practical automations. I also create visual content through product photography editing, graphic design, and AI-assisted video. I enjoy documenting what I build and helping others understand how it works.</p>
+                            <p class="project-org">B.S. Information Technology · Pampanga State Agricultural University</p>
+                            <p class="project-tools">// based in Mexico, Pampanga, Philippines</p>
                         </x-glass-card>
                         <x-terminal-block class="contact-window" filename="contact.sh" data-reveal>
                             <div class="contact-content">
-                                <p class="contact-line"><span class="prompt">$</span> contact --github carilloaltrina</p>
+                                <p class="contact-line"><span class="prompt">$</span> Let&rsquo;s talk about what you&rsquo;re building:</p>
                                 <p class="contact-line">github: <a href="https://github.com/carilloaltrina" target="_blank" rel="noreferrer">github.com/carilloaltrina</a></p>
                                 @if ($portfolioEmail)<p class="contact-line">email: {{ $portfolioEmail }}</p>@endif
                                 @if ($portfolioPhone)<p class="contact-line">phone: {{ $portfolioPhone }}</p>@endif
                                 @unless ($portfolioEmail || $portfolioPhone)
-                                    <p class="contact-line">Email and phone details are being added. For now, you can connect with me through GitHub.</p>
+                                    <p class="contact-line">Send me a message on GitHub to discuss a role, project, or collaboration.</p>
                                 @endunless
                                 <div class="contact-actions">
                                     <a class="button button-secondary" href="https://github.com/carilloaltrina" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">&nearr;</span></a>

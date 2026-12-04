@@ -53,7 +53,9 @@ if (document.readyState === 'loading') {
 const initialiseProjectFilters = () => {
     const filterButtons = [...document.querySelectorAll('[data-project-filter]')];
     const projectCards = [...document.querySelectorAll('[data-project-card]')];
+    const projectSummaries = [...document.querySelectorAll('.project-caption[data-project-card]')];
     const emptyState = document.querySelector('[data-project-empty]');
+    const resultLabel = document.querySelector('[data-project-result]');
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     if (!filterButtons.length) {
@@ -87,8 +89,6 @@ const initialiseProjectFilters = () => {
     };
 
     const selectCategory = (category, selectedButton) => {
-        let visibleCount = 0;
-
         filterButtons.forEach((button) => {
             button.setAttribute('aria-pressed', String(button === selectedButton));
         });
@@ -97,7 +97,6 @@ const initialiseProjectFilters = () => {
             const shouldShow = category === 'all' || categoryFor(card.dataset.projectCategory || '') === category;
 
             if (shouldShow) {
-                visibleCount += 1;
                 card.hidden = false;
                 card.setAttribute('aria-hidden', 'false');
 
@@ -125,6 +124,14 @@ const initialiseProjectFilters = () => {
                 }
             }
         });
+
+        const visibleCount = projectSummaries.filter((summary) => {
+            return category === 'all' || categoryFor(summary.dataset.projectCategory || '') === category;
+        }).length;
+
+        if (resultLabel) {
+            resultLabel.textContent = `${visibleCount} ${visibleCount === 1 ? 'project' : 'projects'}`;
+        }
 
         if (emptyState) {
             emptyState.hidden = visibleCount > 0;

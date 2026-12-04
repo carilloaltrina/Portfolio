@@ -208,6 +208,7 @@ video {
 .experience-section::before,
 .projects-section::before,
 .skills-section::before,
+.credentials-section::before,
 .about-section::before {
     position: absolute;
     z-index: -1;
@@ -241,6 +242,12 @@ video {
 .skills-section::before {
     top: 10%;
     right: -220px;
+    background: #ffd3e3;
+}
+
+.credentials-section::before {
+    top: 15%;
+    left: -240px;
     background: #ffd3e3;
 }
 
@@ -809,6 +816,16 @@ video {
     backdrop-filter: blur(16px) saturate(140%);
 }
 
+.filter-result {
+    display: inline-flex;
+    align-items: center;
+    padding: 0 10px;
+    color: var(--meta);
+    font-family: var(--font-mono);
+    font-size: 9px;
+    white-space: nowrap;
+}
+
 .filter-button {
     min-height: 38px;
     padding: 8px 12px;
@@ -847,6 +864,13 @@ video {
     margin: 0 0 12px;
     padding: 15px 16px;
     border-radius: 16px;
+    transition: transform 220ms ease, box-shadow 220ms ease, background-color 220ms ease;
+}
+
+.project-entry:hover .project-caption,
+.project-entry:focus-within .project-caption {
+    transform: translateY(-4px);
+    box-shadow: 0 1px 0 #fff inset, 0 24px 50px rgba(176, 42, 98, .2);
 }
 
 .project-caption[hidden],
@@ -955,11 +979,64 @@ video {
 }
 
 .skills-layout,
+.credentials-layout,
 .about-layout {
     display: grid;
     grid-template-columns: minmax(230px, .72fr) minmax(0, 1.28fr);
     align-items: center;
     gap: clamp(24px, 5vw, 72px);
+}
+
+.credentials-layout {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 22px;
+}
+
+.credentials-layout--focused {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.credentials-card {
+    padding: clamp(20px, 3vw, 32px);
+}
+
+.credentials-card h3 {
+    margin: 0 0 14px;
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    letter-spacing: -.03em;
+}
+
+.credentials-card ul {
+    display: grid;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.credentials-card li {
+    display: grid;
+    gap: 4px;
+    padding-bottom: 11px;
+    border-bottom: 1px solid rgba(176, 42, 98, .12);
+}
+
+.credentials-card li:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+.credentials-card li strong {
+    color: var(--ink);
+    font-size: 12px;
+}
+
+.credentials-card li span {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.5;
 }
 
 .skills-copy p,
@@ -1135,6 +1212,7 @@ video {
     }
 
     .skills-layout,
+    .credentials-layout,
     .about-layout {
         grid-template-columns: minmax(0, 1fr);
         gap: 24px;
