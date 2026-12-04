@@ -190,8 +190,8 @@ const initialiseProjectCarousels = () => {
         const DEPTH_STEP = 110;
         const ROTATE_DEG = 38;
         const OVERLAP = 0.74;
-        const DESKTOP_STAGE_HEIGHT = 460;
-        const MOBILE_STAGE_HEIGHT = 320;
+        const DESKTOP_STAGE_HEIGHT = 500;
+        const MOBILE_STAGE_HEIGHT = 350;
         const clamp = (index) => Math.max(0, Math.min(index, slides.length - 1));
 
         carousel.classList.add('project-carousel-enhanced');
@@ -206,7 +206,7 @@ const initialiseProjectCarousels = () => {
             carousel.classList.add('project-carousel-single');
         }
 
-        const stageHeight = () => window.matchMedia('(max-width: 600px)').matches
+        const stageHeight = () => window.matchMedia('(max-width: 640px)').matches
             ? MOBILE_STAGE_HEIGHT
             : DESKTOP_STAGE_HEIGHT;
 

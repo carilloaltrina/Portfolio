@@ -305,7 +305,7 @@
                         @endphp
                         <div class="project-masonry" id="project-gallery" aria-label="Portfolio projects">
                             @foreach ($resumeProjects as $project)
-                                <article class="project-entry">
+                                <article class="project-entry" data-reveal>
                                     <x-glass-card class="project-caption" data-project-card data-project-category="{{ isset($project['screenshot_group']) ? 'Web, Internship' : $project['category'] }}">
                                         <div class="project-meta">
                                             @if (isset($project['screenshot_group']))
@@ -368,7 +368,7 @@
                                     $projectFilterCategories = $isInternshipProject ? 'Web, Internship' : $project->category;
                                 @endphp
                                 @unless ($isCombinedInternshipProject)
-                                <article class="project-entry">
+                                <article class="project-entry" data-reveal>
                                     <x-glass-card class="project-caption" data-project-card data-project-category="{{ $projectFilterCategories }}">
                                         <div class="project-meta">
                                             @if ($isInternshipProject)
@@ -430,7 +430,7 @@
                                 @endunless
                             @endforeach
                             @unless ($hasIpMonitoringProject)
-                                <article class="project-entry">
+                                <article class="project-entry" data-reveal>
                                     <x-glass-card class="project-caption" data-project-card data-project-category="Web, Internship">
                                         <div class="project-meta"><x-tag>Internship</x-tag><x-tag>Web</x-tag></div>
                                         <h3 class="project-title">IP and Monitoring System Project</h3>
@@ -441,7 +441,7 @@
                                 </article>
                             @endunless
                             @unless ($hasFundingPortalProject)
-                                <article class="project-entry">
+                                <article class="project-entry" data-reveal>
                                     <x-glass-card class="project-caption" data-project-card data-project-category="Web, Internship">
                                         <div class="project-meta"><x-tag>Internship</x-tag><x-tag>Web</x-tag></div>
                                         <h3 class="project-title">Technology Business Incubator Funding Portal</h3>
