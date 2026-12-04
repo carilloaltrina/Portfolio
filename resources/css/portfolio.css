@@ -386,7 +386,7 @@ video {
 .workspace-stage {
     position: relative;
     min-width: 0;
-    padding: 0 2px 66px 0;
+    padding: 0 2px 160px 0;
 }
 
 .glass-card,
@@ -532,7 +532,7 @@ video {
     z-index: 3;
     bottom: 4px;
     left: -24px;
-    width: min(77%, 430px);
+    width: min(68%, 380px);
     transform: rotate(1.5deg);
 }
 
@@ -584,9 +584,9 @@ video {
 .portrait-sticker {
     position: absolute;
     z-index: 4;
-    right: -4px;
-    bottom: -37px;
-    width: 142px;
+    right: -8px;
+    bottom: -48px;
+    width: clamp(205px, 20vw, 270px);
     overflow: hidden;
     border: 3px solid var(--ink);
     border-radius: 15px;
@@ -632,6 +632,11 @@ video {
     height: 100%;
     object-fit: cover;
     object-position: center 22%;
+    transition: transform 1.2s cubic-bezier(.45,0,.55,1);
+}
+
+.portrait-sticker:hover .portrait-image img {
+    transform: scale(1.055);
 }
 
 .marquee-clip {
@@ -966,8 +971,10 @@ video {
     scroll-snap-align: start;
 }
 
-.project-carousel .project-image-tile a,
+.project-carousel .project-image-tile > a,
 .project-carousel .project-image-tile > video {
+    position: relative;
+    z-index: 1;
     display: block;
     width: 100%;
     aspect-ratio: 16 / 10;
@@ -976,12 +983,24 @@ video {
     border-radius: 11px;
     background: rgba(255, 255, 255, .7);
     box-shadow: 0 7px 20px rgba(190, 80, 125, .17);
+    transition: transform 1.2s cubic-bezier(.45,0,.55,1), border-color 1.2s ease-in-out, box-shadow 1.2s ease-in-out;
+    transform-origin: center;
 }
 
 .project-carousel .project-image-tile img,
 .project-carousel .project-image-tile > video {
     height: 100%;
     object-fit: contain;
+}
+
+.project-carousel .project-image-tile > img,
+.project-carousel .project-image-tile > video {
+    height: auto;
+    aspect-ratio: 16 / 10;
+    border: 2px solid var(--ink);
+    border-radius: 11px;
+    background: rgba(255, 255, 255, .7);
+    box-shadow: 0 7px 20px rgba(190, 80, 125, .17);
 }
 
 .project-carousel-controls {
@@ -1032,12 +1051,23 @@ video {
     cursor: zoom-in;
 }
 
-.project-image-tile a img {
-    transition: transform 1.4s cubic-bezier(.45,0,.55,1), filter 1.4s cubic-bezier(.45,0,.55,1);
+.project-image-tile img {
+    transition: transform 1.2s cubic-bezier(.45,0,.55,1), filter 1.2s ease-in-out;
 }
 
-.project-image-tile:hover a img {
+.project-carousel .project-image-tile:hover > a,
+.project-carousel .project-image-tile:focus-within > a,
+.project-carousel .project-image-tile:hover > video {
+    z-index: 3;
     transform: scale(1.045);
+    border-color: var(--rose-bright);
+    box-shadow: 0 0 0 3px var(--acid-lime), 0 14px 26px rgba(42, 23, 34, .26);
+}
+
+.project-image-tile:hover a img,
+.project-image-tile:focus-within a img,
+.project-image-tile:hover > img {
+    transform: scale(1.055);
     filter: saturate(1.08);
 }
 
@@ -1430,19 +1460,19 @@ video {
     }
 
     .workspace-stage {
-        padding-bottom: 80px;
+        padding-bottom: 150px;
     }
 
     .hero-terminal {
         bottom: 0;
         left: -4px;
-        width: 82%;
+        width: 64%;
     }
 
     .portrait-sticker {
         right: 0;
-        bottom: -45px;
-        width: 112px;
+        bottom: -38px;
+        width: clamp(145px, 42vw, 180px);
     }
 
     .code-scroll pre {
