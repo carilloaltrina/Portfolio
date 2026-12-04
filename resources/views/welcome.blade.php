@@ -104,11 +104,7 @@
                         <figure class="portrait-sticker" data-reveal>
                             <x-window-bar filename="portrait.jpg" />
                             <div class="portrait-image">
-                                @if ($portfolioPortraitUrl)
-                                    <img src="{{ $portfolioPortraitUrl }}" alt="Portrait of Altrina" fetchpriority="high">
-                                @else
-                                    <span aria-hidden="true">AC</span>
-                                @endif
+                                <img src="{{ $portfolioPortraitUrl ?: asset('images/altrina-carillo.jpg') }}" alt="Altrina Carillo celebrating her university graduation" fetchpriority="high">
                             </div>
                         </figure>
                     </div>
@@ -220,6 +216,53 @@
                         <span class="filter-result" data-project-result aria-live="polite"></span>
                     </div>
 
+                    @php
+                        $webInternshipScreenshots = [
+                            [
+                                'path' => 'images/projects/psau-ip-monitoring-dashboard.png',
+                                'alt' => 'Intellectual Property Monitoring System dashboard with technology summary cards and recent entries.',
+                                'caption' => 'IP monitoring dashboard',
+                                'width' => 1699,
+                                'height' => 650,
+                            ],
+                            [
+                                'path' => 'images/projects/ip-technology-edit-form.png',
+                                'alt' => 'Technology application form for editing classification and documentation details.',
+                                'caption' => 'Technology application form',
+                                'width' => 893,
+                                'height' => 874,
+                            ],
+                            [
+                                'path' => 'images/projects/ip-monitoring-dashboard.png',
+                                'alt' => 'IP monitoring system dashboard showing application records and status information.',
+                                'caption' => 'Application records and status',
+                                'width' => 1919,
+                                'height' => 1033,
+                            ],
+                            [
+                                'path' => 'images/projects/ip-commercialization-form.png',
+                                'alt' => 'Technology application form with commercialization and transfer details.',
+                                'caption' => 'Commercialization and transfer details',
+                                'width' => 885,
+                                'height' => 770,
+                            ],
+                            [
+                                'path' => 'images/projects/funder-directory-management.png',
+                                'alt' => 'Funding portal staff interfaces for login, funder directory management, and staff records.',
+                                'caption' => 'Funder directory and staff management',
+                                'width' => 1172,
+                                'height' => 364,
+                            ],
+                            [
+                                'path' => 'images/projects/technology-business-incubator-homepage.png',
+                                'alt' => 'Technology Business Incubator landing page introducing funding support for startups and MSMEs.',
+                                'caption' => 'Technology Business Incubator landing page',
+                                'width' => 1920,
+                                'height' => 1080,
+                            ],
+                        ];
+                    @endphp
+
                     @if (! $supabaseDatabaseIsConfigured || $projects->isEmpty())
                         @php
                             $resumeProjects = [
@@ -230,9 +273,9 @@
                                     'tools' => 'ESP32, load cell, infrared sensors, Android Studio, Firebase',
                                 ],
                                 [
-                                    'title' => 'Monitoring & Fund-Matching Systems',
+                                    'title' => 'Web Systems Internship Projects',
                                     'category' => 'Web',
-                                    'summary' => 'Web application components built to support monitoring and fund-matching processes, with database-backed information management.',
+                                    'summary' => 'Web application components developed during my internship with the PSAU Office of Innovation, including an intellectual property monitoring system and a funding portal.',
                                     'tools' => 'Laravel, PHP',
                                 ],
                                 [
@@ -258,6 +301,9 @@
                                         <p class="project-description">{{ $project['summary'] }}</p>
                                         <p class="project-tools">// tools: {{ $project['tools'] }}</p>
                                     </x-glass-card>
+                                    @if ($project['title'] === 'Web Systems Internship Projects')
+                                        <x-project-screenshot-gallery :screenshots="$webInternshipScreenshots" category="Web" />
+                                    @endif
                                 </article>
                             @endforeach
                         </div>
@@ -319,6 +365,15 @@
                                             @endif
                                         @endforeach
                                     </div>
+                                    @php
+                                        $internshipProjectText = strtolower($project->title.' '.$project->summary.' '.$project->description.' '.($project->client_name ?? ''));
+                                        $isInternshipProject = str_contains($internshipProjectText, 'monitor')
+                                            || str_contains($internshipProjectText, 'fund')
+                                            || str_contains($internshipProjectText, 'office of innovation');
+                                    @endphp
+                                    @if ($isInternshipProject)
+                                        <x-project-screenshot-gallery :screenshots="$webInternshipScreenshots" :category="$project->category" />
+                                    @endif
                                 </article>
                             @endforeach
                         </div>

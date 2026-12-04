@@ -601,6 +601,7 @@ video {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: center 22%;
 }
 
 .marquee-clip {
@@ -883,6 +884,11 @@ video {
     width: 100%;
     margin: 0 0 16px;
     break-inside: avoid;
+}
+
+.project-image-tile a {
+    display: block;
+    cursor: zoom-in;
 }
 
 .project-media-grid {
