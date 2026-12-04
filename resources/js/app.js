@@ -181,39 +181,48 @@ const initialiseProjectCarousels = () => {
         let activeIndex = 0;
         carousel.classList.add('project-carousel-enhanced');
 
-        const showSlide = (index) => {
-            activeIndex = Math.max(0, Math.min(index, slides.length - 1));
-            track.style.transform = `translate3d(-${activeIndex * 100}%, 0, 0)`;
+        const visibleSlideCount = () => {
+            const configuredCount = Number.parseInt(getComputedStyle(carousel).getPropertyValue('--carousel-visible-items'), 10);
+
+            return Math.min(slides.length, configuredCount || 3);
+        };
+
+        const showSlides = (index = activeIndex) => {
+            const visibleCount = visibleSlideCount();
+            const maxStartIndex = Math.max(0, slides.length - visibleCount);
+            const slideWidth = slides[0].getBoundingClientRect().width;
+            const gap = Number.parseFloat(getComputedStyle(track).gap) || 0;
+
+            activeIndex = Math.max(0, Math.min(index, maxStartIndex));
+            track.style.transform = `translate3d(-${activeIndex * (slideWidth + gap)}px, 0, 0)`;
 
             slides.forEach((slide, slideIndex) => {
-                const isActive = slideIndex === activeIndex;
+                const isVisible = slideIndex >= activeIndex && slideIndex < activeIndex + visibleCount;
 
-                slide.setAttribute('aria-hidden', String(!isActive));
-                slide.inert = !isActive;
+                slide.setAttribute('aria-hidden', String(!isVisible));
+                slide.inert = !isVisible;
             });
 
             previousButton.disabled = activeIndex === 0;
-            nextButton.disabled = activeIndex === slides.length - 1;
-            status.textContent = `${activeIndex + 1} / ${slides.length}`;
+            nextButton.disabled = activeIndex >= maxStartIndex;
+            status.textContent = `${activeIndex + 1}–${Math.min(activeIndex + visibleCount, slides.length)} / ${slides.length}`;
+            previousButton.closest('.project-carousel-controls').hidden = slides.length <= visibleCount;
         };
 
-        previousButton.addEventListener('click', () => showSlide(activeIndex - 1));
-        nextButton.addEventListener('click', () => showSlide(activeIndex + 1));
+        previousButton.addEventListener('click', () => showSlides(activeIndex - 1));
+        nextButton.addEventListener('click', () => showSlides(activeIndex + 1));
         carousel.addEventListener('keydown', (event) => {
             if (event.key === 'ArrowLeft') {
                 event.preventDefault();
-                showSlide(activeIndex - 1);
+                showSlides(activeIndex - 1);
             } else if (event.key === 'ArrowRight') {
                 event.preventDefault();
-                showSlide(activeIndex + 1);
+                showSlides(activeIndex + 1);
             }
         });
 
-        showSlide(0);
-
-        if (slides.length < 2) {
-            previousButton.closest('.project-carousel-controls').hidden = true;
-        }
+        showSlides(0);
+        window.addEventListener('resize', () => showSlides(), { passive: true });
     });
 };
 

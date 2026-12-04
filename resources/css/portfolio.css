@@ -887,6 +887,8 @@ video {
 }
 
 .project-carousel {
+    --carousel-visible-items: 4;
+    --carousel-slide-width: calc((100% - 36px) / 4);
     display: grid;
     gap: 9px;
     margin-bottom: 20px;
@@ -906,16 +908,33 @@ video {
 .project-carousel-track {
     display: flex;
     width: 100%;
-    columns: auto;
-    column-gap: 0;
+    gap: 12px;
     transition: transform 320ms cubic-bezier(.2,.65,.3,1);
 }
 
 .project-carousel-track .project-image-tile {
-    flex: 0 0 100%;
-    width: 100%;
+    flex: 0 0 var(--carousel-slide-width);
+    width: var(--carousel-slide-width);
     margin: 0;
     scroll-snap-align: start;
+}
+
+.project-carousel .project-image-tile a,
+.project-carousel .project-image-tile > video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border: 1.5px solid #fff;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, .7);
+    box-shadow: 0 7px 20px rgba(190, 80, 125, .17);
+}
+
+.project-carousel .project-image-tile img,
+.project-carousel .project-image-tile > video {
+    height: 100%;
+    object-fit: contain;
 }
 
 .project-carousel-controls {
@@ -1272,6 +1291,11 @@ video {
 }
 
 @media (max-width: 900px) {
+    .project-carousel {
+        --carousel-visible-items: 3;
+        --carousel-slide-width: calc((100% - 24px) / 3);
+    }
+
     .project-media-grid {
         columns: 2;
     }
@@ -1412,6 +1436,11 @@ video {
 
     .filter-button {
         padding-inline: 6px;
+    }
+
+    .project-carousel {
+        --carousel-visible-items: 2;
+        --carousel-slide-width: calc((100% - 12px) / 2);
     }
 
     .project-media-grid {
