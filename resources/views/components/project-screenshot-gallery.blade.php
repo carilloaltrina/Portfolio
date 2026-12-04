@@ -3,9 +3,9 @@
 <div class="project-media-grid" aria-label="Project screenshots">
     @foreach ($screenshots as $screenshot)
         <figure class="project-image-tile" data-project-card data-project-category="{{ $category }}">
-            <a href="{{ asset($screenshot['path']) }}" target="_blank" rel="noopener noreferrer" aria-label="Open full-size screenshot: {{ $screenshot['caption'] }}">
+            <a href="{{ $screenshot['url'] }}" target="_blank" rel="noopener noreferrer" aria-label="Open full-size screenshot: {{ $screenshot['caption'] }}">
                 <img
-                    src="{{ asset($screenshot['path']) }}"
+                    src="{{ $screenshot['url'] }}"
                     alt="{{ $screenshot['alt'] }}"
                     width="{{ $screenshot['width'] }}"
                     height="{{ $screenshot['height'] }}"

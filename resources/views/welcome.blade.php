@@ -219,42 +219,42 @@
                     @php
                         $webInternshipScreenshots = [
                             [
-                                'path' => 'images/projects/psau-ip-monitoring-dashboard.png',
+                                'url' => 'https://wxhbpfwxwdpwvfqsnjyu.supabase.co/storage/v1/object/public/portfolio_images/web-intern/625269727_1226700652998693_7419018137130121237_n.png',
                                 'alt' => 'Intellectual Property Monitoring System dashboard with technology summary cards and recent entries.',
                                 'caption' => 'IP monitoring dashboard',
                                 'width' => 1699,
                                 'height' => 650,
                             ],
                             [
-                                'path' => 'images/projects/ip-technology-edit-form.png',
+                                'url' => 'https://wxhbpfwxwdpwvfqsnjyu.supabase.co/storage/v1/object/public/portfolio_images/web-intern/625402601_1381059403347326_8619625157455465484_n.png',
                                 'alt' => 'Technology application form for editing classification and documentation details.',
                                 'caption' => 'Technology application form',
                                 'width' => 893,
                                 'height' => 874,
                             ],
                             [
-                                'path' => 'images/projects/ip-monitoring-dashboard.png',
+                                'url' => 'https://wxhbpfwxwdpwvfqsnjyu.supabase.co/storage/v1/object/public/portfolio_images/web-intern/627143550_1382633356502695_8977626744875222726_n.png',
                                 'alt' => 'IP monitoring system dashboard showing application records and status information.',
                                 'caption' => 'Application records and status',
                                 'width' => 1919,
                                 'height' => 1033,
                             ],
                             [
-                                'path' => 'images/projects/ip-commercialization-form.png',
+                                'url' => 'https://wxhbpfwxwdpwvfqsnjyu.supabase.co/storage/v1/object/public/portfolio_images/web-intern/627674318_1989456211976863_2394302507614562958_n.png',
                                 'alt' => 'Technology application form with commercialization and transfer details.',
                                 'caption' => 'Commercialization and transfer details',
                                 'width' => 885,
                                 'height' => 770,
                             ],
                             [
-                                'path' => 'images/projects/funder-directory-management.png',
+                                'url' => 'https://wxhbpfwxwdpwvfqsnjyu.supabase.co/storage/v1/object/public/portfolio_images/web-intern/638867538_938570911954717_7932661816473042564_n.png',
                                 'alt' => 'Funding portal staff interfaces for login, funder directory management, and staff records.',
                                 'caption' => 'Funder directory and staff management',
                                 'width' => 1172,
                                 'height' => 364,
                             ],
                             [
-                                'path' => 'images/projects/technology-business-incubator-homepage.png',
+                                'url' => 'https://wxhbpfwxwdpwvfqsnjyu.supabase.co/storage/v1/object/public/portfolio_images/web-intern/640401366_1070209395969747_5606597526563357321_n.png',
                                 'alt' => 'Technology Business Incubator landing page introducing funding support for startups and MSMEs.',
                                 'caption' => 'Technology Business Incubator landing page',
                                 'width' => 1920,
