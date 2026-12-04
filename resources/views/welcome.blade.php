@@ -218,7 +218,7 @@
                     </div>
 
                     @php
-                        $webInternshipScreenshots = [
+                        $ipMonitoringScreenshots = [
                             [
                                 'url' => 'https://wxhbpfwxwdpwvfqsnjyu.supabase.co/storage/v1/object/public/portfolio_images/web-intern/625269727_1226700652998693_7419018137130121237_n.png',
                                 'alt' => 'Intellectual Property Monitoring System dashboard with technology summary cards and recent entries.',
@@ -247,6 +247,8 @@
                                 'width' => 885,
                                 'height' => 770,
                             ],
+                        ];
+                        $fundingPortalScreenshots = [
                             [
                                 'url' => 'https://wxhbpfwxwdpwvfqsnjyu.supabase.co/storage/v1/object/public/portfolio_images/web-intern/638867538_938570911954717_7932661816473042564_n.png',
                                 'alt' => 'Funding portal staff interfaces for login, funder directory management, and staff records.',
@@ -274,10 +276,18 @@
                                     'tools' => 'ESP32, load cell, infrared sensors, Android Studio, Firebase',
                                 ],
                                 [
-                                    'title' => 'Web Systems Internship Projects',
+                                    'title' => 'IP and Monitoring System Project',
                                     'category' => 'Web',
-                                    'summary' => 'Web application components developed during my internship with the PSAU Office of Innovation, including an intellectual property monitoring system and a funding portal.',
+                                    'summary' => 'A web system for managing intellectual property records, applications, and commercialization details, developed during my internship with the PSAU Office of Innovation.',
                                     'tools' => 'Laravel, PHP',
+                                    'screenshot_group' => 'ip-monitoring',
+                                ],
+                                [
+                                    'title' => 'Technology Business Incubator Funding Portal',
+                                    'category' => 'Web',
+                                    'summary' => 'A funding portal connecting startups and MSMEs with capital, with staff tools for managing the funder directory and program information.',
+                                    'tools' => 'Laravel, PHP',
+                                    'screenshot_group' => 'funding-portal',
                                 ],
                                 [
                                     'title' => 'Coffee Shop Website',
@@ -296,9 +306,9 @@
                         <div class="project-masonry" id="project-gallery" aria-label="Portfolio projects">
                             @foreach ($resumeProjects as $project)
                                 <article class="project-entry">
-                                    <x-glass-card class="project-caption" data-project-card data-project-category="{{ $project['title'] === 'Web Systems Internship Projects' ? 'Web, Internship' : $project['category'] }}">
+                                    <x-glass-card class="project-caption" data-project-card data-project-category="{{ isset($project['screenshot_group']) ? 'Web, Internship' : $project['category'] }}">
                                         <div class="project-meta">
-                                            @if ($project['title'] === 'Web Systems Internship Projects')
+                                            @if (isset($project['screenshot_group']))
                                                 <x-tag>Internship</x-tag><x-tag>Web</x-tag>
                                             @else
                                                 <x-tag>{{ $project['category'] }}</x-tag>
@@ -308,8 +318,10 @@
                                         <p class="project-description">{{ $project['summary'] }}</p>
                                         <p class="project-tools">// tools: {{ $project['tools'] }}</p>
                                     </x-glass-card>
-                                    @if ($project['title'] === 'Web Systems Internship Projects')
-                                        <x-project-screenshot-gallery :screenshots="$webInternshipScreenshots" category="Web, Internship" />
+                                    @if (($project['screenshot_group'] ?? null) === 'ip-monitoring')
+                                        <x-project-screenshot-gallery :screenshots="$ipMonitoringScreenshots" category="Web, Internship" />
+                                    @elseif (($project['screenshot_group'] ?? null) === 'funding-portal')
+                                        <x-project-screenshot-gallery :screenshots="$fundingPortalScreenshots" category="Web, Internship" />
                                     @endif
                                 </article>
                             @endforeach
@@ -336,18 +348,26 @@
                         @endphp
                         <div class="project-masonry" id="project-gallery" aria-label="Portfolio projects">
                             @php
-                                $hasWebInternshipProject = false;
+                                $hasIpMonitoringProject = false;
+                                $hasFundingPortalProject = false;
                             @endphp
                             @foreach ($projects as $project)
                                 @php
-                                    $internshipProjectText = strtolower($project->title.' '.$project->summary.' '.$project->description.' '.($project->client_name ?? ''));
-                                    $isInternshipProject = str_contains($internshipProjectText, 'monitor')
-                                        || str_contains($internshipProjectText, 'fund')
-                                        || str_contains($internshipProjectText, 'intern')
-                                        || str_contains($internshipProjectText, 'office of innovation');
-                                    $hasWebInternshipProject = $hasWebInternshipProject || $isInternshipProject;
+                                    $projectSearchText = strtolower($project->title.' '.$project->summary.' '.$project->description.' '.($project->client_name ?? ''));
+                                    $isIpMonitoringProject = str_contains($projectSearchText, 'monitor')
+                                        || str_contains($projectSearchText, 'intellectual property');
+                                    $isFundingPortalProject = str_contains($projectSearchText, 'fund')
+                                        || str_contains($projectSearchText, 'incubat');
+                                    $isCombinedInternshipProject = $isIpMonitoringProject && $isFundingPortalProject;
+                                    $isInternshipProject = $isIpMonitoringProject
+                                        || $isFundingPortalProject
+                                        || str_contains($projectSearchText, 'intern')
+                                        || str_contains($projectSearchText, 'office of innovation');
+                                    $hasIpMonitoringProject = $hasIpMonitoringProject || ($isIpMonitoringProject && ! $isCombinedInternshipProject);
+                                    $hasFundingPortalProject = $hasFundingPortalProject || ($isFundingPortalProject && ! $isCombinedInternshipProject);
                                     $projectFilterCategories = $isInternshipProject ? 'Web, Internship' : $project->category;
                                 @endphp
+                                @unless ($isCombinedInternshipProject)
                                 <article class="project-entry">
                                     <x-glass-card class="project-caption" data-project-card data-project-category="{{ $projectFilterCategories }}">
                                         <div class="project-meta">
@@ -388,20 +408,34 @@
                                             @endif
                                         @endforeach
                                     </div>
-                                    @if ($isInternshipProject)
-                                        <x-project-screenshot-gallery :screenshots="$webInternshipScreenshots" category="Web, Internship" />
+                                    @if ($isIpMonitoringProject)
+                                        <x-project-screenshot-gallery :screenshots="$ipMonitoringScreenshots" category="Web, Internship" />
+                                    @elseif ($isFundingPortalProject)
+                                        <x-project-screenshot-gallery :screenshots="$fundingPortalScreenshots" category="Web, Internship" />
                                     @endif
                                 </article>
+                                @endunless
                             @endforeach
-                            @unless ($hasWebInternshipProject)
+                            @unless ($hasIpMonitoringProject)
                                 <article class="project-entry">
                                     <x-glass-card class="project-caption" data-project-card data-project-category="Web, Internship">
                                         <div class="project-meta"><x-tag>Internship</x-tag><x-tag>Web</x-tag></div>
-                                        <h3 class="project-title">Web Systems Internship Projects</h3>
-                                        <p class="project-description">Web application components developed during my internship with the PSAU Office of Innovation, including an intellectual property monitoring system and a funding portal.</p>
+                                        <h3 class="project-title">IP and Monitoring System Project</h3>
+                                        <p class="project-description">A web system for managing intellectual property records, applications, and commercialization details, developed during my internship with the PSAU Office of Innovation.</p>
                                         <p class="project-tools">// tools: Laravel, PHP</p>
                                     </x-glass-card>
-                                    <x-project-screenshot-gallery :screenshots="$webInternshipScreenshots" category="Web, Internship" />
+                                    <x-project-screenshot-gallery :screenshots="$ipMonitoringScreenshots" category="Web, Internship" />
+                                </article>
+                            @endunless
+                            @unless ($hasFundingPortalProject)
+                                <article class="project-entry">
+                                    <x-glass-card class="project-caption" data-project-card data-project-category="Web, Internship">
+                                        <div class="project-meta"><x-tag>Internship</x-tag><x-tag>Web</x-tag></div>
+                                        <h3 class="project-title">Technology Business Incubator Funding Portal</h3>
+                                        <p class="project-description">A funding portal connecting startups and MSMEs with capital, with staff tools for managing the funder directory and program information.</p>
+                                        <p class="project-tools">// tools: Laravel, PHP</p>
+                                    </x-glass-card>
+                                    <x-project-screenshot-gallery :screenshots="$fundingPortalScreenshots" category="Web, Internship" />
                                 </article>
                             @endunless
                         </div>
