@@ -1,4 +1,4 @@
-const initialiseScrollReveals = () => {
+﻿const initialiseScrollReveals = () => {
     const revealItems = [...document.querySelectorAll('[data-reveal]')];
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -170,62 +170,178 @@ const initialiseProjectCarousels = () => {
     document.querySelectorAll('[data-project-carousel]').forEach((carousel) => {
         const track = carousel.querySelector('[data-carousel-track]');
         const slides = [...carousel.querySelectorAll('[data-carousel-slide]')];
+        const viewport = carousel.querySelector('.project-carousel-viewport');
         const previousButton = carousel.querySelector('[data-carousel-prev]');
         const nextButton = carousel.querySelector('[data-carousel-next]');
         const status = carousel.querySelector('[data-carousel-status]');
 
-        if (!track || !slides.length || !previousButton || !nextButton || !status) {
+        if (!track || !viewport || !slides.length || !previousButton || !nextButton || !status) {
             return;
         }
 
+        const projectName = carousel.getAttribute('aria-label') || 'Project';
         let activeIndex = 0;
+        let animatedPosition = 0;
+        let animationFrame = 0;
+        const reduceMotionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+        let reduceMotion = reduceMotionPreference.matches;
+        const EASE = 0.05;
+        const PERSPECTIVE = 1400;
+        const DEPTH_STEP = 110;
+        const ROTATE_DEG = 38;
+        const OVERLAP = 0.74;
+        const DESKTOP_STAGE_HEIGHT = 420;
+        const MOBILE_STAGE_HEIGHT = 300;
+        const clamp = (index) => Math.max(0, Math.min(index, slides.length - 1));
+
         carousel.classList.add('project-carousel-enhanced');
+        carousel.setAttribute('role', 'region');
+        carousel.setAttribute('tabindex', '0');
+        if (!carousel.hasAttribute('aria-label')) {
+            carousel.setAttribute('aria-label', `${projectName} image carousel`);
+        }
+        viewport.style.perspective = `${PERSPECTIVE}px`;
 
-        const visibleSlideCount = () => {
-            const configuredCount = Number.parseInt(getComputedStyle(carousel).getPropertyValue('--carousel-visible-items'), 10);
+        if (slides.length === 1) {
+            carousel.classList.add('project-carousel-single');
+        }
 
-            return Math.min(slides.length, configuredCount || 3);
+        const stageHeight = () => window.matchMedia('(max-width: 600px)').matches
+            ? MOBILE_STAGE_HEIGHT
+            : DESKTOP_STAGE_HEIGHT;
+
+        const slideWidths = () => slides.map((slide) => {
+            const image = slide.querySelector('img');
+            const sourceWidth = image?.naturalWidth || Number(image?.getAttribute('width')) || 1;
+            const sourceHeight = image?.naturalHeight || Number(image?.getAttribute('height')) || 1;
+
+            return stageHeight() * sourceWidth / sourceHeight;
+        });
+
+        const centersForWidths = (widths) => {
+            let previousWidthTotal = 0;
+
+            return widths.map((width) => {
+                const center = previousWidthTotal + width / 2;
+                previousWidthTotal += width * OVERLAP;
+
+                return center;
+            });
         };
 
-        const showSlides = (index = activeIndex) => {
-            const visibleCount = visibleSlideCount();
-            const maxStartIndex = Math.max(0, slides.length - visibleCount);
-            const slideWidth = slides[0].getBoundingClientRect().width;
-            const gap = Number.parseFloat(getComputedStyle(track).gap) || 0;
+        const centerAt = (position, centers) => {
+            const lowerIndex = Math.floor(position);
+            const upperIndex = Math.min(Math.ceil(position), centers.length - 1);
+            const progress = position - lowerIndex;
 
-            activeIndex = Math.max(0, Math.min(index, maxStartIndex));
-            track.style.transform = `translate3d(-${activeIndex * (slideWidth + gap)}px, 0, 0)`;
+            return centers[lowerIndex] + (centers[upperIndex] - centers[lowerIndex]) * progress;
+        };
+
+        const updateStageHeight = () => {
+            viewport.style.height = `${stageHeight()}px`;
+            slides.forEach((slide) => {
+                const image = slide.querySelector('img');
+                if (image) {
+                    image.style.height = `${stageHeight()}px`;
+                }
+            });
+        };
+
+        const selectSlide = (index) => {
+            activeIndex = clamp(index);
+            status.textContent = `${activeIndex + 1}-${Math.min(activeIndex + 3, slides.length)} / ${slides.length}`;
 
             slides.forEach((slide, slideIndex) => {
-                const isVisible = slideIndex >= activeIndex && slideIndex < activeIndex + visibleCount;
+                const isActive = slideIndex === activeIndex;
+                const image = slide.querySelector('img');
 
-                slide.setAttribute('aria-hidden', String(!isVisible));
-                slide.inert = !isVisible;
+                slide.setAttribute('aria-label', `Image ${slideIndex + 1} of ${slides.length}`);
+                slide.setAttribute('aria-hidden', String(Math.abs(slideIndex - activeIndex) > 3));
+                slide.inert = Math.abs(slideIndex - activeIndex) > 3;
+
+                if (image) {
+                    image.loading = isActive ? 'eager' : 'lazy';
+                }
             });
 
             previousButton.disabled = activeIndex === 0;
-            nextButton.disabled = activeIndex >= maxStartIndex;
-            status.textContent = `${activeIndex + 1}–${Math.min(activeIndex + visibleCount, slides.length)} / ${slides.length}`;
-            previousButton.closest('.project-carousel-controls').hidden = slides.length <= visibleCount;
+            nextButton.disabled = activeIndex === slides.length - 1;
+            previousButton.closest('.project-carousel-controls').hidden = slides.length <= 1;
         };
 
-        previousButton.addEventListener('click', () => showSlides(activeIndex - 1));
-        nextButton.addEventListener('click', () => showSlides(activeIndex + 1));
+        const animateSlides = () => {
+            animatedPosition += (activeIndex - animatedPosition) * (reduceMotion ? 1 : EASE);
+            const widths = slideWidths();
+            const centers = centersForWidths(widths);
+            const activeCenter = centerAt(animatedPosition, centers);
+
+            slides.forEach((slide, slideIndex) => {
+                const distance = slideIndex - animatedPosition;
+                const depth = Math.min(Math.abs(distance), 3);
+                const rotation = Math.max(-1, Math.min(1, -distance)) * Math.min(depth, 1.4) * ROTATE_DEG;
+                const scale = 1 - depth * 0.04;
+                const horizontalOffset = centers[slideIndex] - activeCenter;
+
+                slide.style.height = `${stageHeight()}px`;
+                slide.style.transform = `translate3d(calc(-50% + ${horizontalOffset}px), 0, ${-depth * DEPTH_STEP}px) rotateY(${rotation}deg) scale(${scale})`;
+                slide.style.opacity = String(1 - Math.min(depth / 3.4, 0.85));
+                slide.style.zIndex = String(100 - Math.round(depth * 10));
+            });
+
+            animationFrame = window.requestAnimationFrame(animateSlides);
+        };
+
+        const selectAndAnimate = (index) => {
+            const nextIndex = clamp(index);
+            if (nextIndex !== activeIndex) {
+                selectSlide(nextIndex);
+            }
+        };
+
+        previousButton.addEventListener('click', () => selectAndAnimate(activeIndex - 1));
+        nextButton.addEventListener('click', () => selectAndAnimate(activeIndex + 1));
         carousel.addEventListener('keydown', (event) => {
             if (event.key === 'ArrowLeft') {
                 event.preventDefault();
-                showSlides(activeIndex - 1);
+                selectAndAnimate(activeIndex - 1);
             } else if (event.key === 'ArrowRight') {
                 event.preventDefault();
-                showSlides(activeIndex + 1);
+                selectAndAnimate(activeIndex + 1);
             }
         });
 
-        showSlides(0);
-        window.addEventListener('resize', () => showSlides(), { passive: true });
+        viewport.addEventListener('pointermove', (event) => {
+            if (event.pointerType !== 'mouse') {
+                return;
+            }
+
+            const bounds = viewport.getBoundingClientRect();
+            const pointerPosition = Math.max(0, Math.min(1, (event.clientX - bounds.left) / bounds.width));
+
+            selectAndAnimate(Math.round(pointerPosition * (slides.length - 1)));
+        });
+
+        slides.forEach((slide) => {
+            slide.addEventListener('click', () => selectAndAnimate(slides.indexOf(slide)));
+            slide.querySelector('img')?.addEventListener('load', updateStageHeight);
+        });
+
+        reduceMotionPreference.addEventListener('change', (event) => {
+            reduceMotion = event.matches;
+            if (reduceMotion) {
+                animatedPosition = activeIndex;
+            }
+        });
+
+        updateStageHeight();
+        selectSlide(activeIndex);
+        animationFrame = window.requestAnimationFrame(animateSlides);
+        window.addEventListener('resize', () => {
+            updateStageHeight();
+        }, { passive: true });
+        window.addEventListener('pagehide', () => window.cancelAnimationFrame(animationFrame), { once: true });
     });
 };
-
 if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', initialiseProjectCarousels, { once: true });
 } else {

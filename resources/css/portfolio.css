@@ -927,80 +927,107 @@ video {
 }
 
 .project-image-tile {
-    display: inline-block;
+    position: relative;
+    display: block;
     width: 100%;
-    margin: 0 0 16px;
-    break-inside: avoid;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
 }
 
 .project-carousel {
-    --carousel-visible-items: 3;
-    --carousel-slide-width: calc(100% / 3);
-    display: grid;
-    gap: 0;
     margin-bottom: 14px;
-    padding: 0;
-    border: 2px solid var(--ink);
-    border-radius: 18px;
-    background: rgba(255, 255, 255, .47);
-    box-shadow: 4px 4px 0 rgba(42, 23, 34, .82), 8px 8px 0 rgba(241, 45, 122, .48);
 }
 
 .project-carousel-viewport {
+    position: relative;
     min-width: 0;
-    overflow-x: auto;
-    border-radius: 14px;
-    scroll-snap-type: x mandatory;
+    width: 100%;
+    height: 420px;
+    overflow: hidden;
+    padding: 0;
+    margin: 0;
+    perspective: 1400px;
+    transform-style: preserve-3d;
 }
 
 .project-carousel-enhanced .project-carousel-viewport {
     overflow: hidden;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
 }
 
 .project-carousel-track {
-    display: flex;
-    width: 100%;
-    gap: 0;
-    transition: transform 320ms cubic-bezier(.2,.65,.3,1);
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    padding: 0;
+}
+
+.project-carousel-enhanced .project-carousel-track {
+    display: block;
+    transform-style: preserve-3d;
 }
 
 .project-carousel-track .project-image-tile {
-    flex: 0 0 var(--carousel-slide-width);
-    width: var(--carousel-slide-width);
-    margin: 0;
-    scroll-snap-align: start;
-}
-
-.project-carousel .project-image-tile > a,
-.project-carousel .project-image-tile > video {
     position: relative;
-    z-index: 1;
     display: block;
-    width: 100%;
-    aspect-ratio: 16 / 10;
-    overflow: hidden;
-    border: 1px solid var(--ink);
-    border-radius: 0;
-    background: rgba(255, 255, 255, .7);
-    box-shadow: 0 7px 20px rgba(190, 80, 125, .17);
-    transition: transform 1.2s cubic-bezier(.45,0,.55,1), border-color 1.2s ease-in-out, box-shadow 1.2s ease-in-out;
-    transform-origin: center;
-}
-
-.project-carousel .project-image-tile img,
-.project-carousel .project-image-tile > video {
+    flex: none;
+    width: auto;
     height: 100%;
-    object-fit: contain;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
 }
 
-.project-carousel .project-image-tile > img,
-.project-carousel .project-image-tile > video {
-    height: auto;
-    aspect-ratio: 16 / 10;
-    border: 1px solid var(--ink);
+.project-carousel-enhanced .project-carousel-track .project-image-tile {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform-origin: center center;
+    will-change: transform;
+    backface-visibility: hidden;
+}
+
+.project-carousel-slide {
+    appearance: none;
+    cursor: pointer;
+    color: inherit;
+    font: inherit;
+}
+
+.project-carousel-slide:focus-visible,
+.project-carousel:focus-visible {
+    outline: 3px solid var(--rose);
+    outline-offset: 4px;
+}
+
+.project-carousel-slide img,
+.project-carousel-video video {
+    display: block;
+    width: auto;
+    height: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
     border-radius: 0;
-    background: rgba(255, 255, 255, .7);
-    box-shadow: 0 7px 20px rgba(190, 80, 125, .17);
+    background: transparent;
+    box-shadow: none;
+    object-fit: initial;
+}
+
+.project-carousel-single .project-carousel-viewport {
+    perspective: none;
+}
+
+.project-carousel-single .project-carousel-track {
+    transform-style: flat;
 }
 
 .project-carousel-controls {
@@ -1046,65 +1073,44 @@ video {
     text-align: center;
 }
 
-.project-image-tile a {
-    display: block;
-    cursor: zoom-in;
-}
-
-.project-image-tile img {
-    transition: transform 1.2s cubic-bezier(.45,0,.55,1), filter 1.2s ease-in-out;
-}
-
-.project-carousel .project-image-tile:hover > a,
-.project-carousel .project-image-tile:focus-within > a,
-.project-carousel .project-image-tile:hover > video {
-    z-index: 3;
-    transform: scale(1.025);
-    border-color: var(--rose-bright);
-    box-shadow: 0 0 0 3px var(--acid-lime), 0 14px 26px rgba(42, 23, 34, .26);
-}
-
-.project-image-tile:hover a img,
-.project-image-tile:focus-within a img,
-.project-image-tile:hover > img {
-    filter: saturate(1.08);
-}
-
-.project-carousel .project-image-tile > img {
-    position: relative;
-    z-index: 1;
-    transition: transform 1.2s cubic-bezier(.45,0,.55,1), filter 1.2s ease-in-out;
-}
-
-.project-carousel .project-image-tile:hover > img,
-.project-carousel .project-image-tile:focus-within > img {
-    z-index: 3;
-    transform: scale(1.025);
-    border-color: var(--rose-bright);
-    box-shadow: 0 0 0 3px var(--acid-lime), 0 14px 26px rgba(42, 23, 34, .26);
-}
-
-.project-media-grid {
-    display: flex;
-    width: 100%;
-}
-
 .project-image-tile img,
 .project-image-tile video {
     display: block;
     width: 100%;
     height: auto;
-    object-fit: contain;
-    border: 1.5px solid #fff;
-    border-radius: 14px;
-    box-shadow: 0 7px 20px rgba(190, 80, 125, .17);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    transition: filter 1.2s ease-in-out;
 }
 
-.project-image-tile figcaption {
-    padding: 7px 2px 0;
-    color: var(--meta);
-    font-family: var(--font-mono);
-    font-size: 9px;
+.project-carousel-enhanced .project-carousel-slide img,
+.project-carousel-enhanced .project-carousel-video video {
+    width: auto;
+    height: 100%;
+    max-width: none;
+    object-fit: initial;
+}
+
+.project-image-tile:hover img,
+.project-image-tile:focus-within img {
+    filter: saturate(1.06) brightness(1.02);
+}
+
+.project-image-caption {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    clip-path: inset(50%);
+    margin: -1px;
+    padding: 0;
+    border: 0;
+    white-space: nowrap;
 }
 
 .project-caption .project-description {
@@ -1395,15 +1401,6 @@ video {
 }
 
 @media (max-width: 900px) {
-    .project-carousel {
-        --carousel-visible-items: 3;
-        --carousel-slide-width: calc(100% / 3);
-    }
-
-    .project-media-grid {
-        columns: 2;
-    }
-
     .hero-section {
         min-height: auto;
         grid-template-columns: minmax(0, 1fr);
@@ -1429,6 +1426,10 @@ video {
 }
 
 @media (max-width: 640px) {
+    .project-carousel-viewport {
+        height: 300px;
+    }
+
     .nav-bar {
         flex-wrap: wrap;
         justify-content: center;
@@ -1540,15 +1541,6 @@ video {
 
     .filter-button {
         padding-inline: 6px;
-    }
-
-    .project-carousel {
-        --carousel-visible-items: 2;
-        --carousel-slide-width: calc(100% / 2);
-    }
-
-    .project-media-grid {
-        columns: 1;
     }
 
     .footer-bottom {
