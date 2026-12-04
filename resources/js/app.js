@@ -190,8 +190,8 @@ const initialiseProjectCarousels = () => {
         const DEPTH_STEP = 110;
         const ROTATE_DEG = 38;
         const OVERLAP = 0.74;
-        const DESKTOP_STAGE_HEIGHT = 420;
-        const MOBILE_STAGE_HEIGHT = 300;
+        const DESKTOP_STAGE_HEIGHT = 460;
+        const MOBILE_STAGE_HEIGHT = 320;
         const clamp = (index) => Math.max(0, Math.min(index, slides.length - 1));
 
         carousel.classList.add('project-carousel-enhanced');

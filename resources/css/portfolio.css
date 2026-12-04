@@ -215,7 +215,7 @@ video {
     position: absolute;
     z-index: -1;
     width: 420px;
-    height: 420px;
+    height: 460px;
     border-radius: 50%;
     content: '';
     filter: blur(75px);
@@ -1427,7 +1427,7 @@ video {
 
 @media (max-width: 640px) {
     .project-carousel-viewport {
-        height: 300px;
+        height: 320px;
     }
 
     .nav-bar {
