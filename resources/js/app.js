@@ -165,3 +165,60 @@ if (document.readyState === 'loading') {
 } else {
     initialiseProjectFilters();
 }
+
+const initialiseProjectCarousels = () => {
+    document.querySelectorAll('[data-project-carousel]').forEach((carousel) => {
+        const track = carousel.querySelector('[data-carousel-track]');
+        const slides = [...carousel.querySelectorAll('[data-carousel-slide]')];
+        const previousButton = carousel.querySelector('[data-carousel-prev]');
+        const nextButton = carousel.querySelector('[data-carousel-next]');
+        const status = carousel.querySelector('[data-carousel-status]');
+
+        if (!track || !slides.length || !previousButton || !nextButton || !status) {
+            return;
+        }
+
+        let activeIndex = 0;
+        carousel.classList.add('project-carousel-enhanced');
+
+        const showSlide = (index) => {
+            activeIndex = Math.max(0, Math.min(index, slides.length - 1));
+            track.style.transform = `translate3d(-${activeIndex * 100}%, 0, 0)`;
+
+            slides.forEach((slide, slideIndex) => {
+                const isActive = slideIndex === activeIndex;
+
+                slide.setAttribute('aria-hidden', String(!isActive));
+                slide.inert = !isActive;
+            });
+
+            previousButton.disabled = activeIndex === 0;
+            nextButton.disabled = activeIndex === slides.length - 1;
+            status.textContent = `${activeIndex + 1} / ${slides.length}`;
+        };
+
+        previousButton.addEventListener('click', () => showSlide(activeIndex - 1));
+        nextButton.addEventListener('click', () => showSlide(activeIndex + 1));
+        carousel.addEventListener('keydown', (event) => {
+            if (event.key === 'ArrowLeft') {
+                event.preventDefault();
+                showSlide(activeIndex - 1);
+            } else if (event.key === 'ArrowRight') {
+                event.preventDefault();
+                showSlide(activeIndex + 1);
+            }
+        });
+
+        showSlide(0);
+
+        if (slides.length < 2) {
+            previousButton.closest('.project-carousel-controls').hidden = true;
+        }
+    });
+};
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initialiseProjectCarousels, { once: true });
+} else {
+    initialiseProjectCarousels();
+}

@@ -385,13 +385,16 @@
                                         <p class="project-tools">// tools: not specified in project entry</p>
                                         @if ($project->project_url)<a class="project-link" href="{{ $project->project_url }}" target="_blank" rel="noreferrer">View project <span aria-hidden="true">&nearr;</span></a>@endif
                                     </x-glass-card>
-                                    <div class="project-media-grid">
+                                    @if ($project->assets->isNotEmpty())
+                                    <div class="project-carousel" data-project-carousel role="group" aria-roledescription="carousel" aria-label="{{ $project->title }} media">
+                                        <div class="project-carousel-viewport">
+                                            <div class="project-media-grid project-carousel-track" data-carousel-track>
                                         @foreach ($project->assets as $asset)
                                             @if ($asset->public_url)
                                                 @php
                                                     [$imageWidth, $imageHeight] = $projectImageDimensions[basename($asset->storage_path)] ?? [null, null];
                                                 @endphp
-                                                <figure class="project-image-tile" data-project-card data-project-category="{{ $projectFilterCategories }}">
+                                                <figure class="project-image-tile" data-carousel-slide data-project-card data-project-category="{{ $projectFilterCategories }}" role="group" aria-roledescription="slide" aria-label="{{ $loop->iteration }} of {{ $loop->count }}">
                                                     @if ($asset->asset_type === 'video')
                                                         <video controls preload="metadata" aria-label="{{ $asset->alt_text ?: $project->title }}"><source src="{{ $asset->public_url }}"></video>
                                                     @else
@@ -407,7 +410,15 @@
                                                 </figure>
                                             @endif
                                         @endforeach
+                                            </div>
+                                        </div>
+                                        <div class="project-carousel-controls">
+                                            <button class="project-carousel-button" type="button" data-carousel-prev aria-label="Previous image" disabled>&larr;</button>
+                                            <span class="project-carousel-status" data-carousel-status aria-live="polite">1 / {{ $project->assets->count() }}</span>
+                                            <button class="project-carousel-button" type="button" data-carousel-next aria-label="Next image">&rarr;</button>
+                                        </div>
                                     </div>
+                                    @endif
                                     @if ($isIpMonitoringProject)
                                         <x-project-screenshot-gallery :screenshots="$ipMonitoringScreenshots" category="Web, Internship" />
                                     @elseif ($isFundingPortalProject)
