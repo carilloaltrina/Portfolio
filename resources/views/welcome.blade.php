@@ -127,7 +127,7 @@
                         <p class="section-note">A running log of the places, people, and responsibilities that shaped how I work.</p>
                     </div>
 
-                    <x-terminal-block filename="git log --career" data-reveal>
+                    <x-terminal-block filename="career path" data-reveal>
                         @if ($experiences->isEmpty())
                             <div class="git-log">
                                 @foreach ([
