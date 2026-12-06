@@ -72,7 +72,7 @@ if (document.readyState === 'loading') {
 
 const initialiseCertificateCarousel = () => {
     document.querySelectorAll('.certificate-image-track').forEach((track) => {
-        const carousel = document.createElement('div');
+        const carousel = track.closest('[data-certificate-carousel]');
         const slides = [...track.querySelectorAll('li')];
         const previousButton = document.createElement('button');
         const nextButton = document.createElement('button');
@@ -83,11 +83,11 @@ const initialiseCertificateCarousel = () => {
         let autoplayTimer = null;
         let pointerStartX = null;
 
-        if (!slides.length || !track.parentElement) {
+        if (!carousel || !slides.length) {
             return;
         }
 
-        carousel.className = 'certificate-carousel';
+        carousel.classList.add('certificate-carousel');
         carousel.setAttribute('data-certificate-carousel', '');
         carousel.setAttribute('aria-label', 'Certificates');
         carousel.setAttribute('aria-roledescription', 'carousel');
@@ -95,8 +95,6 @@ const initialiseCertificateCarousel = () => {
         track.classList.add('certificate-track');
         track.setAttribute('data-certificate-track', '');
         track.setAttribute('aria-live', 'polite');
-        track.parentElement.insertBefore(carousel, track);
-        carousel.append(track);
 
         const photoThemes = ['ai', 'security', 'database'];
         slides.forEach((slide, slideIndex) => {
