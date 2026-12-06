@@ -11,13 +11,13 @@
     @else
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
         <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
         <style type="text/tailwindcss">
             @theme {
-                --font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+                --font-sans: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
                 --font-mono: 'JetBrains Mono', ui-monospace, monospace;
-                --font-display: 'Bricolage Grotesque', 'DM Sans', sans-serif;
+                --font-display: 'Bricolage Grotesque', sans-serif;
                 --color-paper: #fff7fa;
                 --color-ink: #2a1722;
                 --color-blush: #edacc3;
@@ -37,7 +37,7 @@
                         <a href="#experience">EXPERIENCES</a>
                         <a href="#projects">PROJECTS</a>
                         <a href="#skills">SKILLS</a>
-                        <a href="#credentials">HIGHLIGHTS</a>
+                        <a href="#credentials">CERTIFICATION</a>
                         <a href="#about">ABOUT</a>
                     </div>
                     <div class="nav-actions">
@@ -50,7 +50,7 @@
                 <section class="hero-section" aria-labelledby="hero-title">
                     <div class="hero-copy" data-reveal>
                         <p class="hero-badge"><span class="availability-dot" aria-hidden="true"></span> Available for work and freelance projects</p>
-                        <h1 class="hero-title" id="hero-title">Hi, I&rsquo;m Altrina.<br>I turn ideas into <span class="hero-highlight">useful digital experiences.</span></h1>
+                        <h1 class="hero-title" id="hero-title">Hi, I&rsquo;m<br><span class="hero-highlight">Altrina.</span><br><span class="hero-outline">I turn ideas</span><br>into useful<br>digital<br>experiences.</h1>
                         <p class="hero-intro">I&rsquo;m an IT graduate combining web development, practical automation, and visual storytelling. I help teams make their ideas work, look polished, and feel easy to use.</p>
                         <div class="hero-actions">
                             <a class="button button-primary" href="#projects">Explore selected work <span aria-hidden="true">&darr;</span></a>
@@ -104,21 +104,25 @@
                         <figure class="portrait-sticker" data-reveal>
                             <x-window-bar filename="portrait.jpg" />
                             <div class="portrait-image">
-                                @if ($portfolioPortraitUrl)
-                                    <img src="{{ $portfolioPortraitUrl }}" alt="Portrait of Altrina" fetchpriority="high">
-                                @else
-                                    <span aria-hidden="true">AC</span>
-                                @endif
+                                <img src="{{ $portfolioPortraitUrl ?: asset('images/altrina-carillo.jpg') }}" alt="Altrina Carillo celebrating her university graduation" fetchpriority="high">
                             </div>
                         </figure>
+                        <span class="hero-sticker hero-sticker--grad">IT Grad &rsquo;26</span>
+                        <span class="hero-sticker hero-sticker--stack">Laravel &middot; IoT &middot; Design</span>
                     </div>
                 </section>
+
+                <div class="hero-marquee marquee-clip" aria-hidden="true">
+                    <div class="marquee-strip">
+                        <div class="marquee-track"><span>WEB DEV <b>&#10022;</b> IoT <b>&#10022;</b> AUTOMATION <b>&#10022;</b> MULTIMEDIA <b>&#10022;</b> VISUAL DESIGN <b>&#10022;</b> </span><span>WEB DEV <b>&#10022;</b> IoT <b>&#10022;</b> AUTOMATION <b>&#10022;</b> MULTIMEDIA <b>&#10022;</b> VISUAL DESIGN <b>&#10022;</b> </span></div>
+                    </div>
+                </div>
 
                 <section class="section-block experience-section" id="experience" aria-labelledby="experience-title">
                     <div class="section-head" data-reveal>
                         <div>
                             <p class="section-kicker">01 / career</p>
-                            <h2 class="section-title" id="experience-title">Work &amp; experience.</h2>
+                            <h2 class="section-title" id="experience-title">Work <span class="title-outline">&amp; experience.</span></h2>
                         </div>
                         <p class="section-note">A running log of the places, people, and responsibilities that shaped how I work.</p>
                     </div>
@@ -213,12 +217,106 @@
                     <div class="filter-bar" role="group" aria-label="Filter projects by category">
                         <button class="filter-button" type="button" aria-pressed="true" data-project-filter="all">All</button>
                         <button class="filter-button" type="button" aria-pressed="false" data-project-filter="web">Web</button>
+                        <button class="filter-button" type="button" aria-pressed="false" data-project-filter="internship">Internship</button>
                         <button class="filter-button" type="button" aria-pressed="false" data-project-filter="pubmats-design">Pubmats &amp; Design</button>
                         <button class="filter-button" type="button" aria-pressed="false" data-project-filter="video-editing">Video edit</button>
                         <button class="filter-button" type="button" aria-pressed="false" data-project-filter="photography">Photography</button>
                         <button class="filter-button" type="button" aria-pressed="false" data-project-filter="automation">Automation</button>
                         <span class="filter-result" data-project-result aria-live="polite"></span>
                     </div>
+
+                    @php
+                        $ipMonitoringScreenshots = [
+                            [
+                                'url' => 'https://wxhbpfwxwdpwvfqsnjyu.supabase.co/storage/v1/object/public/portfolio_images/web-intern/625269727_1226700652998693_7419018137130121237_n.png',
+                                'alt' => 'Intellectual Property Monitoring System dashboard with technology summary cards and recent entries.',
+                                'caption' => 'IP monitoring dashboard',
+                                'width' => 1699,
+                                'height' => 650,
+                            ],
+                            [
+                                'url' => 'https://wxhbpfwxwdpwvfqsnjyu.supabase.co/storage/v1/object/public/portfolio_images/web-intern/625402601_1381059403347326_8619625157455465484_n.png',
+                                'alt' => 'Technology application form for editing classification and documentation details.',
+                                'caption' => 'Technology application form',
+                                'width' => 893,
+                                'height' => 874,
+                            ],
+                            [
+                                'url' => 'https://wxhbpfwxwdpwvfqsnjyu.supabase.co/storage/v1/object/public/portfolio_images/web-intern/627143550_1382633356502695_8977626744875222726_n.png',
+                                'alt' => 'IP monitoring system dashboard showing application records and status information.',
+                                'caption' => 'Application records and status',
+                                'width' => 1919,
+                                'height' => 1033,
+                            ],
+                            [
+                                'url' => 'https://wxhbpfwxwdpwvfqsnjyu.supabase.co/storage/v1/object/public/portfolio_images/web-intern/627674318_1989456211976863_2394302507614562958_n.png',
+                                'alt' => 'Technology application form with commercialization and transfer details.',
+                                'caption' => 'Commercialization and transfer details',
+                                'width' => 885,
+                                'height' => 770,
+                            ],
+                        ];
+                        $fundingPortalScreenshots = [
+                            [
+                                'url' => 'https://wxhbpfwxwdpwvfqsnjyu.supabase.co/storage/v1/object/public/portfolio_images/web-intern/638867538_938570911954717_7932661816473042564_n.png',
+                                'alt' => 'Funding portal staff interfaces for login, funder directory management, and staff records.',
+                                'caption' => 'Funder directory and staff management',
+                                'width' => 1172,
+                                'height' => 364,
+                            ],
+                            [
+                                'url' => 'https://wxhbpfwxwdpwvfqsnjyu.supabase.co/storage/v1/object/public/portfolio_images/web-intern/640401366_1070209395969747_5606597526563357321_n.png',
+                                'alt' => 'Technology Business Incubator landing page introducing funding support for startups and MSMEs.',
+                                'caption' => 'Technology Business Incubator landing page',
+                                'width' => 1920,
+                                'height' => 1080,
+                            ],
+                        ];
+                        $topClassScreenshots = [
+                            [
+                                'url' => 'https://wxhbpfwxwdpwvfqsnjyu.supabase.co/storage/v1/object/public/portfolio_images/top-class/Screenshot%202026-12-06%20163331.png',
+                                'alt' => 'Top Class Jewelry product design project screenshot 1.',
+                                'caption' => 'Top Class Jewelry project image 1',
+                                'width' => null,
+                                'height' => null,
+                            ],
+                            [
+                                'url' => 'https://wxhbpfwxwdpwvfqsnjyu.supabase.co/storage/v1/object/public/portfolio_images/top-class/Screenshot%202026-12-06%20163402.png',
+                                'alt' => 'Top Class Jewelry product design project screenshot 2.',
+                                'caption' => 'Top Class Jewelry project image 2',
+                                'width' => null,
+                                'height' => null,
+                            ],
+                            [
+                                'url' => 'https://wxhbpfwxwdpwvfqsnjyu.supabase.co/storage/v1/object/public/portfolio_images/top-class/Screenshot%202026-12-06%20163422.png',
+                                'alt' => 'Top Class Jewelry product design project screenshot 3.',
+                                'caption' => 'Top Class Jewelry project image 3',
+                                'width' => null,
+                                'height' => null,
+                            ],
+                            [
+                                'url' => 'https://wxhbpfwxwdpwvfqsnjyu.supabase.co/storage/v1/object/public/portfolio_images/top-class/Screenshot%202026-12-06%20163441.png',
+                                'alt' => 'Top Class Jewelry product design project screenshot 4.',
+                                'caption' => 'Top Class Jewelry project image 4',
+                                'width' => null,
+                                'height' => null,
+                            ],
+                            [
+                                'url' => 'https://wxhbpfwxwdpwvfqsnjyu.supabase.co/storage/v1/object/public/portfolio_images/top-class/Screenshot%202026-12-06%20163522.png',
+                                'alt' => 'Top Class Jewelry product design project screenshot 5.',
+                                'caption' => 'Top Class Jewelry project image 5',
+                                'width' => null,
+                                'height' => null,
+                            ],
+                            [
+                                'url' => 'https://wxhbpfwxwdpwvfqsnjyu.supabase.co/storage/v1/object/public/portfolio_images/top-class/Screenshot%202026-12-06%20163609.png',
+                                'alt' => 'Top Class Jewelry product design project screenshot 6.',
+                                'caption' => 'Top Class Jewelry project image 6',
+                                'width' => null,
+                                'height' => null,
+                            ],
+                        ];
+                    @endphp
 
                     @if (! $supabaseDatabaseIsConfigured || $projects->isEmpty())
                         @php
@@ -230,10 +328,18 @@
                                     'tools' => 'ESP32, load cell, infrared sensors, Android Studio, Firebase',
                                 ],
                                 [
-                                    'title' => 'Monitoring & Fund-Matching Systems',
+                                    'title' => 'IP and Monitoring System Project',
                                     'category' => 'Web',
-                                    'summary' => 'Web application components built to support monitoring and fund-matching processes, with database-backed information management.',
+                                    'summary' => 'A web system for managing intellectual property records, applications, and commercialization details, developed during my internship with the PSAU Office of Innovation.',
                                     'tools' => 'Laravel, PHP',
+                                    'screenshot_group' => 'ip-monitoring',
+                                ],
+                                [
+                                    'title' => 'Technology Business Incubator Funding Portal',
+                                    'category' => 'Web',
+                                    'summary' => 'A funding portal connecting startups and MSMEs with capital, with staff tools for managing the funder directory and program information.',
+                                    'tools' => 'Laravel, PHP',
+                                    'screenshot_group' => 'funding-portal',
                                 ],
                                 [
                                     'title' => 'Coffee Shop Website',
@@ -251,13 +357,24 @@
                         @endphp
                         <div class="project-masonry" id="project-gallery" aria-label="Portfolio projects">
                             @foreach ($resumeProjects as $project)
-                                <article class="project-entry">
-                                    <x-glass-card class="project-caption" data-project-card data-project-category="{{ $project['category'] }}">
-                                        <div class="project-meta"><x-tag>{{ $project['category'] }}</x-tag></div>
+                                <article class="project-entry" data-reveal>
+                                    <x-glass-card class="project-caption" data-project-card data-project-category="{{ isset($project['screenshot_group']) ? 'Web, Internship' : $project['category'] }}">
+                                        <div class="project-meta">
+                                            @if (isset($project['screenshot_group']))
+                                                <x-tag>Internship</x-tag><x-tag>Web</x-tag>
+                                            @else
+                                                <x-tag>{{ $project['category'] }}</x-tag>
+                                            @endif
+                                        </div>
                                         <h3 class="project-title">{{ $project['title'] }}</h3>
                                         <p class="project-description">{{ $project['summary'] }}</p>
                                         <p class="project-tools">// tools: {{ $project['tools'] }}</p>
                                     </x-glass-card>
+                                    @if (($project['screenshot_group'] ?? null) === 'ip-monitoring')
+                                        <x-project-screenshot-gallery :screenshots="$ipMonitoringScreenshots" category="Web, Internship" />
+                                    @elseif (($project['screenshot_group'] ?? null) === 'funding-portal')
+                                        <x-project-screenshot-gallery :screenshots="$fundingPortalScreenshots" category="Web, Internship" />
+                                    @endif
                                 </article>
                             @endforeach
                         </div>
@@ -282,11 +399,36 @@
                             ];
                         @endphp
                         <div class="project-masonry" id="project-gallery" aria-label="Portfolio projects">
+                            @php
+                                $hasIpMonitoringProject = false;
+                                $hasFundingPortalProject = false;
+                            @endphp
                             @foreach ($projects as $project)
-                                <article class="project-entry">
-                                    <x-glass-card class="project-caption" data-project-card data-project-category="{{ $project->category }}">
+                                @php
+                                    $projectSearchText = strtolower($project->title.' '.$project->summary.' '.$project->description.' '.($project->client_name ?? ''));
+                                    $isIpMonitoringProject = str_contains($projectSearchText, 'monitor')
+                                        || str_contains($projectSearchText, 'intellectual property');
+                                    $isFundingPortalProject = str_contains($projectSearchText, 'fund')
+                                        || str_contains($projectSearchText, 'incubat');
+                                    $isTopClassProject = str_contains($projectSearchText, 'top class');
+                                    $isCombinedInternshipProject = $isIpMonitoringProject && $isFundingPortalProject;
+                                    $isInternshipProject = $isIpMonitoringProject
+                                        || $isFundingPortalProject
+                                        || str_contains($projectSearchText, 'intern')
+                                        || str_contains($projectSearchText, 'office of innovation');
+                                    $hasIpMonitoringProject = $hasIpMonitoringProject || ($isIpMonitoringProject && ! $isCombinedInternshipProject);
+                                    $hasFundingPortalProject = $hasFundingPortalProject || ($isFundingPortalProject && ! $isCombinedInternshipProject);
+                                    $projectFilterCategories = $isInternshipProject ? 'Web, Internship' : $project->category;
+                                @endphp
+                                @unless ($isCombinedInternshipProject)
+                                <article class="project-entry" data-reveal>
+                                    <x-glass-card class="project-caption" data-project-card data-project-category="{{ $projectFilterCategories }}">
                                         <div class="project-meta">
-                                            <x-tag>{{ $project->category }}</x-tag>
+                                            @if ($isInternshipProject)
+                                                <x-tag>Internship</x-tag><x-tag>Web</x-tag>
+                                            @else
+                                                <x-tag>{{ $project->category }}</x-tag>
+                                            @endif
                                             @if ($project->completed_at)<span>{{ $project->completed_at->format('Y') }}</span>@endif
                                         </div>
                                         <h3 class="project-title">{{ $project->title }}</h3>
@@ -296,108 +438,183 @@
                                         <p class="project-tools">// tools: not specified in project entry</p>
                                         @if ($project->project_url)<a class="project-link" href="{{ $project->project_url }}" target="_blank" rel="noreferrer">View project <span aria-hidden="true">&nearr;</span></a>@endif
                                     </x-glass-card>
-                                    <div class="project-media-grid">
+                                    @if ($project->assets->isNotEmpty())
+                                    <div class="project-carousel" data-project-carousel role="region" aria-roledescription="carousel" aria-label="{{ $project->title }} image carousel" tabindex="0">
+                                        <div class="project-carousel-viewport">
+                                            <div class="project-media-grid project-carousel-track" data-carousel-track>
                                         @foreach ($project->assets as $asset)
                                             @if ($asset->public_url)
                                                 @php
                                                     [$imageWidth, $imageHeight] = $projectImageDimensions[basename($asset->storage_path)] ?? [null, null];
                                                 @endphp
-                                                <figure class="project-image-tile" data-project-card data-project-category="{{ $project->category }}">
                                                     @if ($asset->asset_type === 'video')
-                                                        <video controls preload="metadata" aria-label="{{ $asset->alt_text ?: $project->title }}"><source src="{{ $asset->public_url }}"></video>
+                                                <figure class="project-image-tile project-carousel-video" data-carousel-slide data-project-card data-project-category="{{ $projectFilterCategories }}" aria-label="Video {{ $loop->iteration }} of {{ $loop->count }}">
+                                                        @if ($asset->drive_embed_url)
+                                                            <iframe data-drive-video data-drive-video-url="{{ $asset->drive_embed_url }}" src="about:blank" title="{{ $asset->alt_text ?: $project->title }}" allow="autoplay; encrypted-media" allowfullscreen loading="lazy"></iframe>
+                                                        @else
+                                                        <video controls muted playsinline preload="metadata" aria-label="{{ $asset->alt_text ?: $project->title }}"><source src="{{ $asset->public_url }}" type="video/mp4"></video>
+                                                        @endif
+                                                        @if ($asset->caption)<figcaption>{{ $asset->caption }}</figcaption>@endif
+                                                </figure>
                                                     @else
+                                                <button class="project-image-tile project-carousel-slide" type="button" data-carousel-slide data-project-card data-project-category="{{ $projectFilterCategories }}" aria-label="Image {{ $loop->iteration }} of {{ $loop->count }}">
                                                         <img
                                                             @if ($imageWidth && $imageHeight) width="{{ $imageWidth }}" height="{{ $imageHeight }}" @endif
                                                             src="{{ $asset->public_url }}"
                                                             alt="{{ $asset->alt_text ?: $project->title }}"
-                                                            loading="lazy"
+                                                            loading="{{ $loop->first ? 'eager' : 'lazy' }}"
                                                             decoding="async"
                                                         >
+                                                </button>
                                                     @endif
-                                                    @if ($asset->caption)<figcaption>{{ $asset->caption }}</figcaption>@endif
-                                                </figure>
                                             @endif
                                         @endforeach
+                                            </div>
+                                        </div>
+                                        <div class="project-carousel-controls">
+                                            <button class="project-carousel-button" type="button" data-carousel-prev aria-label="Previous image" disabled>&larr;</button>
+                                            <span class="project-carousel-status" data-carousel-status aria-live="polite">1-{{ min(3, $project->assets->count()) }} / {{ $project->assets->count() }}</span>
+                                            <button class="project-carousel-button" type="button" data-carousel-next aria-label="Next image">&rarr;</button>
+                                        </div>
                                     </div>
+                                    @endif
+                                    @if ($isIpMonitoringProject)
+                                        <x-project-screenshot-gallery :screenshots="$ipMonitoringScreenshots" category="Web, Internship" />
+                                    @elseif ($isFundingPortalProject)
+                                        <x-project-screenshot-gallery :screenshots="$fundingPortalScreenshots" category="Web, Internship" />
+                                    @elseif ($isTopClassProject)
+                                        <x-project-screenshot-gallery :screenshots="$topClassScreenshots" :category="$project->category" />
+                                    @endif
                                 </article>
+                                @endunless
                             @endforeach
+                            @unless ($hasIpMonitoringProject)
+                                <article class="project-entry" data-reveal>
+                                    <x-glass-card class="project-caption" data-project-card data-project-category="Web, Internship">
+                                        <div class="project-meta"><x-tag>Internship</x-tag><x-tag>Web</x-tag></div>
+                                        <h3 class="project-title">IP and Monitoring System Project</h3>
+                                        <p class="project-description">A web system for managing intellectual property records, applications, and commercialization details, developed during my internship with the PSAU Office of Innovation.</p>
+                                        <p class="project-tools">// tools: Laravel, PHP</p>
+                                    </x-glass-card>
+                                    <x-project-screenshot-gallery :screenshots="$ipMonitoringScreenshots" category="Web, Internship" />
+                                </article>
+                            @endunless
+                            @unless ($hasFundingPortalProject)
+                                <article class="project-entry" data-reveal>
+                                    <x-glass-card class="project-caption" data-project-card data-project-category="Web, Internship">
+                                        <div class="project-meta"><x-tag>Internship</x-tag><x-tag>Web</x-tag></div>
+                                        <h3 class="project-title">Technology Business Incubator Funding Portal</h3>
+                                        <p class="project-description">A funding portal connecting startups and MSMEs with capital, with staff tools for managing the funder directory and program information.</p>
+                                        <p class="project-tools">// tools: Laravel, PHP</p>
+                                    </x-glass-card>
+                                    <x-project-screenshot-gallery :screenshots="$fundingPortalScreenshots" category="Web, Internship" />
+                                </article>
+                            @endunless
                         </div>
                         <p class="empty-state" data-project-empty hidden>No projects are listed in this category yet.</p>
                     @endif
                 </section>
 
                 <section class="section-block skills-section" id="skills" aria-labelledby="skills-title">
-                    <div class="skills-layout">
-                        <div class="skills-copy" data-reveal>
+                    <div class="section-head skills-copy" data-depth-reveal="left">
+                        <div>
                             <p class="section-kicker">03 / capabilities</p>
-                            <h2 class="section-title" id="skills-title">Tools &amp; skills.</h2>
-                            <p>I can support a project from its first working prototype through to the details that make it clear and useful.</p>
+                            <h2 class="section-title" id="skills-title">Tools &amp; <span class="title-outline">skills.</span></h2>
                         </div>
-                        <div class="skills-window" data-reveal>
-                            <x-window-bar filename="package.json" />
-                            @if ($skills->isEmpty())
-                                <pre class="json-code"><code>{
-  <span class="json-key">"web"</span>: [<span class="json-string">"HTML"</span>, <span class="json-string">"CSS"</span>, <span class="json-string">"JavaScript"</span>, <span class="json-string">"PHP"</span>, <span class="json-string">"Laravel"</span>],
-  <span class="json-key">"programming"</span>: [<span class="json-string">"Java"</span>, <span class="json-string">"C++"</span>, <span class="json-string">"Python (basic)"</span>],
-  <span class="json-key">"data &amp; IoT"</span>: [<span class="json-string">"MySQL"</span>, <span class="json-string">"Firebase"</span>, <span class="json-string">"Android Studio"</span>, <span class="json-string">"ESP32"</span>, <span class="json-string">"Arduino"</span>],
-  <span class="json-key">"creative"</span>: [<span class="json-string">"Photoshop"</span>, <span class="json-string">"Canva"</span>, <span class="json-string">"CapCut"</span>],
-  <span class="json-key">"automation &amp; AI"</span>: [<span class="json-string">"Zapier"</span>, <span class="json-string">"OpenAI"</span>, <span class="json-string">"Claude"</span>, <span class="json-string">"Gemini"</span>]
-}</code></pre>
-                            @else
-                                <pre class="json-code"><code>{
-  <span class="json-key">"skills"</span>: {
-@foreach ($skills as $category => $categorySkills)
-    <span class="json-key">{{ json_encode($category) }}</span>: [
-@foreach ($categorySkills as $skill)
-      { <span class="json-key">"name"</span>: <span class="json-string">{{ json_encode($skill->name) }}</span>, <span class="json-key">"proficiency"</span>: <span class="json-string">{{ json_encode($skill->proficiency) }}</span> }@unless ($loop->last),@endunless
-@endforeach
-    ]@unless ($loop->last),@endunless
-@endforeach
-  }
-}</code></pre>
-                            @endif
+                        <p class="section-note">I can support a project from its first working prototype through to the details that make it clear and useful.</p>
+                    </div>
+                    @php
+                        $skillGroups = $skills->isEmpty()
+                            ? collect([
+                                'web' => ['HTML', 'CSS', 'JavaScript', 'PHP', 'Laravel'],
+                                'programming' => ['Java', 'C++', 'Python (basic)'],
+                                'data & IoT' => ['MySQL', 'Firebase', 'Android Studio', 'ESP32', 'Arduino'],
+                                'creative' => ['Photoshop', 'Canva', 'CapCut'],
+                                'automation & AI' => ['Zapier', 'OpenAI', 'Claude', 'Gemini'],
+                            ])
+                            : $skills->map(fn ($categorySkills) => $categorySkills->pluck('name'));
+                    @endphp
+                    <div class="skills-content-layout">
+                        <div class="skill-groups-grid">
+                            @foreach ($skillGroups as $category => $categorySkills)
+                                @php
+                                    $categorySlug = \Illuminate\Support\Str::slug($category);
+                                    $categoryLabel = match (strtolower($category)) {
+                                        'web' => 'Web',
+                                        'programming' => 'Programming',
+                                        'data & iot' => 'Data & IoT',
+                                        'creative' => 'Creative',
+                                        'automation & ai' => 'Automation & AI',
+                                        default => \Illuminate\Support\Str::headline($category),
+                                    };
+                                @endphp
+                                <x-glass-card class="skill-group-card skill-group-card--{{ $categorySlug }}" data-depth-reveal="card">
+                                    <h3>{{ $categoryLabel }}</h3>
+                                    <div class="skill-chip-list">
+                                        @foreach ($categorySkills as $skill)
+                                            <span class="skill-chip">{{ is_string($skill) ? $skill : $skill->name }}</span>
+                                        @endforeach
+                                    </div>
+                                </x-glass-card>
+                            @endforeach
                         </div>
                     </div>
                 </section>
 
                 <section class="section-block credentials-section" id="credentials" aria-labelledby="credentials-title">
-                    <div class="section-head" data-reveal>
-                        <div>
-                            <p class="section-kicker">04 / technical development</p>
-                            <h2 class="section-title" id="credentials-title">Relevant training.</h2>
+                    <div class="credentials-feature-layout {{ $certificateAssets->isNotEmpty() ? 'has-certificate-carousel' : '' }}">
+                        <div class="credentials-intro">
+                            <div class="section-head" data-depth-reveal="right">
+                                <div>
+                                    <p class="section-kicker">04 / technical development</p>
+                                    <h2 class="section-title" id="credentials-title"><span class="title-outline">Relevant</span> <span class="title-gradient">training.</span></h2>
+                                </div>
+
+                            </div>
+
                         </div>
-                        <p class="section-note">Additional training in cybersecurity, databases, and applied AI.</p>
-                    </div>
-                    <div class="credentials-layout credentials-layout--focused">
-                        <x-glass-card class="credentials-card" data-reveal>
-                            <h3>IT training &amp; certificates</h3>
-                            <ul>
-                                <li><strong>Introduction to Modern AI</strong><span>Cisco Networking Academy Program · DICT-ITU DTC · 2026</span></li>
-                                <li><strong>Cyber Threat Monitoring Level 1</strong><span>Blue Phenix Skills Training Center Corp. · 2026</span></li>
-                                <li><strong>Introduction to SQL &amp; MongoDB</strong><span>Simplilearn · 2024</span></li>
-                            </ul>
-                        </x-glass-card>
+                        @if ($certificateAssets->isNotEmpty())
+                            <div class="credentials-carousel-panel" data-depth-reveal="card">
+                                <div class="certificate-carousel" data-certificate-carousel role="region" aria-label="Certificates" aria-roledescription="carousel" tabindex="0">
+                                    <ul class="certificate-image-track" data-certificate-track>
+                                        @foreach ($certificateAssets as $certificateAsset)
+                                            @if ($certificateAsset->public_url)
+                                                <li
+                                                    data-certificate-image-url="{{ $certificateAsset->public_url }}"
+                                                    data-certificate-image-alt="{{ $certificateAsset->alt_text ?: 'Certificate image' }}"
+                                                >
+                                                    <strong>{{ $certificateAsset->caption ?: 'Certificate image '.$loop->iteration }}</strong>
+                                                    <span>Certificate document</span>
+                                                </li>
+                                            @endif
+                                        @endforeach
+                                    </ul>
+                                </div>
+                            </div>
+                        @endif
                     </div>
                 </section>
 
                 <section class="section-block about-section" id="about" aria-labelledby="about-title">
-                    <div class="section-head" data-reveal>
+                    <div class="section-head" data-depth-reveal="left">
                         <div>
                             <p class="section-kicker">05 / let&rsquo;s work together</p>
-                            <h2 class="section-title" id="about-title">Have a project in mind?</h2>
+                            <h2 class="section-title" id="about-title">Have a <span class="title-outline">project</span> <span class="title-gradient">in mind?</span></h2>
                         </div>
                     </div>
                     <div class="about-layout">
-                        <x-glass-card class="about-card" data-reveal>
+                        <x-glass-card class="about-contact-card" data-depth-reveal="card">
+                            <div class="about-contact-grid">
+                                <div class="about-copy">
                             <p class="section-kicker">Information Technology graduate · 2026</p>
                             <p class="about-lede">I connect technical problem-solving with creative production.</p>
                             <p>My work spans Laravel and PHP applications, database-backed systems, IoT prototypes, and practical automations. I also create visual content through product photography editing, graphic design, and AI-assisted video. I enjoy documenting what I build and helping others understand how it works.</p>
                             <p class="project-org">B.S. Information Technology · Pampanga State Agricultural University</p>
                             <p class="project-tools">// based in Mexico, Pampanga, Philippines</p>
-                        </x-glass-card>
-                        <x-terminal-block class="contact-window" filename="contact.sh" data-reveal>
+                                </div>
+                                <div class="about-contact-content">
                             <div class="contact-content">
-                                <p class="contact-line"><span class="prompt">$</span> Let&rsquo;s talk about what you&rsquo;re building:</p>
+                                <h3 class="about-contact-title"><span class="prompt">$</span> Let&rsquo;s talk about what you&rsquo;re building:</h3>
                                 <p class="contact-line">github: <a href="https://github.com/carilloaltrina" target="_blank" rel="noreferrer">github.com/carilloaltrina</a></p>
                                 @if ($portfolioEmail)<p class="contact-line">email: {{ $portfolioEmail }}</p>@endif
                                 @if ($portfolioPhone)<p class="contact-line">phone: {{ $portfolioPhone }}</p>@endif
@@ -410,7 +627,9 @@
                                     @if ($portfolioPhone)<a class="button button-secondary" href="tel:{{ preg_replace('/[^0-9+]/', '', $portfolioPhone) }}">Call</a>@endif
                                 </div>
                             </div>
-                        </x-terminal-block>
+                                </div>
+                            </div>
+                        </x-glass-card>
                     </div>
                 </section>
             </main>
