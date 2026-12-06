@@ -225,14 +225,204 @@
                         <span class="filter-result" data-project-result aria-live="polite"></span>
                     </div>
 
-                    @if ($supabaseDatabaseIsConfigured && $projects->isNotEmpty())
+                    @php
+                        $ipMonitoringScreenshots = [
+                            [
+                                'url' => 'https://wxhbpfwxwdpwvfqsnjyu.supabase.co/storage/v1/object/public/portfolio_images/web-intern/625269727_1226700652998693_7419018137130121237_n.png',
+                                'alt' => 'Intellectual Property Monitoring System dashboard with technology summary cards and recent entries.',
+                                'caption' => 'IP monitoring dashboard',
+                                'width' => 1699,
+                                'height' => 650,
+                            ],
+                            [
+                                'url' => 'https://wxhbpfwxwdpwvfqsnjyu.supabase.co/storage/v1/object/public/portfolio_images/web-intern/625402601_1381059403347326_8619625157455465484_n.png',
+                                'alt' => 'Technology application form for editing classification and documentation details.',
+                                'caption' => 'Technology application form',
+                                'width' => 893,
+                                'height' => 874,
+                            ],
+                            [
+                                'url' => 'https://wxhbpfwxwdpwvfqsnjyu.supabase.co/storage/v1/object/public/portfolio_images/web-intern/627143550_1382633356502695_8977626744875222726_n.png',
+                                'alt' => 'IP monitoring system dashboard showing application records and status information.',
+                                'caption' => 'Application records and status',
+                                'width' => 1919,
+                                'height' => 1033,
+                            ],
+                            [
+                                'url' => 'https://wxhbpfwxwdpwvfqsnjyu.supabase.co/storage/v1/object/public/portfolio_images/web-intern/627674318_1989456211976863_2394302507614562958_n.png',
+                                'alt' => 'Technology application form with commercialization and transfer details.',
+                                'caption' => 'Commercialization and transfer details',
+                                'width' => 885,
+                                'height' => 770,
+                            ],
+                        ];
+                        $fundingPortalScreenshots = [
+                            [
+                                'url' => 'https://wxhbpfwxwdpwvfqsnjyu.supabase.co/storage/v1/object/public/portfolio_images/web-intern/638867538_938570911954717_7932661816473042564_n.png',
+                                'alt' => 'Funding portal staff interfaces for login, funder directory management, and staff records.',
+                                'caption' => 'Funder directory and staff management',
+                                'width' => 1172,
+                                'height' => 364,
+                            ],
+                            [
+                                'url' => 'https://wxhbpfwxwdpwvfqsnjyu.supabase.co/storage/v1/object/public/portfolio_images/web-intern/640401366_1070209395969747_5606597526563357321_n.png',
+                                'alt' => 'Technology Business Incubator landing page introducing funding support for startups and MSMEs.',
+                                'caption' => 'Technology Business Incubator landing page',
+                                'width' => 1920,
+                                'height' => 1080,
+                            ],
+                        ];
+                        $topClassScreenshots = [
+                            [
+                                'url' => 'https://wxhbpfwxwdpwvfqsnjyu.supabase.co/storage/v1/object/public/portfolio_images/top-class/Screenshot%202026-12-06%20163331.png',
+                                'alt' => 'Top Class Jewelry product design project screenshot 1.',
+                                'caption' => 'Top Class Jewelry project image 1',
+                                'width' => null,
+                                'height' => null,
+                            ],
+                            [
+                                'url' => 'https://wxhbpfwxwdpwvfqsnjyu.supabase.co/storage/v1/object/public/portfolio_images/top-class/Screenshot%202026-12-06%20163402.png',
+                                'alt' => 'Top Class Jewelry product design project screenshot 2.',
+                                'caption' => 'Top Class Jewelry project image 2',
+                                'width' => null,
+                                'height' => null,
+                            ],
+                            [
+                                'url' => 'https://wxhbpfwxwdpwvfqsnjyu.supabase.co/storage/v1/object/public/portfolio_images/top-class/Screenshot%202026-12-06%20163422.png',
+                                'alt' => 'Top Class Jewelry product design project screenshot 3.',
+                                'caption' => 'Top Class Jewelry project image 3',
+                                'width' => null,
+                                'height' => null,
+                            ],
+                            [
+                                'url' => 'https://wxhbpfwxwdpwvfqsnjyu.supabase.co/storage/v1/object/public/portfolio_images/top-class/Screenshot%202026-12-06%20163441.png',
+                                'alt' => 'Top Class Jewelry product design project screenshot 4.',
+                                'caption' => 'Top Class Jewelry project image 4',
+                                'width' => null,
+                                'height' => null,
+                            ],
+                            [
+                                'url' => 'https://wxhbpfwxwdpwvfqsnjyu.supabase.co/storage/v1/object/public/portfolio_images/top-class/Screenshot%202026-12-06%20163522.png',
+                                'alt' => 'Top Class Jewelry product design project screenshot 5.',
+                                'caption' => 'Top Class Jewelry project image 5',
+                                'width' => null,
+                                'height' => null,
+                            ],
+                            [
+                                'url' => 'https://wxhbpfwxwdpwvfqsnjyu.supabase.co/storage/v1/object/public/portfolio_images/top-class/Screenshot%202026-12-06%20163609.png',
+                                'alt' => 'Top Class Jewelry product design project screenshot 6.',
+                                'caption' => 'Top Class Jewelry project image 6',
+                                'width' => null,
+                                'height' => null,
+                            ],
+                        ];
+                    @endphp
+
+                    @if (! $supabaseDatabaseIsConfigured || $projects->isEmpty())
+                        @php
+                            $resumeProjects = [
+                                [
+                                    'title' => 'IoT-Based Tilapia Fingerling Sorting System',
+                                    'category' => 'IoT / Automation',
+                                    'summary' => 'An academic capstone exploring controlled water flow to sort tilapia fingerlings, with sensing, weighing, and remote monitoring components.',
+                                ],
+                                [
+                                    'title' => 'IP and Monitoring System Project',
+                                    'category' => 'Web',
+                                    'summary' => 'A web system for managing intellectual property records, applications, and commercialization details, developed during my internship with the PSAU Office of Innovation.',
+                                    'screenshot_group' => 'ip-monitoring',
+                                ],
+                                [
+                                    'title' => 'Technology Business Incubator Funding Portal',
+                                    'category' => 'Web',
+                                    'summary' => 'A funding portal connecting startups and MSMEs with capital, with staff tools for managing the funder directory and program information.',
+                                    'screenshot_group' => 'funding-portal',
+                                ],
+                                [
+                                    'title' => 'Coffee Shop Website',
+                                    'category' => 'Web',
+                                    'summary' => 'A coffee shop website built as a web development project, applying front-end design and server-side scripting.',
+                                ],
+                                [
+                                    'title' => 'Email Notification Workflow',
+                                    'category' => 'Automation',
+                                    'summary' => 'An automated email notification workflow designed to reduce manual follow-up.',
+                                ],
+                            ];
+                        @endphp
                         <div class="project-masonry" id="project-gallery" aria-label="Portfolio projects">
+                            @foreach ($resumeProjects as $project)
+                                <article class="project-entry" data-reveal>
+                                    <x-glass-card class="project-caption" data-project-card data-project-category="{{ isset($project['screenshot_group']) ? 'Web, Internship' : $project['category'] }}">
+                                        <div class="project-meta">
+                                            @if (isset($project['screenshot_group']))
+                                                <x-tag>Internship</x-tag><x-tag>Web</x-tag>
+                                            @else
+                                                <x-tag>{{ $project['category'] }}</x-tag>
+                                            @endif
+                                        </div>
+                                        <h3 class="project-title">{{ $project['title'] }}</h3>
+                                        <p class="project-description">{{ $project['summary'] }}</p>
+                                    </x-glass-card>
+                                    @if (($project['screenshot_group'] ?? null) === 'ip-monitoring')
+                                        <x-project-screenshot-gallery :screenshots="$ipMonitoringScreenshots" category="Web, Internship" />
+                                    @elseif (($project['screenshot_group'] ?? null) === 'funding-portal')
+                                        <x-project-screenshot-gallery :screenshots="$fundingPortalScreenshots" category="Web, Internship" />
+                                    @endif
+                                </article>
+                            @endforeach
+                        </div>
+                    @else
+                        @php
+                            $projectImageDimensions = [
+                                'kamote.png' => [1044, 1228],
+                                'Screenshot 2026-12-02 203113.png' => [2254, 1602],
+                                'Screenshot 2026-12-02 203125.png' => [2265, 1606],
+                                'Screenshot 2026-12-02 203215.png' => [2269, 1597],
+                                'Screenshot 2026-12-02 203251.png' => [2253, 1593],
+                                'Screenshot 2026-12-02 203302.png' => [2260, 1600],
+                                'Screenshot 2026-12-02 203241.png' => [2246, 1599],
+                                'Screenshot 2026-12-02 203318.png' => [2248, 1597],
+                                'Screenshot 2026-12-02 203342.png' => [2239, 1590],
+                                'Screenshot 2026-12-02 203351.png' => [2248, 1605],
+                                'Screenshot 2026-12-02 215733.png' => [1115, 1590],
+                                'Screenshot 2026-12-02 215743.png' => [1121, 1558],
+                                'Screenshot 2026-12-02 215755.png' => [1120, 1572],
+                                'Screenshot 2026-12-02 203427.png' => [1097, 1553],
+                                'automation_first.png' => [791, 898],
+                            ];
+                        @endphp
+                        <div class="project-masonry" id="project-gallery" aria-label="Portfolio projects">
+                            @php
+                                $hasIpMonitoringProject = false;
+                                $hasFundingPortalProject = false;
+                            @endphp
                             @foreach ($projects as $project)
-                                @php($projectFilterCategories = $project->category)
+                                @php
+                                    $projectSearchText = strtolower($project->title.' '.$project->summary.' '.$project->description.' '.($project->client_name ?? ''));
+                                    $isIpMonitoringProject = str_contains($projectSearchText, 'monitor')
+                                        || str_contains($projectSearchText, 'intellectual property');
+                                    $isFundingPortalProject = str_contains($projectSearchText, 'fund')
+                                        || str_contains($projectSearchText, 'incubat');
+                                    $isTopClassProject = str_contains($projectSearchText, 'top class');
+                                    $isCombinedInternshipProject = $isIpMonitoringProject && $isFundingPortalProject;
+                                    $isInternshipProject = $isIpMonitoringProject
+                                        || $isFundingPortalProject
+                                        || str_contains($projectSearchText, 'intern')
+                                        || str_contains($projectSearchText, 'office of innovation');
+                                    $hasIpMonitoringProject = $hasIpMonitoringProject || ($isIpMonitoringProject && ! $isCombinedInternshipProject);
+                                    $hasFundingPortalProject = $hasFundingPortalProject || ($isFundingPortalProject && ! $isCombinedInternshipProject);
+                                    $projectFilterCategories = $isInternshipProject ? 'Web, Internship' : $project->category;
+                                @endphp
+                                @unless ($isCombinedInternshipProject)
                                 <article class="project-entry" data-reveal>
                                     <x-glass-card class="project-caption" data-project-card data-project-category="{{ $projectFilterCategories }}">
                                         <div class="project-meta">
-                                            <x-tag>{{ $project->category }}</x-tag>
+                                            @if ($isInternshipProject)
+                                                <x-tag>Internship</x-tag><x-tag>Web</x-tag>
+                                            @else
+                                                <x-tag>{{ $project->category }}</x-tag>
+                                            @endif
                                             @if ($project->completed_at)<span>{{ $project->completed_at->format('Y') }}</span>@endif
                                         </div>
                                         <h3 class="project-title">{{ $project->title }}</h3>
@@ -248,6 +438,9 @@
                                             <div class="project-media-grid project-carousel-track" data-carousel-track>
                                         @foreach ($project->assets as $asset)
                                             @if ($asset->public_url)
+                                                @php
+                                                    [$imageWidth, $imageHeight] = $projectImageDimensions[basename($asset->storage_path)] ?? [null, null];
+                                                @endphp
                                                     @if ($asset->asset_type === 'video')
                                                 <figure class="project-image-tile project-carousel-video" data-carousel-slide data-project-card data-project-category="{{ $projectFilterCategories }}" aria-label="Video {{ $loop->iteration }} of {{ $loop->count }}">
                                                         @if ($asset->drive_embed_url)
@@ -260,6 +453,7 @@
                                                     @else
                                                 <button class="project-image-tile project-carousel-slide" type="button" data-carousel-slide data-project-card data-project-category="{{ $projectFilterCategories }}" aria-label="Image {{ $loop->iteration }} of {{ $loop->count }}">
                                                         <img
+                                                            @if ($imageWidth && $imageHeight) width="{{ $imageWidth }}" height="{{ $imageHeight }}" @endif
                                                             src="{{ $asset->public_url }}"
                                                             alt="{{ $asset->alt_text ?: $project->title }}"
                                                             loading="{{ $loop->first ? 'eager' : 'lazy' }}"
@@ -278,12 +472,38 @@
                                         </div>
                                     </div>
                                     @endif
+                                    @if ($isIpMonitoringProject)
+                                        <x-project-screenshot-gallery :screenshots="$ipMonitoringScreenshots" category="Web, Internship" />
+                                    @elseif ($isFundingPortalProject)
+                                        <x-project-screenshot-gallery :screenshots="$fundingPortalScreenshots" category="Web, Internship" />
+                                    @elseif ($isTopClassProject)
+                                        <x-project-screenshot-gallery :screenshots="$topClassScreenshots" :category="$project->category" />
+                                    @endif
                                 </article>
+                                @endunless
                             @endforeach
+                            @unless ($hasIpMonitoringProject)
+                                <article class="project-entry" data-reveal>
+                                    <x-glass-card class="project-caption" data-project-card data-project-category="Web, Internship">
+                                        <div class="project-meta"><x-tag>Internship</x-tag><x-tag>Web</x-tag></div>
+                                        <h3 class="project-title">IP and Monitoring System Project</h3>
+                                        <p class="project-description">A web system for managing intellectual property records, applications, and commercialization details, developed during my internship with the PSAU Office of Innovation.</p>
+                                    </x-glass-card>
+                                    <x-project-screenshot-gallery :screenshots="$ipMonitoringScreenshots" category="Web, Internship" />
+                                </article>
+                            @endunless
+                            @unless ($hasFundingPortalProject)
+                                <article class="project-entry" data-reveal>
+                                    <x-glass-card class="project-caption" data-project-card data-project-category="Web, Internship">
+                                        <div class="project-meta"><x-tag>Internship</x-tag><x-tag>Web</x-tag></div>
+                                        <h3 class="project-title">Technology Business Incubator Funding Portal</h3>
+                                        <p class="project-description">A funding portal connecting startups and MSMEs with capital, with staff tools for managing the funder directory and program information.</p>
+                                    </x-glass-card>
+                                    <x-project-screenshot-gallery :screenshots="$fundingPortalScreenshots" category="Web, Internship" />
+                                </article>
+                            @endunless
                         </div>
                         <p class="empty-state" data-project-empty hidden>No projects are listed in this category yet.</p>
-                    @else
-                        <p class="empty-state">Projects will appear here after they are added to Supabase.</p>
                     @endif
                 </section>
 
