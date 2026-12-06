@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-#[Fillable(['title', 'slug', 'summary', 'description', 'category', 'client_name', 'project_url', 'completed_at', 'is_featured', 'is_published', 'sort_order'])]
+#[Fillable(['title', 'slug', 'summary', 'description', 'tools', 'category', 'client_name', 'project_url', 'completed_at', 'is_featured', 'is_published', 'sort_order'])]
 class Project extends Model
 {
     public function assets(): HasMany

@@ -325,33 +325,28 @@
                                     'title' => 'IoT-Based Tilapia Fingerling Sorting System',
                                     'category' => 'IoT / Automation',
                                     'summary' => 'An academic capstone exploring controlled water flow to sort tilapia fingerlings, with sensing, weighing, and remote monitoring components.',
-                                    'tools' => 'ESP32, load cell, infrared sensors, Android Studio, Firebase',
                                 ],
                                 [
                                     'title' => 'IP and Monitoring System Project',
                                     'category' => 'Web',
                                     'summary' => 'A web system for managing intellectual property records, applications, and commercialization details, developed during my internship with the PSAU Office of Innovation.',
-                                    'tools' => 'Laravel, PHP',
                                     'screenshot_group' => 'ip-monitoring',
                                 ],
                                 [
                                     'title' => 'Technology Business Incubator Funding Portal',
                                     'category' => 'Web',
                                     'summary' => 'A funding portal connecting startups and MSMEs with capital, with staff tools for managing the funder directory and program information.',
-                                    'tools' => 'Laravel, PHP',
                                     'screenshot_group' => 'funding-portal',
                                 ],
                                 [
                                     'title' => 'Coffee Shop Website',
                                     'category' => 'Web',
                                     'summary' => 'A coffee shop website built as a web development project, applying front-end design and server-side scripting.',
-                                    'tools' => 'HTML, CSS, PHP, XAMPP',
                                 ],
                                 [
                                     'title' => 'Email Notification Workflow',
                                     'category' => 'Automation',
                                     'summary' => 'An automated email notification workflow designed to reduce manual follow-up.',
-                                    'tools' => 'Zapier',
                                 ],
                             ];
                         @endphp
@@ -368,7 +363,6 @@
                                         </div>
                                         <h3 class="project-title">{{ $project['title'] }}</h3>
                                         <p class="project-description">{{ $project['summary'] }}</p>
-                                        <p class="project-tools">// tools: {{ $project['tools'] }}</p>
                                     </x-glass-card>
                                     @if (($project['screenshot_group'] ?? null) === 'ip-monitoring')
                                         <x-project-screenshot-gallery :screenshots="$ipMonitoringScreenshots" category="Web, Internship" />
@@ -435,7 +429,7 @@
                                         @if ($project->client_name)<p class="project-org">{{ $project->client_name }}</p>@endif
                                         <p class="project-description">{{ $project->summary }}</p>
                                         @if ($project->description)<p class="project-description">{{ $project->description }}</p>@endif
-                                        <p class="project-tools">// tools: not specified in project entry</p>
+                                        @if ($project->tools)<p class="project-tools">// tools: {{ $project->tools }}</p>@endif
                                         @if ($project->project_url)<a class="project-link" href="{{ $project->project_url }}" target="_blank" rel="noreferrer">View project <span aria-hidden="true">&nearr;</span></a>@endif
                                     </x-glass-card>
                                     @if ($project->assets->isNotEmpty())
@@ -494,7 +488,6 @@
                                         <div class="project-meta"><x-tag>Internship</x-tag><x-tag>Web</x-tag></div>
                                         <h3 class="project-title">IP and Monitoring System Project</h3>
                                         <p class="project-description">A web system for managing intellectual property records, applications, and commercialization details, developed during my internship with the PSAU Office of Innovation.</p>
-                                        <p class="project-tools">// tools: Laravel, PHP</p>
                                     </x-glass-card>
                                     <x-project-screenshot-gallery :screenshots="$ipMonitoringScreenshots" category="Web, Internship" />
                                 </article>
@@ -505,7 +498,6 @@
                                         <div class="project-meta"><x-tag>Internship</x-tag><x-tag>Web</x-tag></div>
                                         <h3 class="project-title">Technology Business Incubator Funding Portal</h3>
                                         <p class="project-description">A funding portal connecting startups and MSMEs with capital, with staff tools for managing the funder directory and program information.</p>
-                                        <p class="project-tools">// tools: Laravel, PHP</p>
                                     </x-glass-card>
                                     <x-project-screenshot-gallery :screenshots="$fundingPortalScreenshots" category="Web, Internship" />
                                 </article>
