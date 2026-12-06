@@ -1764,7 +1764,7 @@ body {
 .credentials-layout--focused { display: block; }
 .credentials-feature-layout {
     display: grid;
-    grid-template-columns: minmax(280px, .78fr) minmax(0, 1.22fr);
+    grid-template-columns: minmax(0, min(650px, 45vw)) minmax(0, 1fr);
     align-items: center;
     gap: 0;
 }
@@ -1772,7 +1772,11 @@ body {
 .credentials-intro { min-width: 0; }
 .credentials-intro .section-head { display: block; margin-bottom: 24px; }
 .credentials-intro .section-note { margin-top: 14px; }
-.credentials-carousel-panel { min-width: 0; }
+.credentials-carousel-panel {
+    width: min(100%, 800px);
+    min-width: 0;
+    justify-self: start;
+}
 .credentials-card {
     overflow: visible;
     padding: 0;
@@ -1907,6 +1911,9 @@ body {
 @media (max-width: 1000px) {
     .skills-content-layout { grid-template-columns: 1fr; }
     .about-layout { grid-template-columns: 1fr; }
+    .credentials-feature-layout { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 1200px) {
     .credentials-feature-layout { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 640px) {
