@@ -17,7 +17,9 @@ class ProjectAsset extends Model
     public function getPublicUrlAttribute(): ?string
     {
         $supabaseUrl = config('services.supabase.url');
-        $bucket = config('services.supabase.storage_bucket');
+        $bucket = $this->asset_type === 'video'
+            ? config('services.supabase.video_storage_bucket')
+            : config('services.supabase.storage_bucket');
 
         if (! filled($supabaseUrl) || ! filled($bucket) || ! filled($this->storage_path)) {
             return null;

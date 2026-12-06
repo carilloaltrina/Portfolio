@@ -513,7 +513,7 @@ const initialiseProjectCarousels = () => {
         carousel.setAttribute('role', 'region');
         carousel.setAttribute('tabindex', '0');
         if (!carousel.hasAttribute('aria-label')) {
-            carousel.setAttribute('aria-label', `${projectName} image carousel`);
+            carousel.setAttribute('aria-label', `${projectName} media carousel`);
         }
         viewport.style.perspective = `${PERSPECTIVE}px`;
 
@@ -527,8 +527,9 @@ const initialiseProjectCarousels = () => {
 
         const slideWidths = () => slides.map((slide) => {
             const image = slide.querySelector('img');
-            const sourceWidth = image?.naturalWidth || Number(image?.getAttribute('width')) || 1;
-            const sourceHeight = image?.naturalHeight || Number(image?.getAttribute('height')) || 1;
+            const video = slide.querySelector('video');
+            const sourceWidth = image?.naturalWidth || video?.videoWidth || Number(image?.getAttribute('width')) || 1;
+            const sourceHeight = image?.naturalHeight || video?.videoHeight || Number(image?.getAttribute('height')) || 1;
 
             return stageHeight() * sourceWidth / sourceHeight;
         });
@@ -556,11 +557,43 @@ const initialiseProjectCarousels = () => {
             viewport.style.height = `${stageHeight()}px`;
             slides.forEach((slide) => {
                 const image = slide.querySelector('img');
+                const video = slide.querySelector('video');
                 if (image) {
                     image.style.height = `${stageHeight()}px`;
                 }
+                if (video) {
+                    video.style.height = `${stageHeight()}px`;
+                }
             });
         };
+
+        let carouselIsVisible = false;
+        const syncActiveVideoPlayback = () => {
+            slides.forEach((slide, slideIndex) => {
+                const video = slide.querySelector('video');
+                if (!video) {
+                    return;
+                }
+
+                if (carouselIsVisible && !reduceMotion && slideIndex === activeIndex) {
+                    video.muted = true;
+                    video.playsInline = true;
+                    video.play().catch(() => {});
+                } else {
+                    video.pause();
+                }
+            });
+        };
+
+        if ('IntersectionObserver' in window) {
+            const carouselVisibilityObserver = new IntersectionObserver(([entry]) => {
+                carouselIsVisible = entry.isIntersecting;
+                syncActiveVideoPlayback();
+            }, { threshold: 0.15 });
+            carouselVisibilityObserver.observe(carousel);
+        } else {
+            carouselIsVisible = true;
+        }
 
         const selectSlide = (index) => {
             activeIndex = clamp(index);
@@ -570,7 +603,8 @@ const initialiseProjectCarousels = () => {
                 const isActive = slideIndex === activeIndex;
                 const image = slide.querySelector('img');
 
-                slide.setAttribute('aria-label', `Image ${slideIndex + 1} of ${slides.length}`);
+                const mediaLabel = slide.querySelector('video') ? 'Video' : 'Image';
+                slide.setAttribute('aria-label', `${mediaLabel} ${slideIndex + 1} of ${slides.length}`);
                 slide.setAttribute('aria-hidden', String(Math.abs(slideIndex - activeIndex) > 2));
                 slide.inert = Math.abs(slideIndex - activeIndex) > 2;
 
@@ -578,6 +612,8 @@ const initialiseProjectCarousels = () => {
                     image.loading = isActive ? 'eager' : 'lazy';
                 }
             });
+
+            syncActiveVideoPlayback();
 
             previousButton.disabled = activeIndex === 0;
             nextButton.disabled = activeIndex === slides.length - 1;
@@ -647,6 +683,7 @@ const initialiseProjectCarousels = () => {
         slides.forEach((slide) => {
             slide.addEventListener('click', () => selectAndAnimate(slides.indexOf(slide)));
             slide.querySelector('img')?.addEventListener('load', updateStageHeight);
+            slide.querySelector('video')?.addEventListener('loadedmetadata', updateStageHeight, { once: true });
         });
 
         reduceMotionPreference.addEventListener('change', (event) => {

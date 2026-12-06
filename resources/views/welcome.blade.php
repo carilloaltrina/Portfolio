@@ -449,7 +449,7 @@
                                                 @endphp
                                                     @if ($asset->asset_type === 'video')
                                                 <figure class="project-image-tile project-carousel-video" data-carousel-slide data-project-card data-project-category="{{ $projectFilterCategories }}" aria-label="Video {{ $loop->iteration }} of {{ $loop->count }}">
-                                                        <video controls preload="metadata" aria-label="{{ $asset->alt_text ?: $project->title }}"><source src="{{ $asset->public_url }}"></video>
+                                                        <video controls muted playsinline preload="metadata" aria-label="{{ $asset->alt_text ?: $project->title }}"><source src="{{ $asset->public_url }}" type="video/mp4"></video>
                                                         @if ($asset->caption)<figcaption>{{ $asset->caption }}</figcaption>@endif
                                                 </figure>
                                                     @else
