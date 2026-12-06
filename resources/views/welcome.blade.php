@@ -457,13 +457,49 @@
                 </section>
 
                 <section class="section-block skills-section" id="skills" aria-labelledby="skills-title">
-                    <div class="skills-layout">
-                        <div class="skills-copy" data-reveal>
+                    <div class="section-head skills-copy" data-depth-reveal="left">
+                        <div>
                             <p class="section-kicker">03 / capabilities</p>
-                            <h2 class="section-title" id="skills-title">Tools &amp; skills.</h2>
-                            <p>I can support a project from its first working prototype through to the details that make it clear and useful.</p>
+                            <h2 class="section-title" id="skills-title">Tools &amp; <span class="title-outline">skills.</span></h2>
                         </div>
-                        <div class="skills-window" data-reveal>
+                        <p class="section-note">I can support a project from its first working prototype through to the details that make it clear and useful.</p>
+                    </div>
+                    @php
+                        $skillGroups = $skills->isEmpty()
+                            ? collect([
+                                'web' => ['HTML', 'CSS', 'JavaScript', 'PHP', 'Laravel'],
+                                'programming' => ['Java', 'C++', 'Python (basic)'],
+                                'data & IoT' => ['MySQL', 'Firebase', 'Android Studio', 'ESP32', 'Arduino'],
+                                'creative' => ['Photoshop', 'Canva', 'CapCut'],
+                                'automation & AI' => ['Zapier', 'OpenAI', 'Claude', 'Gemini'],
+                            ])
+                            : $skills->map(fn ($categorySkills) => $categorySkills->pluck('name'));
+                    @endphp
+                    <div class="skills-content-layout">
+                        <div class="skill-groups-grid">
+                            @foreach ($skillGroups as $category => $categorySkills)
+                                @php
+                                    $categorySlug = \Illuminate\Support\Str::slug($category);
+                                    $categoryLabel = match (strtolower($category)) {
+                                        'web' => 'Web',
+                                        'programming' => 'Programming',
+                                        'data & iot' => 'Data & IoT',
+                                        'creative' => 'Creative',
+                                        'automation & ai' => 'Automation & AI',
+                                        default => \Illuminate\Support\Str::headline($category),
+                                    };
+                                @endphp
+                                <x-glass-card class="skill-group-card skill-group-card--{{ $categorySlug }}" data-depth-reveal="card">
+                                    <h3>{{ $categoryLabel }}</h3>
+                                    <div class="skill-chip-list">
+                                        @foreach ($categorySkills as $skill)
+                                            <span class="skill-chip">{{ is_string($skill) ? $skill : $skill->name }}</span>
+                                        @endforeach
+                                    </div>
+                                </x-glass-card>
+                            @endforeach
+                        </div>
+                        <div class="skills-window skills-window--package" data-depth-reveal="right">
                             <x-window-bar filename="package.json" />
                             @if ($skills->isEmpty())
                                 <pre class="json-code"><code>{
@@ -491,15 +527,15 @@
                 </section>
 
                 <section class="section-block credentials-section" id="credentials" aria-labelledby="credentials-title">
-                    <div class="section-head" data-reveal>
+                    <div class="section-head" data-depth-reveal="right">
                         <div>
                             <p class="section-kicker">04 / technical development</p>
-                            <h2 class="section-title" id="credentials-title">Relevant training.</h2>
+                            <h2 class="section-title" id="credentials-title">Relevant <span class="title-outline">training</span><span class="title-gradient">.</span></h2>
                         </div>
                         <p class="section-note">Additional training in cybersecurity, databases, and applied AI.</p>
                     </div>
                     <div class="credentials-layout credentials-layout--focused">
-                        <x-glass-card class="credentials-card" data-reveal>
+                        <x-glass-card class="credentials-card" data-depth-reveal="card">
                             <h3>IT training &amp; certificates</h3>
                             <ul>
                                 <li><strong>Introduction to Modern AI</strong><span>Cisco Networking Academy Program · DICT-ITU DTC · 2026</span></li>
@@ -511,21 +547,26 @@
                 </section>
 
                 <section class="section-block about-section" id="about" aria-labelledby="about-title">
-                    <div class="section-head" data-reveal>
+                    <div class="marquee-clip" aria-hidden="true">
+                        <div class="marquee-strip">
+                            <div class="marquee-track"><span>WEB DEV <b>&#10022;</b> IoT <b>&#10022;</b> AUTOMATION <b>&#10022;</b> MULTIMEDIA <b>&#10022;</b> </span><span>WEB DEV <b>&#10022;</b> IoT <b>&#10022;</b> AUTOMATION <b>&#10022;</b> MULTIMEDIA <b>&#10022;</b> </span></div>
+                        </div>
+                    </div>
+                    <div class="section-head" data-depth-reveal="left">
                         <div>
                             <p class="section-kicker">05 / let&rsquo;s work together</p>
-                            <h2 class="section-title" id="about-title">Have a project in mind?</h2>
+                            <h2 class="section-title" id="about-title">Have a <span class="title-outline">project</span> <span class="title-gradient">in mind?</span></h2>
                         </div>
                     </div>
                     <div class="about-layout">
-                        <x-glass-card class="about-card" data-reveal>
+                        <x-glass-card class="about-card" data-depth-reveal="card">
                             <p class="section-kicker">Information Technology graduate · 2026</p>
                             <p class="about-lede">I connect technical problem-solving with creative production.</p>
                             <p>My work spans Laravel and PHP applications, database-backed systems, IoT prototypes, and practical automations. I also create visual content through product photography editing, graphic design, and AI-assisted video. I enjoy documenting what I build and helping others understand how it works.</p>
                             <p class="project-org">B.S. Information Technology · Pampanga State Agricultural University</p>
                             <p class="project-tools">// based in Mexico, Pampanga, Philippines</p>
                         </x-glass-card>
-                        <x-terminal-block class="contact-window" filename="contact.sh" data-reveal>
+                        <x-terminal-block class="contact-window" filename="contact.sh" data-depth-reveal="right">
                             <div class="contact-content">
                                 <p class="contact-line"><span class="prompt">$</span> Let&rsquo;s talk about what you&rsquo;re building:</p>
                                 <p class="contact-line">github: <a href="https://github.com/carilloaltrina" target="_blank" rel="noreferrer">github.com/carilloaltrina</a></p>
