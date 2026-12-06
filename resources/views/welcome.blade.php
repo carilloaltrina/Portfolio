@@ -225,50 +225,6 @@
                     </div>
 
                     @php
-                        $topClassScreenshots = [
-                            [
-                                'url' => 'https://wxhbpfwxwdpwvfqsnjyu.supabase.co/storage/v1/object/public/portfolio_images/top-class/Screenshot%202026-12-06%20163331.png',
-                                'alt' => 'Top Class Jewelry product design project screenshot 1.',
-                                'caption' => 'Top Class Jewelry project image 1',
-                                'width' => null,
-                                'height' => null,
-                            ],
-                            [
-                                'url' => 'https://wxhbpfwxwdpwvfqsnjyu.supabase.co/storage/v1/object/public/portfolio_images/top-class/Screenshot%202026-12-06%20163402.png',
-                                'alt' => 'Top Class Jewelry product design project screenshot 2.',
-                                'caption' => 'Top Class Jewelry project image 2',
-                                'width' => null,
-                                'height' => null,
-                            ],
-                            [
-                                'url' => 'https://wxhbpfwxwdpwvfqsnjyu.supabase.co/storage/v1/object/public/portfolio_images/top-class/Screenshot%202026-12-06%20163422.png',
-                                'alt' => 'Top Class Jewelry product design project screenshot 3.',
-                                'caption' => 'Top Class Jewelry project image 3',
-                                'width' => null,
-                                'height' => null,
-                            ],
-                            [
-                                'url' => 'https://wxhbpfwxwdpwvfqsnjyu.supabase.co/storage/v1/object/public/portfolio_images/top-class/Screenshot%202026-12-06%20163441.png',
-                                'alt' => 'Top Class Jewelry product design project screenshot 4.',
-                                'caption' => 'Top Class Jewelry project image 4',
-                                'width' => null,
-                                'height' => null,
-                            ],
-                            [
-                                'url' => 'https://wxhbpfwxwdpwvfqsnjyu.supabase.co/storage/v1/object/public/portfolio_images/top-class/Screenshot%202026-12-06%20163522.png',
-                                'alt' => 'Top Class Jewelry product design project screenshot 5.',
-                                'caption' => 'Top Class Jewelry project image 5',
-                                'width' => null,
-                                'height' => null,
-                            ],
-                            [
-                                'url' => 'https://wxhbpfwxwdpwvfqsnjyu.supabase.co/storage/v1/object/public/portfolio_images/top-class/Screenshot%202026-12-06%20163609.png',
-                                'alt' => 'Top Class Jewelry product design project screenshot 6.',
-                                'caption' => 'Top Class Jewelry project image 6',
-                                'width' => null,
-                                'height' => null,
-                            ],
-                        ];
                     @endphp
 
                     @if (! $supabaseDatabaseIsConfigured || $projects->isEmpty())
@@ -332,7 +288,6 @@
                                         || str_contains($projectSearchText, 'intellectual property');
                                     $isFundingPortalProject = str_contains($projectSearchText, 'fund')
                                         || str_contains($projectSearchText, 'incubat');
-                                    $isTopClassProject = str_contains($projectSearchText, 'top class');
                                     $isInternshipProject = $isIpMonitoringProject
                                         || $isFundingPortalProject
                                         || str_contains($projectSearchText, 'intern')
@@ -395,9 +350,6 @@
                                             <button class="project-carousel-button" type="button" data-carousel-next aria-label="Next image">&rarr;</button>
                                         </div>
                                     </div>
-                                    @endif
-                                    @if ($isTopClassProject)
-                                        <x-project-screenshot-gallery :screenshots="$topClassScreenshots" :category="$project->category" />
                                     @endif
                                 </article>
                             @endforeach
