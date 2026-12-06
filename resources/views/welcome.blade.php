@@ -562,36 +562,43 @@
                 </section>
 
                 <section class="section-block credentials-section" id="credentials" aria-labelledby="credentials-title">
-                    <div class="section-head" data-depth-reveal="right">
-                        <div>
-                            <p class="section-kicker">04 / technical development</p>
-                            <h2 class="section-title" id="credentials-title"><span class="title-outline">Relevant</span> <span class="title-gradient">training.</span></h2>
-                        </div>
-                        <p class="section-note">Additional training in cybersecurity, databases, and applied AI.</p>
-                    </div>
-                    <div class="credentials-layout credentials-layout--focused">
-                        <x-glass-card class="credentials-card" data-depth-reveal="card">
-                            <h3>IT training &amp; certificates</h3>
-                            <ul>
-                                <li><strong>Introduction to Modern AI</strong><span>Cisco Networking Academy Program · DICT-ITU DTC · 2026</span></li>
-                                <li><strong>Cyber Threat Monitoring Level 1</strong><span>Blue Phenix Skills Training Center Corp. · 2026</span></li>
-                                <li><strong>Introduction to SQL &amp; MongoDB</strong><span>Simplilearn · 2024</span></li>
-                            </ul>
-                            @if ($certificateAssets->isNotEmpty())
-                                <div class="certificate-image-sources" hidden>
-                                    @foreach ($certificateAssets as $certificateAsset)
-                                        @if ($certificateAsset->public_url)
-                                            <span
-                                                data-certificate-image-source
-                                                data-certificate-image-url="{{ $certificateAsset->public_url }}"
-                                                data-certificate-image-alt="{{ $certificateAsset->alt_text ?: 'Certificate image' }}"
-                                                data-certificate-image-caption="{{ $certificateAsset->caption ?: 'Certificate image' }}"
-                                            ></span>
-                                        @endif
-                                    @endforeach
+                    <div class="credentials-feature-layout {{ $certificateAssets->isNotEmpty() ? 'has-certificate-carousel' : '' }}">
+                        <div class="credentials-intro">
+                            <div class="section-head" data-depth-reveal="right">
+                                <div>
+                                    <p class="section-kicker">04 / technical development</p>
+                                    <h2 class="section-title" id="credentials-title"><span class="title-outline">Relevant</span> <span class="title-gradient">training.</span></h2>
                                 </div>
-                            @endif
-                        </x-glass-card>
+                                <p class="section-note">Additional training in cybersecurity, databases, and applied AI.</p>
+                            </div>
+                            <x-glass-card class="credentials-card" data-depth-reveal="card">
+                                <h3>IT training &amp; certificates</h3>
+                                <ul class="certificate-details">
+                                    <li><strong>Introduction to Modern AI</strong><span>Cisco Networking Academy Program · DICT-ITU DTC · 2026</span></li>
+                                    <li><strong>Cyber Threat Monitoring Level 1</strong><span>Blue Phenix Skills Training Center Corp. · 2026</span></li>
+                                    <li><strong>Introduction to SQL &amp; MongoDB</strong><span>Simplilearn · 2024</span></li>
+                                </ul>
+                            </x-glass-card>
+                        </div>
+                        @if ($certificateAssets->isNotEmpty())
+                            <div class="credentials-carousel-panel" data-depth-reveal="card">
+                                <div class="certificate-carousel" data-certificate-carousel role="region" aria-label="Certificates" aria-roledescription="carousel" tabindex="0">
+                                    <ul class="certificate-image-track" data-certificate-track>
+                                        @foreach ($certificateAssets as $certificateAsset)
+                                            @if ($certificateAsset->public_url)
+                                                <li
+                                                    data-certificate-image-url="{{ $certificateAsset->public_url }}"
+                                                    data-certificate-image-alt="{{ $certificateAsset->alt_text ?: 'Certificate image' }}"
+                                                >
+                                                    <strong>{{ $certificateAsset->caption ?: 'Certificate image '.$loop->iteration }}</strong>
+                                                    <span>Certificate document</span>
+                                                </li>
+                                            @endif
+                                        @endforeach
+                                    </ul>
+                                </div>
+                            </div>
+                        @endif
                     </div>
                 </section>
 

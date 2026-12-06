@@ -1762,6 +1762,17 @@ body {
 @keyframes skill-bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -12px; } }
 
 .credentials-layout--focused { display: block; }
+.credentials-feature-layout {
+    display: grid;
+    grid-template-columns: minmax(280px, .78fr) minmax(0, 1.22fr);
+    align-items: center;
+    gap: clamp(24px, 4vw, 56px);
+}
+.credentials-feature-layout:not(.has-certificate-carousel) { grid-template-columns: minmax(0, 1fr); }
+.credentials-intro { min-width: 0; }
+.credentials-intro .section-head { display: block; margin-bottom: 24px; }
+.credentials-intro .section-note { margin-top: 14px; }
+.credentials-carousel-panel { min-width: 0; }
 .credentials-card {
     overflow: visible;
     padding: 0;
@@ -1775,10 +1786,10 @@ body {
 .credentials-card::after { content: none !important; }
 .credentials-card:hover { z-index: auto; transform: none; border-color: transparent; box-shadow: none; }
 .credentials-card h3 { margin: 0 0 18px; color: var(--text); font-size: 1.15rem; }
-.credentials-card ul.certificate-track {
+.certificate-image-track {
     position: relative;
     display: block;
-    height: 450px;
+    height: 500px;
     margin: 0;
     padding: 0;
     perspective: 1500px;
@@ -1797,15 +1808,15 @@ body {
     object-fit: contain;
     background: rgba(255, 255, 255, .74);
 }
-.certificate-carousel { position: relative; height: 505px; perspective: 1500px; touch-action: pan-y; }
+.certificate-carousel { position: relative; width: 100%; height: 555px; perspective: 1500px; touch-action: pan-y; }
 .certificate-track { position: absolute; inset: 0; transform-style: preserve-3d; }
 .certificate-ticket {
     position: absolute;
     top: 0;
     left: 50%;
     display: block !important;
-    width: min(620px, 88vw);
-    height: 450px;
+    width: min(700px, 96%);
+    height: 500px;
     overflow: visible;
     padding: 0 !important;
     border: 1px solid var(--glass-border) !important;
@@ -1821,7 +1832,7 @@ body {
 .certificate-ticket[aria-hidden="true"] { pointer-events: none; }
 .certificate-photo {
     position: relative;
-    height: 230px;
+    height: 270px;
     overflow: hidden;
     border-radius: 23px 23px 0 0;
     background:
@@ -1896,14 +1907,15 @@ body {
 @media (max-width: 1000px) {
     .skills-content-layout { grid-template-columns: 1fr; }
     .about-layout { grid-template-columns: 1fr; }
+    .credentials-feature-layout { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 640px) {
     .skill-groups-grid { grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); }
     .skill-group-card { min-height: 0; padding: 22px; }
-    .certificate-carousel { height: 485px; }
-    .credentials-card ul.certificate-track { height: 430px; }
-    .certificate-ticket { height: 430px; }
-    .certificate-photo { height: 170px; }
+    .certificate-carousel { height: 515px; }
+    .certificate-image-track { height: 460px; }
+    .certificate-ticket { height: 460px; }
+    .certificate-photo { height: 205px; }
     .certificate-card-content { padding-inline: 22px; }
     .certificate-tear-line { margin-inline: -22px; }
     .about-section .marquee-clip { margin-bottom: 34px; }
