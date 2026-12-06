@@ -11,13 +11,13 @@
     @else
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
         <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
         <style type="text/tailwindcss">
             @theme {
-                --font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+                --font-sans: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
                 --font-mono: 'JetBrains Mono', ui-monospace, monospace;
-                --font-display: 'Bricolage Grotesque', 'DM Sans', sans-serif;
+                --font-display: 'Bricolage Grotesque', sans-serif;
                 --color-paper: #fff7fa;
                 --color-ink: #2a1722;
                 --color-blush: #edacc3;
@@ -37,7 +37,7 @@
                         <a href="#experience">EXPERIENCES</a>
                         <a href="#projects">PROJECTS</a>
                         <a href="#skills">SKILLS</a>
-                        <a href="#credentials">HIGHLIGHTS</a>
+                        <a href="#credentials">CERTIFICATION</a>
                         <a href="#about">ABOUT</a>
                     </div>
                     <div class="nav-actions">
@@ -50,7 +50,7 @@
                 <section class="hero-section" aria-labelledby="hero-title">
                     <div class="hero-copy" data-reveal>
                         <p class="hero-badge"><span class="availability-dot" aria-hidden="true"></span> Available for work and freelance projects</p>
-                        <h1 class="hero-title" id="hero-title">Hi, I&rsquo;m Altrina.<br>I turn ideas into <span class="hero-highlight">useful digital experiences.</span></h1>
+                        <h1 class="hero-title" id="hero-title">Hi, I&rsquo;m Altrina.<br>I turn ideas into <span class="hero-outline">useful</span> <span class="hero-highlight">digital experiences.</span></h1>
                         <p class="hero-intro">I&rsquo;m an IT graduate combining web development, practical automation, and visual storytelling. I help teams make their ideas work, look polished, and feel easy to use.</p>
                         <div class="hero-actions">
                             <a class="button button-primary" href="#projects">Explore selected work <span aria-hidden="true">&darr;</span></a>

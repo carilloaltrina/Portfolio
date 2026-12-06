@@ -50,6 +50,26 @@ if (document.readyState === 'loading') {
     initialiseScrollReveals();
 }
 
+const initialiseGlassSpotlights = () => {
+    document.querySelectorAll('.glass-card, .git-entry, .project-caption, .credentials-card, .about-card, .experience-photos figure').forEach((glassElement) => {
+        glassElement.addEventListener('pointermove', (event) => {
+            if (event.pointerType !== 'mouse') {
+                return;
+            }
+
+            const bounds = glassElement.getBoundingClientRect();
+            glassElement.style.setProperty('--mx', `${event.clientX - bounds.left}px`);
+            glassElement.style.setProperty('--my', `${event.clientY - bounds.top}px`);
+        }, { passive: true });
+    });
+};
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initialiseGlassSpotlights, { once: true });
+} else {
+    initialiseGlassSpotlights();
+}
+
 const initialiseProjectFilters = () => {
     const filterButtons = [...document.querySelectorAll('[data-project-filter]')];
     const projectCards = [...document.querySelectorAll('[data-project-card]')];
@@ -188,8 +208,8 @@ const initialiseProjectCarousels = () => {
         const EASE = 0.05;
         const PERSPECTIVE = 1400;
         const DEPTH_STEP = 110;
-        const ROTATE_DEG = 38;
-        const OVERLAP = 0.74;
+        const ROTATE_DEG = 16;
+        const OVERLAP = 0.66;
         const DESKTOP_STAGE_HEIGHT = 500;
         const MOBILE_STAGE_HEIGHT = 350;
         const clamp = (index) => Math.max(0, Math.min(index, slides.length - 1));
@@ -249,15 +269,15 @@ const initialiseProjectCarousels = () => {
 
         const selectSlide = (index) => {
             activeIndex = clamp(index);
-            status.textContent = `${activeIndex + 1}-${Math.min(activeIndex + 3, slides.length)} / ${slides.length}`;
+            status.textContent = `${Math.max(1, activeIndex)}-${Math.min(slides.length, activeIndex + 2)} / ${slides.length}`;
 
             slides.forEach((slide, slideIndex) => {
                 const isActive = slideIndex === activeIndex;
                 const image = slide.querySelector('img');
 
                 slide.setAttribute('aria-label', `Image ${slideIndex + 1} of ${slides.length}`);
-                slide.setAttribute('aria-hidden', String(Math.abs(slideIndex - activeIndex) > 3));
-                slide.inert = Math.abs(slideIndex - activeIndex) > 3;
+                slide.setAttribute('aria-hidden', String(Math.abs(slideIndex - activeIndex) > 2));
+                slide.inert = Math.abs(slideIndex - activeIndex) > 2;
 
                 if (image) {
                     image.loading = isActive ? 'eager' : 'lazy';
@@ -284,7 +304,7 @@ const initialiseProjectCarousels = () => {
 
                 slide.style.height = `${stageHeight()}px`;
                 slide.style.transform = `translate3d(calc(-50% + ${horizontalOffset}px), 0, ${-depth * DEPTH_STEP}px) rotateY(${rotation}deg) scale(${scale})`;
-                slide.style.opacity = String(1 - Math.min(depth / 3.4, 0.85));
+                slide.style.opacity = depth < .5 ? '1' : depth < 1.5 ? '.62' : depth < 2.5 ? '.28' : '0';
                 slide.style.zIndex = String(100 - Math.round(depth * 10));
             });
 
@@ -310,16 +330,24 @@ const initialiseProjectCarousels = () => {
             }
         });
 
-        viewport.addEventListener('pointermove', (event) => {
-            if (event.pointerType !== 'mouse') {
+        let pointerStartX = null;
+        viewport.addEventListener('pointerdown', (event) => {
+            pointerStartX = event.clientX;
+        }, { passive: true });
+        viewport.addEventListener('pointerup', (event) => {
+            if (pointerStartX === null) {
                 return;
             }
 
-            const bounds = viewport.getBoundingClientRect();
-            const pointerPosition = Math.max(0, Math.min(1, (event.clientX - bounds.left) / bounds.width));
-
-            selectAndAnimate(Math.round(pointerPosition * (slides.length - 1)));
-        });
+            const swipeDistance = event.clientX - pointerStartX;
+            if (Math.abs(swipeDistance) > 45) {
+                selectAndAnimate(activeIndex + (swipeDistance < 0 ? 1 : -1));
+            }
+            pointerStartX = null;
+        }, { passive: true });
+        viewport.addEventListener('pointercancel', () => {
+            pointerStartX = null;
+        }, { passive: true });
 
         slides.forEach((slide) => {
             slide.addEventListener('click', () => selectAndAnimate(slides.indexOf(slide)));
