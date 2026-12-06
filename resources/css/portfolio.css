@@ -1766,7 +1766,7 @@ body {
     display: grid;
     grid-template-columns: minmax(280px, .78fr) minmax(0, 1.22fr);
     align-items: center;
-    gap: clamp(24px, 4vw, 56px);
+    gap: 0;
 }
 .credentials-feature-layout:not(.has-certificate-carousel) { grid-template-columns: minmax(0, 1fr); }
 .credentials-intro { min-width: 0; }

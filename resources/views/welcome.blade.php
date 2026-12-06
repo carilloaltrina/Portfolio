@@ -569,16 +569,9 @@
                                     <p class="section-kicker">04 / technical development</p>
                                     <h2 class="section-title" id="credentials-title"><span class="title-outline">Relevant</span> <span class="title-gradient">training.</span></h2>
                                 </div>
-                                <p class="section-note">Additional training in cybersecurity, databases, and applied AI.</p>
+
                             </div>
-                            <x-glass-card class="credentials-card" data-depth-reveal="card">
-                                <h3>IT training &amp; certificates</h3>
-                                <ul class="certificate-details">
-                                    <li><strong>Introduction to Modern AI</strong><span>Cisco Networking Academy Program · DICT-ITU DTC · 2026</span></li>
-                                    <li><strong>Cyber Threat Monitoring Level 1</strong><span>Blue Phenix Skills Training Center Corp. · 2026</span></li>
-                                    <li><strong>Introduction to SQL &amp; MongoDB</strong><span>Simplilearn · 2024</span></li>
-                                </ul>
-                            </x-glass-card>
+
                         </div>
                         @if ($certificateAssets->isNotEmpty())
                             <div class="credentials-carousel-panel" data-depth-reveal="card">

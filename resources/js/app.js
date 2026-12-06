@@ -239,7 +239,7 @@ const initialiseCertificateCarousel = () => {
             }
 
             if (!reducedMotion.matches) {
-                autoplayTimer = window.setInterval(() => selectSlide(activeIndex + 1), 3200);
+                autoplayTimer = window.setInterval(() => selectSlide(activeIndex + 1), 2000);
             }
         };
 
