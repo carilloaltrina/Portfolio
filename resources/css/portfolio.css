@@ -922,6 +922,11 @@ video {
 
 .project-entry {
     width: 100%;
+    transition: opacity 200ms ease, transform 200ms ease;
+}
+
+.project-entry[hidden] {
+    display: none !important;
 }
 
 .project-caption {

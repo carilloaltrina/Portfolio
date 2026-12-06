@@ -373,7 +373,6 @@ if (document.readyState === 'loading') {
 
 const initialiseProjectFilters = () => {
     const filterButtons = [...document.querySelectorAll('[data-project-filter]')];
-    const projectCards = [...document.querySelectorAll('[data-project-card]')];
     const projectSummaries = [...document.querySelectorAll('.project-caption[data-project-card]')];
     const emptyState = document.querySelector('[data-project-empty]');
     const resultLabel = document.querySelector('[data-project-result]');
@@ -428,32 +427,38 @@ const initialiseProjectFilters = () => {
             button.setAttribute('aria-pressed', String(button === selectedButton));
         });
 
-        projectCards.forEach((card) => {
-            const shouldShow = matchesCategory(card.dataset.projectCategory || '', category);
+        projectSummaries.forEach((summary) => {
+            const projectEntry = summary.closest('.project-entry');
+
+            if (!projectEntry) {
+                return;
+            }
+
+            const shouldShow = matchesCategory(summary.dataset.projectCategory || '', category);
 
             if (shouldShow) {
-                card.hidden = false;
-                card.setAttribute('aria-hidden', 'false');
+                projectEntry.hidden = false;
+                projectEntry.setAttribute('aria-hidden', 'false');
 
                 if (!prefersReducedMotion) {
-                    card.style.opacity = '0';
-                    card.style.transform = 'translateY(6px)';
+                    projectEntry.style.opacity = '0';
+                    projectEntry.style.transform = 'translateY(6px)';
                     requestAnimationFrame(() => {
-                        card.style.opacity = '1';
-                        card.style.transform = '';
+                        projectEntry.style.opacity = '1';
+                        projectEntry.style.transform = '';
                     });
                 }
-            } else if (!card.hidden) {
-                card.setAttribute('aria-hidden', 'true');
+            } else if (!projectEntry.hidden) {
+                projectEntry.setAttribute('aria-hidden', 'true');
 
                 if (prefersReducedMotion) {
-                    card.hidden = true;
+                    projectEntry.hidden = true;
                 } else {
-                    card.style.opacity = '0';
-                    card.style.transform = 'translateY(6px)';
+                    projectEntry.style.opacity = '0';
+                    projectEntry.style.transform = 'translateY(6px)';
                     window.setTimeout(() => {
-                        if (card.getAttribute('aria-hidden') === 'true') {
-                            card.hidden = true;
+                        if (projectEntry.getAttribute('aria-hidden') === 'true') {
+                            projectEntry.hidden = true;
                         }
                     }, 200);
                 }
