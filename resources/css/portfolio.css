@@ -696,7 +696,7 @@ video {
 
 .section-block {
     position: relative;
-    padding-block: clamp(32px, 5vw, 66px);
+    padding-block: clamp(24px, 3vw, 44px);
     border-top: 1px solid rgba(87, 73, 100, .14);
 }
 
@@ -1609,7 +1609,7 @@ body {
 .marquee-strip { border-block: 3px solid var(--hot); background: var(--text); color: #ff9fd0; transform: rotate(-2deg) scale(1.04); }
 .marquee-track b { color: var(--hot); }
 
-.section-block { z-index: 0; margin-top: clamp(92px, 12vw, 160px); }
+.section-block { z-index: 0; margin-top: clamp(48px, 5vw, 76px); }
 .section-block::after {
     position: absolute;
     z-index: -1;
@@ -1680,7 +1680,7 @@ body {
     .nav-actions .button { min-height: 38px; padding-inline: 12px; font-size: 11px; }
     .hero-title { font-size: clamp(3rem, 15vw, 4.5rem); }
     .workspace-stage { padding-bottom: 120px; }
-    .section-block { margin-top: 86px; }
+    .section-block { margin-top: 44px; }
     .git-entry { margin-left: 18px; padding: 16px; }
     .project-carousel-viewport { height: 350px !important; }
 }
