@@ -51,7 +51,7 @@ if (document.readyState === 'loading') {
 }
 
 const initialiseGlassSpotlights = () => {
-    document.querySelectorAll('.glass-card, .git-entry, .project-caption, .credentials-card, .about-card, .contact-window, .skills-window--package, .experience-photos figure').forEach((glassElement) => {
+    document.querySelectorAll('.glass-card, .git-entry, .project-caption, .credentials-card, .experience-photos figure').forEach((glassElement) => {
         glassElement.addEventListener('pointermove', (event) => {
             if (event.pointerType !== 'mouse') {
                 return;
@@ -261,9 +261,9 @@ const initialiseSectionDetails = () => {
         .filter(Boolean);
     const parallaxSections = [...document.querySelectorAll('.skills-section, .credentials-section, .about-section')];
 
-    document.querySelectorAll('.about-card').forEach((aboutCard) => {
-        const education = aboutCard.querySelector('.project-org');
-        const location = aboutCard.querySelector('.project-tools');
+    document.querySelectorAll('.about-contact-card .about-copy').forEach((aboutCopy) => {
+        const education = aboutCopy.querySelector('.project-org');
+        const location = aboutCopy.querySelector('.project-tools');
         if (!education || !location) {
             return;
         }

@@ -507,30 +507,6 @@
                                 </x-glass-card>
                             @endforeach
                         </div>
-                        <div class="skills-window skills-window--package" data-depth-reveal="right">
-                            <x-window-bar filename="package.json" />
-                            @if ($skills->isEmpty())
-                                <pre class="json-code"><code>{
-  <span class="json-key">"web"</span>: [<span class="json-string">"HTML"</span>, <span class="json-string">"CSS"</span>, <span class="json-string">"JavaScript"</span>, <span class="json-string">"PHP"</span>, <span class="json-string">"Laravel"</span>],
-  <span class="json-key">"programming"</span>: [<span class="json-string">"Java"</span>, <span class="json-string">"C++"</span>, <span class="json-string">"Python (basic)"</span>],
-  <span class="json-key">"data &amp; IoT"</span>: [<span class="json-string">"MySQL"</span>, <span class="json-string">"Firebase"</span>, <span class="json-string">"Android Studio"</span>, <span class="json-string">"ESP32"</span>, <span class="json-string">"Arduino"</span>],
-  <span class="json-key">"creative"</span>: [<span class="json-string">"Photoshop"</span>, <span class="json-string">"Canva"</span>, <span class="json-string">"CapCut"</span>],
-  <span class="json-key">"automation &amp; AI"</span>: [<span class="json-string">"Zapier"</span>, <span class="json-string">"OpenAI"</span>, <span class="json-string">"Claude"</span>, <span class="json-string">"Gemini"</span>]
-}</code></pre>
-                            @else
-                                <pre class="json-code"><code>{
-  <span class="json-key">"skills"</span>: {
-@foreach ($skills as $category => $categorySkills)
-    <span class="json-key">{{ json_encode($category) }}</span>: [
-@foreach ($categorySkills as $skill)
-      { <span class="json-key">"name"</span>: <span class="json-string">{{ json_encode($skill->name) }}</span>, <span class="json-key">"proficiency"</span>: <span class="json-string">{{ json_encode($skill->proficiency) }}</span> }@unless ($loop->last),@endunless
-@endforeach
-    ]@unless ($loop->last),@endunless
-@endforeach
-  }
-}</code></pre>
-                            @endif
-                        </div>
                     </div>
                 </section>
 
@@ -562,16 +538,18 @@
                         </div>
                     </div>
                     <div class="about-layout">
-                        <x-glass-card class="about-card" data-depth-reveal="card">
+                        <x-glass-card class="about-contact-card" data-depth-reveal="card">
+                            <div class="about-contact-grid">
+                                <div class="about-copy">
                             <p class="section-kicker">Information Technology graduate · 2026</p>
                             <p class="about-lede">I connect technical problem-solving with creative production.</p>
                             <p>My work spans Laravel and PHP applications, database-backed systems, IoT prototypes, and practical automations. I also create visual content through product photography editing, graphic design, and AI-assisted video. I enjoy documenting what I build and helping others understand how it works.</p>
                             <p class="project-org">B.S. Information Technology · Pampanga State Agricultural University</p>
                             <p class="project-tools">// based in Mexico, Pampanga, Philippines</p>
-                        </x-glass-card>
-                        <x-terminal-block class="contact-window" filename="contact.sh" data-depth-reveal="right">
+                                </div>
+                                <div class="about-contact-content">
                             <div class="contact-content">
-                                <p class="contact-line"><span class="prompt">$</span> Let&rsquo;s talk about what you&rsquo;re building:</p>
+                                <h3 class="about-contact-title"><span class="prompt">$</span> Let&rsquo;s talk about what you&rsquo;re building:</h3>
                                 <p class="contact-line">github: <a href="https://github.com/carilloaltrina" target="_blank" rel="noreferrer">github.com/carilloaltrina</a></p>
                                 @if ($portfolioEmail)<p class="contact-line">email: {{ $portfolioEmail }}</p>@endif
                                 @if ($portfolioPhone)<p class="contact-line">phone: {{ $portfolioPhone }}</p>@endif
@@ -584,7 +562,9 @@
                                     @if ($portfolioPhone)<a class="button button-secondary" href="tel:{{ preg_replace('/[^0-9+]/', '', $portfolioPhone) }}">Call</a>@endif
                                 </div>
                             </div>
-                        </x-terminal-block>
+                                </div>
+                            </div>
+                        </x-glass-card>
                     </div>
                 </section>
             </main>
