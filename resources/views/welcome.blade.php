@@ -50,7 +50,7 @@
                 <section class="hero-section" aria-labelledby="hero-title">
                     <div class="hero-copy" data-reveal>
                         <p class="hero-badge"><span class="availability-dot" aria-hidden="true"></span> Available for work and freelance projects</p>
-                        <h1 class="hero-title" id="hero-title">Hi, I&rsquo;m Altrina.<br>I turn ideas into <span class="hero-outline">useful</span> <span class="hero-highlight">digital experiences.</span></h1>
+                        <h1 class="hero-title" id="hero-title">Hi, I&rsquo;m<br><span class="hero-highlight">Altrina.</span><br><span class="hero-outline">I turn ideas</span><br>into useful<br>digital<br>experiences.</h1>
                         <p class="hero-intro">I&rsquo;m an IT graduate combining web development, practical automation, and visual storytelling. I help teams make their ideas work, look polished, and feel easy to use.</p>
                         <div class="hero-actions">
                             <a class="button button-primary" href="#projects">Explore selected work <span aria-hidden="true">&darr;</span></a>
@@ -107,14 +107,22 @@
                                 <img src="{{ $portfolioPortraitUrl ?: asset('images/altrina-carillo.jpg') }}" alt="Altrina Carillo celebrating her university graduation" fetchpriority="high">
                             </div>
                         </figure>
+                        <span class="hero-sticker hero-sticker--grad">IT Grad &rsquo;26</span>
+                        <span class="hero-sticker hero-sticker--stack">Laravel &middot; IoT &middot; Design</span>
                     </div>
                 </section>
+
+                <div class="hero-marquee marquee-clip" aria-hidden="true">
+                    <div class="marquee-strip">
+                        <div class="marquee-track"><span>WEB DEV <b>&#10022;</b> IoT <b>&#10022;</b> AUTOMATION <b>&#10022;</b> MULTIMEDIA <b>&#10022;</b> VISUAL DESIGN <b>&#10022;</b> </span><span>WEB DEV <b>&#10022;</b> IoT <b>&#10022;</b> AUTOMATION <b>&#10022;</b> MULTIMEDIA <b>&#10022;</b> VISUAL DESIGN <b>&#10022;</b> </span></div>
+                    </div>
+                </div>
 
                 <section class="section-block experience-section" id="experience" aria-labelledby="experience-title">
                     <div class="section-head" data-reveal>
                         <div>
                             <p class="section-kicker">01 / career</p>
-                            <h2 class="section-title" id="experience-title">Work &amp; experience.</h2>
+                            <h2 class="section-title" id="experience-title">Work <span class="title-outline">&amp; experience.</span></h2>
                         </div>
                         <p class="section-note">A running log of the places, people, and responsibilities that shaped how I work.</p>
                     </div>
@@ -530,7 +538,7 @@
                     <div class="section-head" data-depth-reveal="right">
                         <div>
                             <p class="section-kicker">04 / technical development</p>
-                            <h2 class="section-title" id="credentials-title">Relevant <span class="title-outline">training</span><span class="title-gradient">.</span></h2>
+                            <h2 class="section-title" id="credentials-title"><span class="title-outline">Relevant</span> <span class="title-gradient">training.</span></h2>
                         </div>
                         <p class="section-note">Additional training in cybersecurity, databases, and applied AI.</p>
                     </div>
@@ -547,11 +555,6 @@
                 </section>
 
                 <section class="section-block about-section" id="about" aria-labelledby="about-title">
-                    <div class="marquee-clip" aria-hidden="true">
-                        <div class="marquee-strip">
-                            <div class="marquee-track"><span>WEB DEV <b>&#10022;</b> IoT <b>&#10022;</b> AUTOMATION <b>&#10022;</b> MULTIMEDIA <b>&#10022;</b> </span><span>WEB DEV <b>&#10022;</b> IoT <b>&#10022;</b> AUTOMATION <b>&#10022;</b> MULTIMEDIA <b>&#10022;</b> </span></div>
-                        </div>
-                    </div>
                     <div class="section-head" data-depth-reveal="left">
                         <div>
                             <p class="section-kicker">05 / let&rsquo;s work together</p>
