@@ -42,6 +42,7 @@ body {
     color: var(--ink);
     background: var(--page-gradient);
     font-family: var(--font-body);
+    font-size: 17px;
     -webkit-font-smoothing: antialiased;
 }
 
@@ -119,12 +120,12 @@ video {
 .brand-mark {
     color: var(--rose);
     font-family: var(--font-mono);
-    font-size: 14px;
+    font-size: 15px;
     font-weight: 700;
 }
 
 .brand-name {
-    font-size: 14px;
+    font-size: 15px;
     letter-spacing: -.02em;
 }
 
@@ -138,7 +139,7 @@ video {
     padding: 8px 4px;
     color: var(--muted);
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: 12px;
     transition: color 160ms ease;
 }
 
@@ -160,7 +161,7 @@ video {
     padding: 0 16px;
     border: 1px solid rgba(255, 255, 255, .8);
     border-radius: 12px;
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 700;
     transition: transform 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
 }
@@ -305,7 +306,7 @@ video {
     -webkit-backdrop-filter: blur(14px);
     backdrop-filter: blur(14px);
     color: var(--muted);
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 500;
 }
 
@@ -352,7 +353,7 @@ video {
     max-width: 620px;
     margin: 0;
     color: var(--muted);
-    font-size: clamp(15px, 1.4vw, 18px);
+    font-size: clamp(16px, 1.4vw, 18px);
     line-height: 1.75;
 }
 
@@ -382,7 +383,7 @@ video {
     border-radius: 8px;
     background: var(--tag-background);
     color: var(--tag-ink);
-    font-size: 10px;
+    font-size: 11px;
     line-height: 1.35;
 }
 
@@ -468,7 +469,7 @@ video {
 .window-filename {
     overflow: hidden;
     color: var(--meta);
-    font-size: 10px;
+    font-size: 11px;
     text-align: center;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -484,7 +485,7 @@ video {
     padding: 10px 17px 0;
     color: var(--meta);
     font-family: var(--font-mono);
-    font-size: 9px;
+    font-size: 10px;
 }
 
 .editor-tab-active {
@@ -505,7 +506,7 @@ video {
     margin: 0;
     color: var(--ink);
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: 12px;
     line-height: 1.9;
     tab-size: 2;
 }
@@ -566,7 +567,7 @@ video {
     padding: 15px 18px 19px;
     color: var(--terminal-ink);
     font-family: var(--font-mono);
-    font-size: 10px;
+    font-size: 11px;
     line-height: 1.8;
 }
 
@@ -629,7 +630,7 @@ video {
 }
 
 .portrait-sticker .window-filename {
-    font-size: 8px;
+    font-size: 9px;
 }
 
 .portrait-image {
@@ -683,7 +684,7 @@ video {
     padding-right: 32px;
     color: #ffd3e3;
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 500;
     letter-spacing: .16em;
     white-space: nowrap;
@@ -722,7 +723,7 @@ video {
     -webkit-backdrop-filter: blur(12px);
     backdrop-filter: blur(12px);
     color: var(--meta);
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 500;
     letter-spacing: .12em;
     text-transform: uppercase;
@@ -741,13 +742,13 @@ video {
     max-width: 390px;
     margin: 0;
     color: var(--muted);
-    font-size: 14px;
+    font-size: 15px;
     line-height: 1.7;
 }
 
 .terminal-content .experience-empty {
     color: var(--terminal-ink);
-    font-size: 11px;
+    font-size: 12px;
     line-height: 1.8;
 }
 
@@ -773,7 +774,7 @@ video {
     margin: 0;
     color: #fff0f5;
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 500;
 }
 
@@ -786,7 +787,7 @@ video {
     grid-column: 1;
     margin: -8px 0 0 19px;
     color: var(--terminal-prompt);
-    font-size: 11px;
+    font-size: 12px;
 }
 
 .git-lines {
@@ -796,7 +797,7 @@ video {
     gap: 7px;
     margin: 0;
     color: #f8deea;
-    font-size: 10px;
+    font-size: 11px;
 }
 
 .git-line {
@@ -856,14 +857,14 @@ video {
 .experience-photo-placeholder {
     color: rgba(152, 98, 127, .7);
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: 12px;
 }
 
 .experience-photos figcaption {
     padding: 11px 5px 3px;
     color: var(--muted);
     font-family: var(--font-mono);
-    font-size: 9px;
+    font-size: 10px;
 }
 
 .filter-bar {
@@ -887,7 +888,7 @@ video {
     padding: 0 10px;
     color: var(--meta);
     font-family: var(--font-mono);
-    font-size: 9px;
+    font-size: 10px;
     white-space: nowrap;
 }
 
@@ -899,7 +900,7 @@ video {
     background: transparent;
     color: var(--muted);
     cursor: pointer;
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 500;
     transition: color 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
 }
@@ -1104,7 +1105,7 @@ video {
     min-width: 42px;
     color: var(--meta);
     font-family: var(--font-mono);
-    font-size: 10px;
+    font-size: 11px;
     text-align: center;
 }
 
@@ -1150,7 +1151,7 @@ video {
 }
 
 .project-caption .project-description {
-    font-size: 12px;
+    font-size: 13px;
 }
 
 .project-meta {
@@ -1160,7 +1161,7 @@ video {
     gap: 8px;
     margin-bottom: 9px;
     color: var(--meta);
-    font-size: 9px;
+    font-size: 10px;
 }
 
 .project-title {
@@ -1175,21 +1176,21 @@ video {
 .project-org {
     margin: 6px 0 0;
     color: var(--rose);
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 700;
 }
 
 .project-description {
     margin: 12px 0 0;
     color: var(--muted);
-    font-size: 13px;
+    font-size: 14px;
     line-height: 1.7;
 }
 
 .project-tools {
     margin: 13px 0 0;
     color: var(--meta);
-    font-size: 10px;
+    font-size: 11px;
     line-height: 1.6;
 }
 
@@ -1200,7 +1201,7 @@ video {
     gap: 8px;
     margin-top: 12px;
     color: var(--rose);
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 700;
 }
 
@@ -1215,7 +1216,7 @@ video {
     background: var(--glass-background);
     box-shadow: var(--glass-shadow);
     color: var(--muted);
-    font-size: 13px;
+    font-size: 14px;
     line-height: 1.7;
 }
 
@@ -1271,19 +1272,19 @@ video {
 
 .credentials-card li strong {
     color: var(--ink);
-    font-size: 12px;
+    font-size: 13px;
 }
 
 .credentials-card li span {
     color: var(--muted);
-    font-size: 11px;
+    font-size: 12px;
     line-height: 1.5;
 }
 
 .skills-copy p,
 .about-copy p {
     color: var(--muted);
-    font-size: 14px;
+    font-size: 15px;
     line-height: 1.75;
 }
 
@@ -1297,7 +1298,7 @@ video {
     overflow: auto;
     padding: 18px 22px 22px;
     color: var(--ink);
-    font-size: 11px;
+    font-size: 12px;
 }
 
 .json-key {
@@ -1311,7 +1312,7 @@ video {
 .skills-empty {
     padding: 20px 22px 24px;
     color: var(--muted);
-    font-size: 13px;
+    font-size: 14px;
     line-height: 1.7;
 }
 
@@ -1340,7 +1341,7 @@ video {
 
 .contact-line {
     color: #fff0f5;
-    font-size: 10px;
+    font-size: 11px;
     line-height: 1.7;
     overflow-wrap: anywhere;
 }
@@ -1397,7 +1398,7 @@ video {
 .footer-bottom small,
 .footer-bottom a {
     font-family: var(--font-mono);
-    font-size: 10px;
+    font-size: 11px;
 }
 
 .footer-bottom a:hover {
@@ -1552,7 +1553,7 @@ body {
 
 .nav-bar { min-height: 66px; border-radius: 999px; padding-inline: 22px; }
 .brand-name { color: var(--text); font-weight: 800; }
-.nav-links a { color: #5a2347; font-size: 10px; }
+.nav-links a { color: #5a2347; font-size: 11px; }
 .nav-links a:hover, .nav-links a:focus-visible { color: var(--neon); }
 
 .button { border-radius: 999px; transition: transform .25s ease, box-shadow .25s ease; }
@@ -1677,7 +1678,7 @@ body {
 @media (max-width: 480px) {
     .site-shell { width: calc(100% - 28px); }
     .nav-bar { min-height: 58px; padding: 8px 12px; }
-    .nav-actions .button { min-height: 38px; padding-inline: 12px; font-size: 11px; }
+    .nav-actions .button { min-height: 38px; padding-inline: 12px; font-size: 12px; }
     .hero-title { font-size: clamp(3rem, 15vw, 4.5rem); }
     .workspace-stage { padding-bottom: 120px; }
     .section-block { margin-top: 44px; }
@@ -1962,7 +1963,7 @@ body {
 .hero-intro { max-width: 550px; font-size: clamp(.95rem, 1.15vw, 1.08rem); line-height: 1.6; }
 .hero-actions { margin-top: 22px; }
 .hero-actions .button { min-height: 42px; padding-inline: 18px; }
-.nav-actions .button-dark { min-height: 34px; border: 0; padding-inline: 8px; background: transparent; color: #6b2a55; box-shadow: none; font-size: 10px; }
+.nav-actions .button-dark { min-height: 34px; border: 0; padding-inline: 8px; background: transparent; color: #6b2a55; box-shadow: none; font-size: 11px; }
 .nav-actions .button-dark:hover { background: rgba(255,255,255,.45); }
 
 .workspace-stage { padding: 18px 6px 390px 4px; perspective: 1300px; }
@@ -1975,7 +1976,7 @@ body {
 .editor-window .window-bar { min-height: 38px; }
 .editor-window .editor-tabs { display: none; }
 .editor-window .code-scroll { padding: 15px 17px 18px; }
-.editor-window .code-scroll pre { color: #ffe3f1; font-size: clamp(9px, .78vw, 11px); line-height: 1.75; }
+.editor-window .code-scroll pre { color: #ffe3f1; font-size: clamp(10px, .78vw, 11px); line-height: 1.75; }
 .editor-window .code-line-number { color: rgba(255,225,240,.44); }
 .editor-window .window-dots i:nth-child(1) { background: var(--hot); }
 .editor-window .window-dots i:nth-child(2) { background: var(--neon); }
@@ -1989,13 +1990,13 @@ body {
     border-color: rgba(255,46,147,.52);
     border-radius: 16px;
     box-shadow: 0 16px 38px rgba(43,10,36,.25), 0 0 22px rgba(255,46,147,.16);
-    font-size: 9px;
+    font-size: 10px;
     transform: rotate(-2deg);
     transition: transform .3s ease, box-shadow .3s ease;
 }
 .hero-terminal:hover { transform: translateY(-5px) rotate(0); box-shadow: 0 20px 44px rgba(43,10,36,.3), 0 0 28px rgba(255,46,147,.24); }
 .hero-terminal .window-bar { min-height: 30px; }
-.hero-terminal .terminal-content { padding: 10px 12px; font-size: 8px; }
+.hero-terminal .terminal-content { padding: 10px 12px; font-size: 9px; }
 
 .portrait-sticker {
     right: -9px;
@@ -2027,7 +2028,7 @@ body {
     background: linear-gradient(135deg, rgba(255,255,255,.9), rgba(255,255,255,.65));
     box-shadow: 0 10px 28px rgba(255,46,147,.2), inset 0 1px 0 #fff;
     color: var(--text);
-    font: 600 10px var(--font-mono);
+    font: 600 11px var(--font-mono);
     -webkit-backdrop-filter: blur(14px);
     backdrop-filter: blur(14px);
     animation: sticker-bob 5s ease-in-out infinite;
@@ -2055,7 +2056,7 @@ body {
     .workspace-stage { padding: 14px 0 320px; }
     .hero-terminal { left: -10px; width: 72%; }
     .portrait-sticker { right: -8px; bottom: 0; width: 380px; height: 380px; }
-    .hero-sticker { padding: 7px 9px; font-size: 8px; }
+    .hero-sticker { padding: 7px 9px; font-size: 9px; }
     .hero-sticker--stack { left: -12px; bottom: 60px; }
 }
 .projects-section .section-title {
@@ -2137,13 +2138,13 @@ body {
     }
 
     .nav-links a {
-        font-size: 9px;
+        font-size: 10px;
     }
 
     .nav-actions .button {
         min-height: 40px;
         padding-inline: 11px;
-        font-size: 11px;
+        font-size: 12px;
     }
 
     .hero-section {
@@ -2156,7 +2157,7 @@ body {
     }
 
     .hero-intro {
-        font-size: 15px;
+        font-size: 16px;
     }
 
     .workspace-stage {
@@ -2176,7 +2177,7 @@ body {
     }
 
     .code-scroll pre {
-        font-size: 9px;
+        font-size: 10px;
     }
 
     .section-head {
