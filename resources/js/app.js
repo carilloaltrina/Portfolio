@@ -99,18 +99,9 @@ const initialiseCertificateCarousel = () => {
         const photoThemes = ['ai', 'security', 'database'];
         slides.forEach((slide, slideIndex) => {
             const title = slide.querySelector('strong')?.textContent?.trim() || '';
-            const issuerAndYear = slide.querySelector('span')?.textContent?.trim() || '';
-            const yearMatch = issuerAndYear.match(/(20\d{2})\s*$/);
-            const year = yearMatch?.[1] || '';
-            const issuer = yearMatch
-                ? issuerAndYear.slice(0, yearMatch.index).replace(/[\s\W]+$/u, '')
-                : issuerAndYear;
             const photo = document.createElement('div');
             const content = document.createElement('div');
-            const yearChip = document.createElement('span');
             const titleHeading = document.createElement('h4');
-            const tearLine = document.createElement('div');
-            const issuerText = document.createElement('p');
 
             slide.className = `certificate-ticket certificate-ticket--${slideIndex + 1}`;
             slide.classList.add('glass-card');
@@ -119,6 +110,7 @@ const initialiseCertificateCarousel = () => {
             slide.setAttribute('role', 'group');
             slide.setAttribute('aria-roledescription', 'slide');
             slide.setAttribute('aria-label', `Certificate ${slideIndex + 1} of ${slides.length}`);
+            slide.tabIndex = 0;
             slide.addEventListener('pointermove', (event) => {
                 if (event.pointerType !== 'mouse') {
                     return;
@@ -139,14 +131,8 @@ const initialiseCertificateCarousel = () => {
             photo.replaceChildren(certificateImage);
             photo.setAttribute('aria-hidden', 'false');
             content.className = 'certificate-card-content';
-            yearChip.className = 'certificate-year';
-            yearChip.textContent = year;
             titleHeading.textContent = title;
-            tearLine.className = 'certificate-tear-line';
-            tearLine.setAttribute('aria-hidden', 'true');
-            issuerText.className = 'certificate-issuer';
-            issuerText.textContent = issuer;
-            content.append(yearChip, titleHeading, tearLine, issuerText);
+            content.append(titleHeading);
             slide.replaceChildren(photo, content);
         });
 
@@ -197,6 +183,7 @@ const initialiseCertificateCarousel = () => {
                 slide.style.zIndex = String(10 - distance);
                 slide.setAttribute('aria-hidden', String(distance > 0));
                 slide.inert = distance > 0;
+                slide.tabIndex = distance === 0 ? 0 : -1;
                 dotButtons[slideIndex].setAttribute('aria-current', String(slideIndex === activeIndex));
             });
         };

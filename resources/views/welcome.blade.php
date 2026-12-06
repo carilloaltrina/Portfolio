@@ -476,7 +476,6 @@
                                                     data-certificate-image-alt="{{ $certificateAsset->alt_text ?: 'Certificate image' }}"
                                                 >
                                                     <strong>{{ $certificateAsset->caption ?: 'Certificate image '.$loop->iteration }}</strong>
-                                                    <span>Certificate document</span>
                                                 </li>
                                             @endif
                                         @endforeach
