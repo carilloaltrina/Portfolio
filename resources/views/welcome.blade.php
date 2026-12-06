@@ -578,6 +578,18 @@
                                 <li><strong>Introduction to SQL &amp; MongoDB</strong><span>Simplilearn · 2024</span></li>
                             </ul>
                         </x-glass-card>
+                        @if ($certificateAssets->isNotEmpty())
+                            <div class="certificate-image-gallery" aria-label="Certificate images">
+                                @foreach ($certificateAssets as $certificateAsset)
+                                    @if ($certificateAsset->public_url)
+                                        <a class="certificate-image-card" href="{{ $certificateAsset->public_url }}" target="_blank" rel="noreferrer" aria-label="Open {{ $certificateAsset->alt_text ?: 'certificate image' }}">
+                                            <img src="{{ $certificateAsset->public_url }}" alt="{{ $certificateAsset->alt_text ?: 'Certificate image' }}" loading="lazy" decoding="async">
+                                            @if ($certificateAsset->caption)<span>{{ $certificateAsset->caption }}</span>@endif
+                                        </a>
+                                    @endif
+                                @endforeach
+                            </div>
+                        @endif
                     </div>
                 </section>
 

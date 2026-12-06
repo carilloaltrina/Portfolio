@@ -2,10 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\CertificateAsset;
 use App\Models\Project;
 use App\Models\Skill;
 use App\Models\WorkExperience;
 use Illuminate\Contracts\View\View;
+use Illuminate\Support\Facades\Schema;
 
 class PortfolioController extends Controller
 {
@@ -26,6 +28,9 @@ class PortfolioController extends Controller
                 : collect(),
             'skills' => $supabaseDatabaseIsConfigured
                 ? Skill::query()->where('is_visible', true)->orderBy('category')->orderBy('sort_order')->get()->groupBy('category')
+                : collect(),
+            'certificateAssets' => $supabaseDatabaseIsConfigured && Schema::hasTable('certificate_assets')
+                ? CertificateAsset::query()->where('is_visible', true)->orderBy('sort_order')->get()
                 : collect(),
             'portfolioEmail' => config('services.portfolio.email'),
             'portfolioPhone' => config('services.portfolio.phone'),
