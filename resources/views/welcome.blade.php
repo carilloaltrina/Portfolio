@@ -449,7 +449,11 @@
                                                 @endphp
                                                     @if ($asset->asset_type === 'video')
                                                 <figure class="project-image-tile project-carousel-video" data-carousel-slide data-project-card data-project-category="{{ $projectFilterCategories }}" aria-label="Video {{ $loop->iteration }} of {{ $loop->count }}">
+                                                        @if ($asset->drive_embed_url)
+                                                            <iframe data-drive-video data-drive-video-url="{{ $asset->drive_embed_url }}" src="about:blank" title="{{ $asset->alt_text ?: $project->title }}" allow="autoplay; encrypted-media" allowfullscreen loading="lazy"></iframe>
+                                                        @else
                                                         <video controls muted playsinline preload="metadata" aria-label="{{ $asset->alt_text ?: $project->title }}"><source src="{{ $asset->public_url }}" type="video/mp4"></video>
+                                                        @endif
                                                         @if ($asset->caption)<figcaption>{{ $asset->caption }}</figcaption>@endif
                                                 </figure>
                                                     @else

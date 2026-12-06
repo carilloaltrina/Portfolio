@@ -528,8 +528,9 @@ const initialiseProjectCarousels = () => {
         const slideWidths = () => slides.map((slide) => {
             const image = slide.querySelector('img');
             const video = slide.querySelector('video');
-            const sourceWidth = image?.naturalWidth || video?.videoWidth || Number(image?.getAttribute('width')) || 1;
-            const sourceHeight = image?.naturalHeight || video?.videoHeight || Number(image?.getAttribute('height')) || 1;
+            const driveVideo = slide.querySelector('[data-drive-video]');
+            const sourceWidth = image?.naturalWidth || video?.videoWidth || (driveVideo ? 16 : Number(image?.getAttribute('width')) || 1);
+            const sourceHeight = image?.naturalHeight || video?.videoHeight || (driveVideo ? 9 : Number(image?.getAttribute('height')) || 1);
 
             return stageHeight() * sourceWidth / sourceHeight;
         });
@@ -564,6 +565,10 @@ const initialiseProjectCarousels = () => {
                 if (video) {
                     video.style.height = `${stageHeight()}px`;
                 }
+                const driveVideo = slide.querySelector('[data-drive-video]');
+                if (driveVideo) {
+                    driveVideo.style.height = `${stageHeight()}px`;
+                }
             });
         };
 
@@ -571,11 +576,25 @@ const initialiseProjectCarousels = () => {
         const syncActiveVideoPlayback = () => {
             slides.forEach((slide, slideIndex) => {
                 const video = slide.querySelector('video');
+                const driveVideo = slide.querySelector('[data-drive-video]');
+                if (!video && !driveVideo) {
+                    return;
+                }
+
+                const isActiveAndVisible = carouselIsVisible && slideIndex === activeIndex;
+
+                if (driveVideo) {
+                    const embedUrl = isActiveAndVisible ? driveVideo.dataset.driveVideoUrl : 'about:blank';
+                    if (driveVideo.src !== embedUrl) {
+                        driveVideo.src = embedUrl;
+                    }
+                }
+
                 if (!video) {
                     return;
                 }
 
-                if (carouselIsVisible && !reduceMotion && slideIndex === activeIndex) {
+                if (isActiveAndVisible && !reduceMotion) {
                     video.muted = true;
                     video.playsInline = true;
                     video.play().catch(() => {});
@@ -603,7 +622,7 @@ const initialiseProjectCarousels = () => {
                 const isActive = slideIndex === activeIndex;
                 const image = slide.querySelector('img');
 
-                const mediaLabel = slide.querySelector('video') ? 'Video' : 'Image';
+                const mediaLabel = slide.querySelector('video, [data-drive-video]') ? 'Video' : 'Image';
                 slide.setAttribute('aria-label', `${mediaLabel} ${slideIndex + 1} of ${slides.length}`);
                 slide.setAttribute('aria-hidden', String(Math.abs(slideIndex - activeIndex) > 2));
                 slide.inert = Math.abs(slideIndex - activeIndex) > 2;

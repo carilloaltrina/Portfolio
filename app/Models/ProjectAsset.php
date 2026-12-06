@@ -16,6 +16,10 @@ class ProjectAsset extends Model
 
     public function getPublicUrlAttribute(): ?string
     {
+        if ($this->getDriveEmbedUrlAttribute() !== null) {
+            return $this->storage_path;
+        }
+
         $supabaseUrl = config('services.supabase.url');
         $bucket = $this->asset_type === 'video'
             ? config('services.supabase.video_storage_bucket')
@@ -28,5 +32,20 @@ class ProjectAsset extends Model
         $encodedPath = implode('/', array_map('rawurlencode', explode('/', $this->storage_path)));
 
         return rtrim($supabaseUrl, '/').'/storage/v1/object/public/'.rawurlencode($bucket).'/'.$encodedPath;
+    }
+
+    public function getDriveEmbedUrlAttribute(): ?string
+    {
+        if ($this->asset_type !== 'video') {
+            return null;
+        }
+
+        $drivePath = parse_url($this->storage_path, PHP_URL_PATH);
+
+        if (! is_string($drivePath) || preg_match('~^/file/d/([A-Za-z0-9_-]+)/(?:view|preview)?$~', $drivePath, $matches) !== 1) {
+            return null;
+        }
+
+        return 'https://drive.google.com/file/d/'.$matches[1].'/preview';
     }
 }

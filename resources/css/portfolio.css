@@ -1029,7 +1029,8 @@ video {
 }
 
 .project-carousel-slide img,
-.project-carousel-video video {
+.project-carousel-video video,
+.project-carousel-video iframe {
     display: block;
     width: auto;
     height: 100%;
@@ -1041,6 +1042,11 @@ video {
     background: transparent;
     box-shadow: none;
     object-fit: initial;
+}
+
+.project-carousel-video iframe {
+    aspect-ratio: 16 / 9;
+    border-radius: 0;
 }
 
 .project-carousel-single .project-carousel-viewport {
@@ -1112,7 +1118,8 @@ video {
 }
 
 .project-carousel-enhanced .project-carousel-slide img,
-.project-carousel-enhanced .project-carousel-video video {
+.project-carousel-enhanced .project-carousel-video video,
+.project-carousel-enhanced .project-carousel-video iframe {
     width: auto;
     height: 100%;
     max-width: none;
@@ -1637,7 +1644,7 @@ body {
 .filter-button[aria-pressed="true"] { border-color: var(--hot); color: #fff; background: linear-gradient(110deg, var(--hot), var(--mag)); box-shadow: 0 8px 25px rgba(255,46,147,.35); }
 .project-carousel-viewport { perspective: 1500px !important; }
 .project-carousel-slide { border-radius: 12px; }
-.project-carousel-enhanced .project-carousel-slide img, .project-carousel-enhanced .project-carousel-video video { border-radius: 12px; box-shadow: 0 16px 44px rgba(255,46,147,.32); object-fit: cover; }
+.project-carousel-enhanced .project-carousel-slide img, .project-carousel-enhanced .project-carousel-video video, .project-carousel-enhanced .project-carousel-video iframe { border-radius: 12px; box-shadow: 0 16px 44px rgba(255,46,147,.32); object-fit: cover; }
 .project-carousel-controls { right: 12px; bottom: 12px; }
 .project-carousel-button { border: 1px solid var(--glass-border); border-radius: 12px; color: var(--text); background: rgba(255,255,255,.78); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
 .project-carousel-status { color: var(--text); background: rgba(255,255,255,.82); }
