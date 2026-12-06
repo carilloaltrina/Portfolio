@@ -2275,6 +2275,14 @@ body {
     .site-shell { width: calc(100% - 28px); }
 }
 
+.experience-section {
+    border: 1px solid rgba(255, 255, 255, .72);
+    border-radius: 28px;
+    background: rgba(255, 255, 255, .38);
+    box-shadow: 0 18px 54px rgba(116, 71, 105, .08), inset 0 1px 0 rgba(255, 255, 255, .82);
+    -webkit-backdrop-filter: blur(18px) saturate(130%);
+    backdrop-filter: blur(18px) saturate(130%);
+}
 .experience-section .section-title { color: var(--peach); }
 .experience-section .section-title .title-outline { -webkit-text-stroke-color: var(--hot); }
 
