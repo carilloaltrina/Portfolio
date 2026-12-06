@@ -74,6 +74,7 @@ const initialiseCertificateCarousel = () => {
     document.querySelectorAll('.credentials-card ul').forEach((track) => {
         const carousel = document.createElement('div');
         const slides = [...track.querySelectorAll('li')];
+        const certificateImageSources = [...track.parentElement.querySelectorAll('[data-certificate-image-source]')];
         const previousButton = document.createElement('button');
         const nextButton = document.createElement('button');
         const controls = document.createElement('div');
@@ -86,6 +87,20 @@ const initialiseCertificateCarousel = () => {
         if (!slides.length || !track.parentElement) {
             return;
         }
+
+        certificateImageSources.forEach((source) => {
+            const imageSlide = document.createElement('li');
+            const title = document.createElement('strong');
+            const caption = document.createElement('span');
+
+            title.textContent = source.dataset.certificateImageCaption || 'Certificate image';
+            caption.textContent = 'Certificate document';
+            imageSlide.dataset.certificateImageUrl = source.dataset.certificateImageUrl;
+            imageSlide.dataset.certificateImageAlt = source.dataset.certificateImageAlt || title.textContent;
+            imageSlide.append(title, caption);
+            track.append(imageSlide);
+            slides.push(imageSlide);
+        });
 
         carousel.className = 'certificate-carousel';
         carousel.setAttribute('data-certificate-carousel', '');
@@ -132,6 +147,16 @@ const initialiseCertificateCarousel = () => {
             }, { passive: true });
             photo.className = `certificate-photo certificate-photo--${photoThemes[slideIndex % photoThemes.length]}`;
             photo.setAttribute('aria-hidden', 'true');
+            if (slide.dataset.certificateImageUrl) {
+                const certificateImage = document.createElement('img');
+                photo.classList.add('certificate-photo--document');
+                certificateImage.src = slide.dataset.certificateImageUrl;
+                certificateImage.alt = slide.dataset.certificateImageAlt || title;
+                certificateImage.loading = 'lazy';
+                certificateImage.decoding = 'async';
+                photo.replaceChildren(certificateImage);
+                photo.setAttribute('aria-hidden', 'false');
+            }
             content.className = 'certificate-card-content';
             yearChip.className = 'certificate-year';
             yearChip.textContent = year;

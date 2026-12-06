@@ -577,19 +577,21 @@
                                 <li><strong>Cyber Threat Monitoring Level 1</strong><span>Blue Phenix Skills Training Center Corp. · 2026</span></li>
                                 <li><strong>Introduction to SQL &amp; MongoDB</strong><span>Simplilearn · 2024</span></li>
                             </ul>
+                            @if ($certificateAssets->isNotEmpty())
+                                <div class="certificate-image-sources" hidden>
+                                    @foreach ($certificateAssets as $certificateAsset)
+                                        @if ($certificateAsset->public_url)
+                                            <span
+                                                data-certificate-image-source
+                                                data-certificate-image-url="{{ $certificateAsset->public_url }}"
+                                                data-certificate-image-alt="{{ $certificateAsset->alt_text ?: 'Certificate image' }}"
+                                                data-certificate-image-caption="{{ $certificateAsset->caption ?: 'Certificate image' }}"
+                                            ></span>
+                                        @endif
+                                    @endforeach
+                                </div>
+                            @endif
                         </x-glass-card>
-                        @if ($certificateAssets->isNotEmpty())
-                            <div class="certificate-image-gallery" aria-label="Certificate images">
-                                @foreach ($certificateAssets as $certificateAsset)
-                                    @if ($certificateAsset->public_url)
-                                        <a class="certificate-image-card" href="{{ $certificateAsset->public_url }}" target="_blank" rel="noreferrer" aria-label="Open {{ $certificateAsset->alt_text ?: 'certificate image' }}">
-                                            <img src="{{ $certificateAsset->public_url }}" alt="{{ $certificateAsset->alt_text ?: 'Certificate image' }}" loading="lazy" decoding="async">
-                                            @if ($certificateAsset->caption)<span>{{ $certificateAsset->caption }}</span>@endif
-                                        </a>
-                                    @endif
-                                @endforeach
-                            </div>
-                        @endif
                     </div>
                 </section>
 
