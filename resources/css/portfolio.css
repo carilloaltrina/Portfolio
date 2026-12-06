@@ -1968,7 +1968,7 @@ body {
 .nav-actions .button-dark { min-height: 34px; border: 0; padding-inline: 8px; background: transparent; color: #6b2a55; box-shadow: none; font-size: 10px; }
 .nav-actions .button-dark:hover { background: rgba(255,255,255,.45); }
 
-.workspace-stage { padding: 18px 6px 150px 4px; perspective: 1300px; }
+.workspace-stage { padding: 18px 6px 390px 4px; perspective: 1300px; }
 .editor-window {
     z-index: 2;
     border-radius: 18px;
@@ -2002,9 +2002,9 @@ body {
 
 .portrait-sticker {
     right: -9px;
-    bottom: 218px;
-    width: 92px;
-    height: 92px;
+    bottom: 0;
+    width: 460px;
+    height: 460px;
     padding: 4px;
     overflow: hidden;
     border: 2px solid rgba(255,255,255,.9);
@@ -2038,7 +2038,7 @@ body {
 }
 .hero-sticker:hover { transform: translateY(-5px) scale(1.06); box-shadow: 0 0 24px rgba(255,46,147,.4); }
 .hero-sticker--grad { top: 0; right: -2px; animation-delay: -1.6s; }
-.hero-sticker--stack { bottom: 220px; left: -20px; animation-delay: -3.2s; }
+.hero-sticker--stack { bottom: 76px; left: -20px; animation-delay: -3.2s; }
 @keyframes sticker-bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -8px; } }
 
 .hero-marquee { margin: 0 0 46px; }
@@ -2055,11 +2055,11 @@ body {
         padding-block: 22px 28px;
     }
     .hero-title { font-size: clamp(3.2rem, 7.5vw, 4.3rem); }
-    .workspace-stage { padding-inline: 0; padding-bottom: 130px; }
+    .workspace-stage { padding: 14px 0 320px; }
     .hero-terminal { left: -10px; width: 72%; }
-    .portrait-sticker { right: -8px; bottom: 174px; width: 76px; height: 76px; }
+    .portrait-sticker { right: -8px; bottom: 0; width: 380px; height: 380px; }
     .hero-sticker { padding: 7px 9px; font-size: 8px; }
-    .hero-sticker--stack { left: -12px; bottom: 176px; }
+    .hero-sticker--stack { left: -12px; bottom: 60px; }
 }
 .projects-section .section-title {
     color: transparent;
@@ -2071,11 +2071,11 @@ body {
     .hero-section { min-height: 0; padding-block: 34px 50px; }
     .hero-title { max-width: 8ch; font-size: clamp(3.25rem, 14vw, 4.5rem); }
     .hero-outline { white-space: nowrap; }
-    .workspace-stage { width: min(100%, 520px); padding: 14px 0 154px; }
+    .workspace-stage { width: min(100%, 520px); padding: 14px 0 310px; }
     .hero-terminal { left: -4px; bottom: 0; width: 66%; }
-    .portrait-sticker { right: 0; bottom: 218px; width: 74px; height: 74px; }
+    .portrait-sticker { right: 0; bottom: 0; width: min(370px, 100vw); height: min(370px, 100vw); }
     .hero-sticker--grad { right: 1px; top: 0; }
-    .hero-sticker--stack { left: 0; bottom: 220px; }
+    .hero-sticker--stack { left: 0; bottom: 54px; }
     .hero-marquee { margin-bottom: 28px; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -2250,4 +2250,22 @@ body {
         scroll-behavior: auto !important;
         transition-duration: .01ms !important;
     }
+}
+
+/* Keep the enlarged portrait within the hero at tablet and phone widths. */
+@media (min-width: 641px) and (max-width: 1100px) {
+    .hero-section { min-height: 0; grid-template-columns: minmax(0, 1fr); gap: 18px; }
+    .workspace-stage { width: min(100%, 700px); margin-inline: auto; padding: 14px 0 320px; }
+    .portrait-sticker { right: 0; bottom: 0; width: 380px; height: 380px; }
+    .hero-sticker--stack { bottom: 60px; }
+}
+
+@media (max-width: 640px) {
+    .hero-section { min-height: 0; grid-template-columns: minmax(0, 1fr); padding-block: 34px 50px; }
+    .hero-title { max-width: none; font-size: clamp(3.25rem, 14vw, 4.5rem); }
+    .workspace-stage { width: min(100%, 520px); margin-inline: auto; padding: 14px 0 310px; }
+    .hero-terminal { left: -4px; bottom: 0; width: 66%; }
+    .portrait-sticker { right: 0; bottom: 0; width: min(370px, 100%); height: auto; aspect-ratio: 1; }
+    .hero-sticker--grad { top: 0; right: 1px; }
+    .hero-sticker--stack { bottom: 54px; left: 0; }
 }
