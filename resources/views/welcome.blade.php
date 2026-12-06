@@ -124,8 +124,7 @@
                             <p class="section-kicker">01 / career</p>
                             <h2 class="section-title" id="experience-title">Work <span class="title-outline">&amp; experience.</span></h2>
                         </div>
-                        <p class="section-note">A running log of the places, people, and responsibilities that shaped how I work.</p>
-                    </div>
+                                      </div>
 
                     <x-terminal-block filename="career path" data-reveal>
                         @if ($experiences->isEmpty())
