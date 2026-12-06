@@ -503,6 +503,7 @@ const initialiseProjectCarousels = () => {
         const DEPTH_STEP = 110;
         const ROTATE_DEG = 16;
         const OVERLAP = 0.66;
+        const leftBias = () => Math.min(viewport.clientWidth * 0.08, 110);
         const DESKTOP_STAGE_HEIGHT = 500;
         const MOBILE_STAGE_HEIGHT = 350;
         const clamp = (index) => Math.max(0, Math.min(index, slides.length - 1));
@@ -642,6 +643,7 @@ const initialiseProjectCarousels = () => {
             const widths = slideWidths();
             const centers = centersForWidths(widths);
             const activeCenter = centerAt(animatedPosition, centers);
+            const horizontalShift = leftBias();
 
             slides.forEach((slide, slideIndex) => {
                 const distance = slideIndex - animatedPosition;
@@ -651,7 +653,7 @@ const initialiseProjectCarousels = () => {
                 const horizontalOffset = centers[slideIndex] - activeCenter;
 
                 slide.style.height = `${stageHeight()}px`;
-                slide.style.transform = `translate3d(calc(-50% + ${horizontalOffset}px), 0, ${-depth * DEPTH_STEP}px) rotateY(${rotation}deg) scale(${scale})`;
+                slide.style.transform = `translate3d(calc(-50% + ${horizontalOffset - horizontalShift}px), 0, ${-depth * DEPTH_STEP}px) rotateY(${rotation}deg) scale(${scale})`;
                 slide.style.opacity = depth < .5 ? '1' : depth < 1.5 ? '.62' : depth < 2.5 ? '.28' : '0';
                 slide.style.zIndex = String(100 - Math.round(depth * 10));
             });
