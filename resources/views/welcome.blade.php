@@ -321,6 +321,29 @@
                             'https://wxhbpfwxwdpwvfqsnjyu.supabase.co/storage/v1/object/public/portfolio_videos/bluemira-vid/Videos2026-11-23_180724_393.mp4',
                             'https://wxhbpfwxwdpwvfqsnjyu.supabase.co/storage/v1/object/public/portfolio_videos/bluemira-vid/Videos2026-11-24_175535_173.mp4',
                         ];
+                        $bluemiraImages = [
+                            [
+                                'url' => 'https://wxhbpfwxwdpwvfqsnjyu.supabase.co/storage/v1/object/public/portfolio_images/bluemira/600fcf8b-2558-4b96-bfa6-78576a10ffd4.png',
+                                'alt' => 'Bluemira Jewelry image 1.',
+                                'caption' => 'Bluemira Jewelry image 1',
+                                'width' => null,
+                                'height' => null,
+                            ],
+                            [
+                                'url' => 'https://wxhbpfwxwdpwvfqsnjyu.supabase.co/storage/v1/object/public/portfolio_images/bluemira/aec48c59-0616-4964-9f1e-a5d215f302d6.png',
+                                'alt' => 'Bluemira Jewelry image 2.',
+                                'caption' => 'Bluemira Jewelry image 2',
+                                'width' => null,
+                                'height' => null,
+                            ],
+                            [
+                                'url' => 'https://wxhbpfwxwdpwvfqsnjyu.supabase.co/storage/v1/object/public/portfolio_images/bluemira/f2457755-e126-4068-9ae9-51b7e4e174df.png',
+                                'alt' => 'Bluemira Jewelry image 3.',
+                                'caption' => 'Bluemira Jewelry image 3',
+                                'width' => null,
+                                'height' => null,
+                            ],
+                        ];
                     @endphp
 
                     @if (! $supabaseDatabaseIsConfigured || $projects->isEmpty())
@@ -488,6 +511,7 @@
                                         <x-project-screenshot-gallery :screenshots="$topClassScreenshots" :category="$project->category" />
                                     @endif
                                     @if ($isBluemiraProject)
+                                        <x-project-screenshot-gallery :screenshots="$bluemiraImages" :category="$project->category" />
                                         <div class="project-carousel" data-project-carousel role="region" aria-roledescription="carousel" aria-label="{{ $project->title }} videos" tabindex="0">
                                             <div class="project-carousel-viewport">
                                                 <div class="project-media-grid project-carousel-track" data-carousel-track>
