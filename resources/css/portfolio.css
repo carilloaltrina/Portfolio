@@ -1784,7 +1784,7 @@ body {
     top: 0;
     left: 50%;
     display: block !important;
-    width: min(380px, 78vw);
+    width: min(620px, 88vw);
     height: 450px;
     overflow: visible;
     padding: 0 !important;
@@ -1801,7 +1801,7 @@ body {
 .certificate-ticket[aria-hidden="true"] { pointer-events: none; }
 .certificate-photo {
     position: relative;
-    height: 190px;
+    height: 230px;
     overflow: hidden;
     border-radius: 23px 23px 0 0;
     background:
