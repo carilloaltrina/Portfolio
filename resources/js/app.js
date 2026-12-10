@@ -72,7 +72,7 @@ if (document.readyState === 'loading') {
 
 const initialiseCertificateCarousel = () => {
     document.querySelectorAll('.certificate-image-track').forEach((track) => {
-        const carousel = document.createElement('div');
+        const carousel = track.closest('[data-certificate-carousel]');
         const slides = [...track.querySelectorAll('li')];
         const previousButton = document.createElement('button');
         const nextButton = document.createElement('button');
@@ -83,11 +83,11 @@ const initialiseCertificateCarousel = () => {
         let autoplayTimer = null;
         let pointerStartX = null;
 
-        if (!slides.length || !track.parentElement) {
+        if (!carousel || !slides.length) {
             return;
         }
 
-        carousel.className = 'certificate-carousel';
+        carousel.classList.add('certificate-carousel');
         carousel.setAttribute('data-certificate-carousel', '');
         carousel.setAttribute('aria-label', 'Certificates');
         carousel.setAttribute('aria-roledescription', 'carousel');
@@ -95,24 +95,13 @@ const initialiseCertificateCarousel = () => {
         track.classList.add('certificate-track');
         track.setAttribute('data-certificate-track', '');
         track.setAttribute('aria-live', 'polite');
-        track.parentElement.insertBefore(carousel, track);
-        carousel.append(track);
 
         const photoThemes = ['ai', 'security', 'database'];
         slides.forEach((slide, slideIndex) => {
             const title = slide.querySelector('strong')?.textContent?.trim() || '';
-            const issuerAndYear = slide.querySelector('span')?.textContent?.trim() || '';
-            const yearMatch = issuerAndYear.match(/(20\d{2})\s*$/);
-            const year = yearMatch?.[1] || '';
-            const issuer = yearMatch
-                ? issuerAndYear.slice(0, yearMatch.index).replace(/[\s\W]+$/u, '')
-                : issuerAndYear;
             const photo = document.createElement('div');
             const content = document.createElement('div');
-            const yearChip = document.createElement('span');
             const titleHeading = document.createElement('h4');
-            const tearLine = document.createElement('div');
-            const issuerText = document.createElement('p');
 
             slide.className = `certificate-ticket certificate-ticket--${slideIndex + 1}`;
             slide.classList.add('glass-card');
@@ -121,6 +110,7 @@ const initialiseCertificateCarousel = () => {
             slide.setAttribute('role', 'group');
             slide.setAttribute('aria-roledescription', 'slide');
             slide.setAttribute('aria-label', `Certificate ${slideIndex + 1} of ${slides.length}`);
+            slide.tabIndex = 0;
             slide.addEventListener('pointermove', (event) => {
                 if (event.pointerType !== 'mouse') {
                     return;
@@ -141,14 +131,8 @@ const initialiseCertificateCarousel = () => {
             photo.replaceChildren(certificateImage);
             photo.setAttribute('aria-hidden', 'false');
             content.className = 'certificate-card-content';
-            yearChip.className = 'certificate-year';
-            yearChip.textContent = year;
             titleHeading.textContent = title;
-            tearLine.className = 'certificate-tear-line';
-            tearLine.setAttribute('aria-hidden', 'true');
-            issuerText.className = 'certificate-issuer';
-            issuerText.textContent = issuer;
-            content.append(yearChip, titleHeading, tearLine, issuerText);
+            content.append(titleHeading);
             slide.replaceChildren(photo, content);
         });
 
@@ -199,6 +183,7 @@ const initialiseCertificateCarousel = () => {
                 slide.style.zIndex = String(10 - distance);
                 slide.setAttribute('aria-hidden', String(distance > 0));
                 slide.inert = distance > 0;
+                slide.tabIndex = distance === 0 ? 0 : -1;
                 dotButtons[slideIndex].setAttribute('aria-current', String(slideIndex === activeIndex));
             });
         };
@@ -375,7 +360,6 @@ if (document.readyState === 'loading') {
 
 const initialiseProjectFilters = () => {
     const filterButtons = [...document.querySelectorAll('[data-project-filter]')];
-    const projectCards = [...document.querySelectorAll('[data-project-card]')];
     const projectSummaries = [...document.querySelectorAll('.project-caption[data-project-card]')];
     const emptyState = document.querySelector('[data-project-empty]');
     const resultLabel = document.querySelector('[data-project-result]');
@@ -430,32 +414,38 @@ const initialiseProjectFilters = () => {
             button.setAttribute('aria-pressed', String(button === selectedButton));
         });
 
-        projectCards.forEach((card) => {
-            const shouldShow = matchesCategory(card.dataset.projectCategory || '', category);
+        projectSummaries.forEach((summary) => {
+            const projectEntry = summary.closest('.project-entry');
+
+            if (!projectEntry) {
+                return;
+            }
+
+            const shouldShow = matchesCategory(summary.dataset.projectCategory || '', category);
 
             if (shouldShow) {
-                card.hidden = false;
-                card.setAttribute('aria-hidden', 'false');
+                projectEntry.hidden = false;
+                projectEntry.setAttribute('aria-hidden', 'false');
 
                 if (!prefersReducedMotion) {
-                    card.style.opacity = '0';
-                    card.style.transform = 'translateY(6px)';
+                    projectEntry.style.opacity = '0';
+                    projectEntry.style.transform = 'translateY(6px)';
                     requestAnimationFrame(() => {
-                        card.style.opacity = '1';
-                        card.style.transform = '';
+                        projectEntry.style.opacity = '1';
+                        projectEntry.style.transform = '';
                     });
                 }
-            } else if (!card.hidden) {
-                card.setAttribute('aria-hidden', 'true');
+            } else if (!projectEntry.hidden) {
+                projectEntry.setAttribute('aria-hidden', 'true');
 
                 if (prefersReducedMotion) {
-                    card.hidden = true;
+                    projectEntry.hidden = true;
                 } else {
-                    card.style.opacity = '0';
-                    card.style.transform = 'translateY(6px)';
+                    projectEntry.style.opacity = '0';
+                    projectEntry.style.transform = 'translateY(6px)';
                     window.setTimeout(() => {
-                        if (card.getAttribute('aria-hidden') === 'true') {
-                            card.hidden = true;
+                        if (projectEntry.getAttribute('aria-hidden') === 'true') {
+                            projectEntry.hidden = true;
                         }
                     }, 200);
                 }
