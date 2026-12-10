@@ -2308,6 +2308,88 @@ body {
 .about-contact-content .contact-actions { margin-top: 8px; }
 .about-contact-content .button-secondary { border-color: var(--glass-border); background: rgba(255,255,255,.75); color: var(--text); }
 .about-contact-content .button-secondary:hover { background: #fff; }
+
+/* Dreamy Princess palette with a calmer bento and glass finish. */
+:root {
+    --color-slate: #8e9aaf;
+    --color-lilac: #cbc0d3;
+    --color-blush: #efd3d7;
+    --color-black: #000000;
+    --color-pink: #ebcee5;
+    --page-gradient: linear-gradient(145deg, #fbf8fa 0%, #f4eef5 54%, #eef0f5 100%);
+    --ink: #292530;
+    --muted: #625e69;
+    --meta: #77717d;
+    --rose: #6d6378;
+    --rose-bright: #8e9aaf;
+    --electric-lilac: #8e9aaf;
+    --acid-lime: #ebcee5;
+    --tag-background: #f1e6ef;
+    --tag-ink: #5d5665;
+    --syntax-keyword: #8e657e;
+    --syntax-string: #65758f;
+    --syntax-comment: #8b8490;
+    --syntax-function: #766982;
+    --terminal-background: rgba(35, 34, 40, .96);
+    --terminal-ink: #f8f4f7;
+    --terminal-prompt: #ebcee5;
+    --glass-background: rgba(255, 255, 255, .58);
+    --glass-border: rgba(255, 255, 255, .86);
+    --glass-shadow: 0 1px 0 rgba(255, 255, 255, .92) inset, 0 18px 48px rgba(66, 57, 76, .10);
+}
+
+body { color: var(--ink); }
+.page-canvas { background-image: radial-gradient(rgba(142, 154, 175, .18) .7px, transparent .7px); }
+.page-canvas::before { background: #ebcee5; }
+.page-canvas::after { background: #8e9aaf; }
+.nav-bar,
+.glass-card,
+.editor-window,
+.experience-photos figure,
+.skills-window,
+.about-card,
+.git-entry,
+.project-caption,
+.credentials-card,
+.filter-button,
+.hero-badge {
+    border-color: rgba(255, 255, 255, .84);
+    background: linear-gradient(135deg, rgba(255,255,255,.78), rgba(239,211,215,.32));
+    box-shadow: var(--glass-shadow);
+    -webkit-backdrop-filter: blur(20px) saturate(135%);
+    backdrop-filter: blur(20px) saturate(135%);
+}
+.section-block {
+    padding: clamp(22px, 3vw, 40px);
+    border: 1px solid rgba(255,255,255,.62);
+    border-radius: 30px;
+    background: rgba(203,192,211,.16);
+}
+.section-block::after { color: rgba(142,154,175,.12); }
+.section-kicker, .project-tools, .git-org { color: #77717d; }
+.section-title, .hero-title { color: #292530; }
+.title-gradient, .hero-highlight { background-image: linear-gradient(115deg, #65758f, #9a7e98, #c18da7); }
+.title-outline, .hero-outline { -webkit-text-stroke-color: #8e9aaf; }
+.hero-badge { color: #514b58; }
+.button-primary { color: #fff; background: #8e9aaf; box-shadow: 0 9px 24px rgba(82,94,117,.22); }
+.button-primary:hover { background: #737f95; box-shadow: 0 12px 26px rgba(82,94,117,.25); }
+.button-dark { color: #fff; background: #252329; }
+.filter-button[aria-pressed='true'] { color: #292530; background: #ebcee5; }
+.glass-card:hover, .git-entry:hover, .credentials-card:hover, .about-card:hover, .experience-photos figure:hover, .project-caption:hover {
+    border-color: rgba(255,255,255,.96);
+    box-shadow: 0 20px 48px rgba(69,61,82,.16), inset 0 1px 0 #fff;
+}
+.glass-card::after, .git-entry::after, .project-caption::after, .credentials-card::after, .about-card::after, .experience-photos figure::after {
+    background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(235,206,229,.42), transparent 72%);
+}
+.experience-section { background: rgba(203,192,211,.2); }
+.experience-section .section-title { color: #8e9aaf; }
+.about-contact-title { background-image: linear-gradient(90deg, #65758f, #9a7e98); }
+.about-contact-content .contact-line a { color: #65758f; }
+
+@media (max-width: 640px) {
+    .section-block { padding: 20px 16px; border-radius: 24px; }
+}
 @media (max-width: 760px) {
     .about-contact-grid { grid-template-columns: minmax(0, 1fr); }
     .about-contact-content { padding: 24px 0 0; border-top: 1px solid var(--glass-border); border-left: 0; }
