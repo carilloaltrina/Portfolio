@@ -2810,3 +2810,84 @@ body { color: #22262b; background: var(--page-gradient); }
 @media (prefers-reduced-motion: reduce) {
     .floating-symbol { animation: none; }
 }
+
+/* Final readability pass: stronger symbols, clearer text contrast, larger small type. */
+.floating-symbol {
+    color: #76586a;
+    font-size: clamp(4.5rem, 8vw, 8rem);
+    opacity: .42;
+    text-shadow: 0 8px 28px rgba(34, 38, 43, .2);
+    -webkit-text-stroke: 1px rgba(118, 88, 106, .32);
+}
+.floating-symbol--spark { color: #76586a; }
+.floating-symbol--diamond { color: #a07c90; font-size: clamp(5rem, 9vw, 9rem); }
+.floating-symbol--plus { color: #76586a; font-size: clamp(3.5rem, 6vw, 6rem); }
+.floating-symbol--target { color: #76586a; }
+.floating-symbol--asterisk { color: #a07c90; }
+.floating-symbol--triangle { color: #76586a; font-size: clamp(4.5rem, 8vw, 8rem); }
+.floating-symbol--bracket { color: #76586a; font-size: clamp(3.5rem, 6vw, 6rem); }
+.floating-symbol--arrow { color: #76586a; }
+@keyframes symbol-drift {
+    0%, 100% { transform: translate3d(0, 0, 0) rotate(-10deg); }
+    50% { transform: translate3d(16px, -32px, 0) rotate(10deg); }
+}
+
+.hero-title, .section-title { color: #22262b; }
+.hero-highlight, .title-gradient, .projects-section .section-title, .about-contact-title {
+    background-image: linear-gradient(100deg, #76586a 0%, #8e6c7d 55%, #76586a 100%);
+    filter: none;
+}
+.hero-outline, .title-outline {
+    color: #f3f4f6;
+    -webkit-text-stroke-color: #76586a;
+    text-shadow: none;
+}
+.hero-intro, .section-note, .project-description, .skills-copy p,
+.credentials-card li, .git-line, .about-copy p:not(.about-lede),
+.about-contact-content .contact-line {
+    color: #39343a;
+}
+.section-kicker, .project-tools, .git-org, .experience-photos figcaption,
+.project-meta, .about-contact-content .contact-line a {
+    color: #624c59;
+}
+.hero-badge, .hero-sticker, .tag, .filter-button { color: #302a30; }
+.hero-sticker--stack { color: #51474d; }
+.nav-links a { font-size: 14px; font-weight: 700; }
+.nav-actions .button-dark { font-size: 14px; }
+.section-kicker, .project-tools, .git-org, .experience-photos figcaption,
+.project-meta, .tag, .filter-button, .hero-badge, .hero-sticker,
+.about-copy .project-org, .about-copy .project-tools,
+.about-contact-content .contact-line { font-size: 14px; }
+.hero-intro { font-size: clamp(1.05rem, 1.2vw, 1.2rem); line-height: 1.75; }
+.section-note, .project-description, .skills-copy p, .credentials-card li,
+.git-line, .about-copy p:not(.about-lede) { font-size: clamp(1rem, 1.08vw, 1.12rem); }
+.editor-window .code-scroll pre { font-size: clamp(13px, 1vw, 14px); }
+.hero-terminal .terminal-content { font-size: 13px; }
+.hero-sticker { padding: 9px 14px; }
+.experience-section .section-title { color: #eec0cf; }
+.experience-section .section-kicker, .experience-section .project-tools { color: #eec0cf; }
+.experience-section .git-title, .experience-section .git-org,
+.experience-section .git-line, .experience-section .section-note,
+.experience-section .experience-photos figcaption { color: #f3f4f6; }
+.experience-section .git-org, .experience-section .experience-photos figcaption { color: #eec0cf; }
+.experience-section .experience-photos figure {
+    border-color: rgba(238, 192, 207, .42);
+    background: #22262b;
+    color: #f3f4f6;
+}
+.experience-section .terminal-block { color: #f3f4f6; }
+.experience-section .terminal-content { color: #f3f4f6; }
+.experience-section .terminal-content .syntax-comment { color: #eec0cf; }
+
+@media (max-width: 640px) {
+    .floating-symbol { font-size: 3.75rem; opacity: .3; }
+    .floating-symbol--diamond, .floating-symbol--triangle { font-size: 4.25rem; }
+    .floating-symbol--plus, .floating-symbol--bracket { font-size: 3.25rem; }
+    .nav-links a { font-size: 13px; }
+    .section-kicker, .project-tools, .git-org, .experience-photos figcaption,
+    .project-meta, .tag, .filter-button, .hero-badge, .hero-sticker,
+    .about-copy .project-org, .about-copy .project-tools,
+    .about-contact-content .contact-line { font-size: 13px; }
+    .hero-sticker { padding: 8px 11px; }
+}
