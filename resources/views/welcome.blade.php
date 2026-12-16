@@ -27,6 +27,16 @@
 </head>
 <body>
     <div class="page-canvas">
+        <div class="floating-symbols" aria-hidden="true">
+            <span class="floating-symbol floating-symbol--spark">&#10022;</span>
+            <span class="floating-symbol floating-symbol--diamond">&#9671;</span>
+            <span class="floating-symbol floating-symbol--plus">&#10010;</span>
+            <span class="floating-symbol floating-symbol--target">&#8982;</span>
+            <span class="floating-symbol floating-symbol--asterisk">&#10038;</span>
+            <span class="floating-symbol floating-symbol--triangle">&#9651;</span>
+            <span class="floating-symbol floating-symbol--bracket">&#123; &#125;</span>
+            <span class="floating-symbol floating-symbol--arrow">&#8599;</span>
+        </div>
         <div class="site-shell">
             <header class="site-header">
                 <nav class="nav-bar" aria-label="Main navigation">
