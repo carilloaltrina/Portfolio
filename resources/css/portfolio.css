@@ -2565,3 +2565,72 @@ body { color: var(--ink); }
     .page-canvas { background-size: 36px 36px, 36px 36px, auto, auto, 7px 7px; }
     .nav-links { border-color: rgba(82, 245, 255, .2); }
 }
+
+/* Sharpen the type hierarchy and keep copy legible over the dark panels. */
+.brand-name, .nav-links a {
+    font-weight: 700;
+    text-shadow: 0 0 18px rgba(82, 245, 255, .16);
+}
+.hero-title {
+    color: #fffaff;
+    text-shadow: 0 3px 28px rgba(82, 245, 255, .12);
+}
+.hero-highlight, .projects-section .section-title, .about-contact-title {
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 26px rgba(255, 54, 170, .22);
+}
+.hero-outline, .title-outline {
+    color: #e8fcff;
+    -webkit-text-stroke-width: 1.5px;
+    text-shadow: 0 0 22px rgba(82, 245, 255, .22);
+}
+.section-title {
+    color: #fffaff;
+    text-shadow: 0 0 24px rgba(255, 79, 184, .12);
+}
+.section-kicker {
+    color: #74f5ff;
+    font-weight: 700;
+    text-shadow: 0 0 14px rgba(82, 245, 255, .25);
+}
+.hero-intro, .section-note, .project-description, .skills-copy p,
+.credentials-card li, .git-line, .about-copy p:not(.about-lede),
+.about-contact-content .contact-line {
+    color: #e0d9f1;
+    font-size: clamp(.98rem, 1.08vw, 1.12rem);
+    line-height: 1.75;
+}
+.hero-intro { max-width: 58ch; }
+.project-title, .git-title, .credentials-card h3, .skill-group-card h3 {
+    color: #fffaff;
+    font-weight: 800;
+    text-shadow: 0 0 16px rgba(82, 245, 255, .12);
+}
+.project-tools, .git-org, .experience-photos figcaption {
+    color: #c7bddf;
+    font-weight: 600;
+}
+.credentials-card li span { color: #c7bddf; }
+.skill-chip { color: #e7e0f8; }
+.skill-group-card--programming .skill-chip,
+.skill-group-card--data-iot .skill-chip,
+.skill-group-card--web .skill-chip,
+.skill-group-card--automation-ai .skill-chip,
+.skill-group-card--creative .skill-chip {
+    color: #a9f8ff;
+}
+.nav-links a, .filter-button, .tag, .hero-sticker {
+    font-weight: 700;
+}
+.hero-badge, .tag, .filter-button { color: #f0eaff; }
+.button-primary { font-weight: 800; text-shadow: 0 1px rgba(255, 255, 255, .2); }
+.about-copy .about-lede { color: #fffaff; text-shadow: 0 0 22px rgba(255, 54, 170, .16); }
+
+@media (max-width: 640px) {
+    .hero-intro, .section-note, .project-description, .skills-copy p,
+    .credentials-card li, .git-line, .about-copy p:not(.about-lede),
+    .about-contact-content .contact-line {
+        font-size: 1rem;
+        line-height: 1.7;
+    }
+}
