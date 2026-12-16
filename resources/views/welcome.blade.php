@@ -36,6 +36,14 @@
             <span class="floating-symbol floating-symbol--triangle">&#9651;</span>
             <span class="floating-symbol floating-symbol--bracket">&#123; &#125;</span>
             <span class="floating-symbol floating-symbol--arrow">&#8599;</span>
+            <span class="floating-symbol floating-symbol--dot">&#183;</span>
+            <span class="floating-symbol floating-symbol--cross">&#215;</span>
+            <span class="floating-symbol floating-symbol--code">&lt;/&gt;</span>
+            <span class="floating-symbol floating-symbol--burst">&#10040;</span>
+            <span class="floating-symbol floating-symbol--ring">&#9711;</span>
+            <span class="floating-symbol floating-symbol--square">&#9633;</span>
+            <span class="floating-symbol floating-symbol--hash">&#35;</span>
+            <span class="floating-symbol floating-symbol--small-star">&#10037;</span>
         </div>
         <div class="site-shell">
             <header class="site-header">

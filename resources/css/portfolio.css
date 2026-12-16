@@ -2891,3 +2891,70 @@ body { color: #22262b; background: var(--page-gradient); }
     .about-contact-content .contact-line { font-size: 13px; }
     .hero-sticker { padding: 8px 11px; }
 }
+
+/* Keep the hero code editor and experience cards readable on their light surfaces. */
+.hero-section .editor-window,
+.experience-section .git-entry {
+    border-color: rgba(160, 124, 144, .38);
+    background: linear-gradient(135deg, #f3f4f6, #f7e8ee);
+    color: #22262b;
+}
+.hero-section .editor-window .window-bar,
+.hero-section .editor-window .window-filename,
+.hero-section .editor-window .code-scroll,
+.hero-section .editor-window .code-scroll pre,
+.hero-section .editor-window .code-scroll code,
+.hero-section .editor-window .code-line-number,
+.hero-section .editor-window .syntax-keyword,
+.hero-section .editor-window .syntax-string,
+.hero-section .editor-window .syntax-comment,
+.hero-section .editor-window .syntax-function {
+    color: #22262b;
+}
+.hero-section .editor-window .code-scroll pre {
+    font-size: clamp(14px, 1.04vw, 15px);
+    line-height: 1.8;
+}
+.hero-section .editor-window .code-line-number { opacity: .72; }
+.experience-section .git-title,
+.experience-section .git-org,
+.experience-section .git-line,
+.experience-section .git-lines {
+    color: #22262b;
+}
+.experience-section .git-title {
+    font-size: 1.08rem;
+    font-weight: 700;
+}
+.experience-section .git-org { font-size: 1rem; }
+.experience-section .git-line {
+    font-size: 1.05rem;
+    line-height: 1.7;
+}
+.experience-section .git-title .git-dot { color: #a07c90; }
+.experience-section .git-line-mark { color: #76586a; }
+
+@media (max-width: 640px) {
+    .hero-section .editor-window .code-scroll pre { font-size: 13px; }
+    .experience-section .git-title { font-size: 1rem; }
+    .experience-section .git-org { font-size: .95rem; }
+    .experience-section .git-line { font-size: 1rem; }
+}
+
+.floating-symbol--dot { top: 9%; right: 19%; color: #76586a; font-size: 2.4rem; opacity: .58; animation-delay: -3s; }
+.floating-symbol--cross { top: 22%; left: 18%; color: #a07c90; font-size: 3.5rem; opacity: .38; animation-delay: -9s; }
+.floating-symbol--code { top: 36%; left: 8%; color: #76586a; font-size: clamp(2.5rem, 4.5vw, 4.5rem); opacity: .34; animation-delay: -6s; }
+.floating-symbol--burst { top: 49%; right: 13%; color: #a07c90; font-size: clamp(6rem, 12vw, 12rem); opacity: .3; animation-delay: -12s; }
+.floating-symbol--ring { top: 63%; right: 17%; color: #76586a; font-size: 3.5rem; opacity: .42; animation-delay: -2s; }
+.floating-symbol--square { top: 77%; left: 18%; color: #a07c90; font-size: clamp(7rem, 13vw, 13rem); opacity: .28; animation-delay: -10s; }
+.floating-symbol--hash { top: 88%; right: 14%; color: #76586a; font-size: clamp(5rem, 10vw, 10rem); opacity: .34; animation-delay: -5s; }
+.floating-symbol--small-star { top: 97%; left: 48%; color: #a07c90; font-size: 2.1rem; opacity: .62; animation-delay: -14s; }
+
+@media (max-width: 640px) {
+    .floating-symbol--dot, .floating-symbol--small-star { font-size: 1.8rem; }
+    .floating-symbol--cross, .floating-symbol--ring { font-size: 2.5rem; }
+    .floating-symbol--code { font-size: 2.2rem; }
+    .floating-symbol--burst { font-size: 5rem; }
+    .floating-symbol--square { font-size: 6rem; }
+    .floating-symbol--hash { font-size: 4.5rem; }
+}
